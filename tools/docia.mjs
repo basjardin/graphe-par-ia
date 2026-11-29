@@ -10,11 +10,15 @@ import { relPath, linesOf, blocksFor } from './lib/touched.mjs';
 import { openApp } from './lib/open.mjs';
 import { initProject } from './lib/init.mjs';
 import { buildMap, isBuilding } from './lib/carte.mjs';
+import { runApp } from './lib/app.mjs';
+import { makeShortcuts } from './lib/shortcut.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { state } from '../app/js/state.js';
 
 const HELP = `docia : garder la carte .docia à jour pendant qu'on code. À lancer depuis le dossier du projet.
 
+  app [dossier]              ouvre l'app dans sa fenêtre : accueil, projets récents, créer une carte
+  raccourci                  met l'app sur le bureau et dans le menu Démarrer (Windows)
   open [--port 5174]         ouvre le lecteur de code ; dossier sans carte : la prépare et la fait construire par Claude
   carte                      fait (re)construire la carte par Claude Code, sans fenêtre
   init                       prépare seulement : .docia/ de départ, hook Claude Code, consignes CLAUDE.md, /docia-carte
@@ -90,6 +94,10 @@ try {
     // Dossier sans carte : c'est lui le projet (open le prépare).
     const dir = opts.project || findProject(process.cwd()) || process.cwd();
     await openApp(dir, { port: opts.port || 5174, browser: !opts.noBrowser, claude: !opts.noClaude });
+  } else if (cmd === 'app') {
+    await runApp(rest[0] || null);
+  } else if (cmd === 'raccourci') {
+    for (const l of makeShortcuts()) console.log('Raccourci créé : ' + l);
   } else if (cmd === 'carte') {
     const dir = projectOr(opts);
     if (isBuilding(dir)) throw new Error('Claude construit déjà la carte de ce projet');

@@ -2,6 +2,8 @@
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
 import { join } from 'node:path';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { python, ROOT } from './project.mjs';
 
 // Demande un port libre au système.
@@ -15,12 +17,14 @@ function freePort() {
 }
 
 // Renvoie { url, stop() } une fois que /api/project répond.
-export async function startServer(projectDir, args = []) {
+// projectDir null : serveur sans projet (accueil). env : variables en plus (ex. DOCIA_HOME de test).
+export async function startServer(projectDir, args = [], env = {}) {
   const port = await freePort();
-  const proc = spawn(python(), [join(ROOT, 'app', 'server.py'), projectDir, String(port), ...args], { stdio: 'ignore' });
+  const proc = spawn(python(), [join(ROOT, 'app', 'server.py'), ...(projectDir ? [projectDir] : []), String(port), ...args],
+    { stdio: 'ignore', env: { ...process.env, DOCIA_HOME: mkdtempSync(join(tmpdir(), 'docia-home-')), ...env } });
   const url = `http://127.0.0.1:${port}`;
   for (let i = 0; i < 100; i++) {
-    try { if ((await fetch(url + '/api/project')).ok) return { url, port, stop: () => proc.kill() }; } catch { /* démarre encore */ }
+    try { if ((await fetch(url + '/api/home')).ok) return { url, port, stop: () => proc.kill() }; } catch { /* démarre encore */ }
     await new Promise(r => setTimeout(r, 100));
   }
   proc.kill();

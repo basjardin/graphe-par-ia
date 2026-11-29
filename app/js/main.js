@@ -13,10 +13,12 @@ import { renderCode, forgetCode } from './render/code.js';
 import { drawKey } from './render/diagram.js';
 import { drawTree } from './render/tree.js';
 import { errorsEl, buildingEl } from './render/dom.js';
+import { showHome } from './render/home.js';
 
 // Lit /api/project, calcule les mises en page et rattache les fichiers.
 async function loadProject() {
   const r = await fetch('/api/project');
+  if (r.status === 409) return false; // aucun projet ouvert : accueil
   if (!r.ok) throw new Error('serveur injoignable');
   const data = await r.json();
   state.CONFIG = data.config || {};
@@ -44,12 +46,13 @@ async function loadProject() {
   if (data.building) buildingEl.textContent = `Claude construit la carte… ${data.building.step || ''}`;
   errorsEl.hidden = !state.LOAD_ERRORS.length;
   errorsEl.innerHTML = state.LOAD_ERRORS.map(e => `<div>${esc(e)}</div>`).join('');
+  return true;
 }
 
 // Rechargement en direct : la vue, la sélection, le code ouvert et la caméra sont gardés.
 async function reload(files) {
   const before = state.trail.join('/');
-  await loadProject();
+  if (!(await loadProject())) return showHome();
   forgetCode(files);
   if (state.selected && !state.LEVELS[state.trail[state.trail.length - 1]].nodes[state.selected]) state.selected = null;
   // Le lecteur suit son bloc rechargé (même vue:bloc), sinon garde juste le fichier.
@@ -67,12 +70,13 @@ async function reload(files) {
 drawKey();
 initCamera();
 initEvents();
-initLive(files => reload(files).catch(err => {
-  errorsEl.hidden = false;
-  errorsEl.textContent = 'Rechargement impossible : ' + err.message;
-}));
-
-loadProject().then(() => {
+loadProject().then(found => {
+  if (!found) return showHome();
+  // Rechargement en direct : seulement quand un projet est ouvert.
+  initLive(files => reload(files).catch(err => {
+    errorsEl.hidden = false;
+    errorsEl.textContent = 'Rechargement impossible : ' + err.message;
+  }));
   drawTree();
   if (state.trail.length) show();
 }).catch(err => {

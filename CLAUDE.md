@@ -7,7 +7,8 @@ Se met à jour en direct pendant que l'IA code.
 
 ## Utiliser sur un projet
 
-- Une fois : `npm link` dans ce dossier -> commande `docia` partout.
+- Une fois : `npm link` dans ce dossier -> commande `docia` partout ; `docia raccourci` -> icône « Lecteur de code » (bureau + menu Démarrer).
+- L'app : `docia app` (ou l'icône) ouvre une fenêtre avec l'accueil : projets récents, « Créer la carte d'un projet… ».
 - Dans le dossier du projet : `docia open`. Sans carte : prépare le projet (hook, consignes CLAUDE.md) et lance
   Claude Code sans fenêtre (`claude -p`) qui construit la carte ; l'app se remplit en direct (bandeau d'avancement).
 - `docia carte` : refaire la carte ; `docia init` : préparer seulement.
@@ -30,6 +31,7 @@ Se met à jour en direct pendant que l'IA code.
 | `app/backend/web.py` | HTTP : fichiers de l'app, `/api/project`, `/code/`, `/list/`. |
 | `app/backend/review.py` | `.docia/review.json` ; `POST /api/review` (« Marquer relu »). |
 | `app/backend/live.py` | Surveille le projet ; `/api/events` (rechargement en direct). |
+| `app/backend/session.py`, `hub.py` | Projet ouvert (changeable) + récents ; routes de l'accueil (ouvrir, choisir un dossier, créer la carte). |
 | `app/js/main.js` | Démarrage et rechargement : charge, valide, met en page, applique review.json. |
 | `app/js/state.js` | État partagé (vues, fichiers, sélection, caméra). |
 | `app/js/model.js` | Règles des blocs : type, état, relecture. |

@@ -8,6 +8,7 @@ import { checkProject } from './lib/checks.mjs';
 import { findChrome } from './browser.mjs';
 import { renderCheck } from './render.mjs';
 import { liveCheck } from './lib/e2e.mjs';
+import { homeCheck } from './lib/e2e-home.mjs';
 
 const MAX_LINES = 250;
 const CODE_DIRS = ['app', 'tools', 'tests'];
@@ -49,6 +50,7 @@ for (const w of warnings) console.log('    attention : ' + w);
 if (findChrome()) {
   step('Rendu dans Chrome', await renderCheck(EXAMPLE));
   step('Relecture enregistrée + rechargement en direct', await liveCheck());
+  step('Accueil : ouvrir un projet, revenir', await homeCheck());
 } else console.log('- Tests dans Chrome : sautés (Chrome introuvable)');
 
 console.log(failures.length ? `\nÉCHEC : ${failures.length} problème(s).` : '\nTout est vert.');

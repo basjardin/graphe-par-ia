@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { python, ROOT } from './project.mjs';
 import { initProject } from './init.mjs';
 import { isStarter, isBuilding, buildMap } from './carte.mjs';
+import { appWindow } from './app.mjs';
 
 // Premier port libre à partir de start (5174, 5175...).
 function firstFreePort(start) {
@@ -15,12 +16,6 @@ function firstFreePort(start) {
     s.once('error', () => res(firstFreePort(start + 1)));
     s.listen(start, '127.0.0.1', () => s.close(() => res(start)));
   });
-}
-
-function openBrowser(url) {
-  const [cmd, args] = process.platform === 'win32' ? ['cmd', ['/c', 'start', '', url]]
-    : process.platform === 'darwin' ? ['open', [url]] : ['xdg-open', [url]];
-  spawn(cmd, args, { stdio: 'ignore', detached: true }).unref();
 }
 
 // Le serveur reste au premier plan : Ctrl+C l'arrête.
@@ -42,7 +37,7 @@ export async function openApp(projectDir, { port = 5174, browser = true, claude 
     try { if ((await fetch(url + '/api/project')).ok) break; } catch { /* démarre encore */ }
     await new Promise(r => setTimeout(r, 100));
   }
-  if (browser) openBrowser(url);
+  if (browser) appWindow(url);
   console.log('Ctrl+C pour arrêter.');
 
   // 3. Carte de départ : Claude la construit pendant que l'app est ouverte (elle se remplit en direct).

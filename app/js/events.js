@@ -9,6 +9,7 @@ import { paintStates } from './render/diagram.js';
 import { renderPanel } from './render/panel.js';
 import { openCode, closeCode, renderCode } from './render/code.js';
 import { stage, crumbs, panel, codeEl, treeEl } from './render/dom.js';
+import { goHome } from './render/home.js';
 
 export function initEvents() {
   // Schéma : clic = sélectionner, double clic (< 400 ms) = ouvrir.
@@ -31,6 +32,7 @@ export function initEvents() {
   });
 
   crumbs.addEventListener('click', e => {
+    if (e.target.closest('[data-home]')) { goHome(); return; }
     const b = e.target.closest('[data-crumb]');
     if (b) goTo(+b.dataset.crumb);
   });

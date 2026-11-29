@@ -4,7 +4,7 @@ import { crumbs } from './dom.js';
 
 export function drawCrumbs() {
   const trail = state.trail;
-  crumbs.innerHTML = trail.map((id, i) => {
+  crumbs.innerHTML = '<button type="button" class="home-btn" data-home>Projets</button><span class="sep">|</span>' + trail.map((id, i) => {
     const title = state.LEVELS[id].title;
     const sep = i > 0 ? '<span class="sep">›</span>' : '';
     return sep + (i === trail.length - 1

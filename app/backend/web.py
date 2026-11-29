@@ -15,9 +15,12 @@ mimetypes.add_type("text/javascript", ".mjs")
 # Routes en plus des fichiers statiques : chemin exact -> fonction(handler, project) (branchées par server.py).
 EXTRA_ROUTES = {}
 POST_ROUTES = {}
+# Routes qui marchent sans projet ouvert (accueil de l'app) : fonction(handler, session).
+HUB_GET = {}
+HUB_POST = {}
 
 
-def make_handler(project):
+def make_handler(session):
     class Handler(http.server.SimpleHTTPRequestHandler):
         def __init__(self, *args, **kwargs):
             super().__init__(*args, directory=APP, **kwargs)
@@ -43,22 +46,34 @@ def make_handler(project):
 
         def do_GET(self):
             path = urllib.parse.urlparse(self.path).path
+            if path in HUB_GET:
+                return HUB_GET[path](self, session)
+            project = session.project
+            # Pas de projet ouvert : l'app affiche l'accueil.
+            if not project and (path.startswith("/api/") or path.startswith("/code/") or path.startswith("/list/")):
+                return self.reply_json({"home": True}, 409)
             if path in EXTRA_ROUTES:
                 return EXTRA_ROUTES[path](self, project)
             if path == "/api/project":
                 return self.reply_json(project.payload())
             if path.startswith("/code/") or path.startswith("/list/"):
-                return self.serve_project_file(path)
+                return self.serve_project_file(project, path)
             return super().do_GET()
 
         def do_POST(self):
             path = urllib.parse.urlparse(self.path).path
-            if path in POST_ROUTES:
-                return POST_ROUTES[path](self, project)
+            if path in HUB_POST:
+                return HUB_POST[path](self, session)
+            if path in POST_ROUTES and session.project:
+                return POST_ROUTES[path](self, session.project)
             return self.reply(404, "not found", "text/plain")
 
+        def read_body(self):
+            length = int(self.headers.get("Content-Length") or 0)
+            return json.loads(self.rfile.read(length) or b"{}")
+
         # /code/<chemin> : contenu d'un fichier ; /list/<chemin> : contenu d'un dossier.
-        def serve_project_file(self, path):
+        def serve_project_file(self, project, path):
             rel = urllib.parse.unquote(path.split("/", 2)[2])
             full = project.resolve(rel)
             if not full or not os.path.exists(full):
@@ -84,5 +99,5 @@ class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
     allow_reuse_address = True
 
 
-def serve(project, port):
-    Server(("127.0.0.1", port), make_handler(project)).serve_forever()
+def serve(session, port):
+    Server(("127.0.0.1", port), make_handler(session)).serve_forever()

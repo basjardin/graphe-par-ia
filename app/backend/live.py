@@ -16,6 +16,7 @@ class Watcher:
         self.version = 0
         self.changed = []
         self.cond = threading.Condition()
+        self.stopped = False
         self.snapshot = self.scan()
 
     def scan(self):
@@ -39,8 +40,14 @@ class Watcher:
                 out[rel_dir + name] = (st.st_mtime_ns, st.st_size)
         return out
 
+    def stop(self):
+        """Arrête la surveillance (projet fermé) et libère les connexions qui attendent."""
+        with self.cond:
+            self.stopped = True
+            self.cond.notify_all()
+
     def run(self):
-        while True:
+        while not self.stopped:
             time.sleep(POLL)
             try:
                 snap = self.scan()
@@ -60,12 +67,15 @@ class Watcher:
         return self
 
 
-def make_events_route(watcher):
+def make_events_route(session):
     def handle(handler, project):
+        watcher = session.watcher
         handler.send_response(200)
         handler.send_header("Content-Type", "text/event-stream; charset=utf-8")
         handler.send_header("Connection", "keep-alive")
         handler.end_headers()
+        if not watcher:
+            return
         seen = watcher.version
         try:
             handler.wfile.write(b": connecte\n\n")
@@ -73,8 +83,10 @@ def make_events_route(watcher):
             while True:
                 # Attend un changement, ou envoie un ping au bout de PING secondes.
                 with watcher.cond:
-                    watcher.cond.wait_for(lambda: watcher.version != seen, timeout=PING)
+                    watcher.cond.wait_for(lambda: watcher.version != seen or watcher.stopped, timeout=PING)
                     version, changed = watcher.version, watcher.changed
+                if watcher.stopped:
+                    break  # projet fermé : le navigateur se reconnectera au nouveau
                 if version == seen:
                     handler.wfile.write(b": ping\n\n")
                 else:
