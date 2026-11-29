@@ -118,6 +118,8 @@ try {
     if (!state.LEVELS[lid] || !state.LEVELS[lid].nodes[id]) throw new Error(`bloc inconnu : ${rest[0]} (voir « docia map »)`);
     setStates(dir, { [rest[0]]: 'bad' }, rest.slice(1).join(' '));
     console.log(`Problème signalé sur ${rest[0]}.`);
+  } else if (cmd === 'hook' && process.env.DOCIA_NO_HOOK) {
+    // Claude construit la carte (docia carte) : ses commentaires [[id]] ne sont pas des modifs à relire.
   } else if (cmd === 'hook') {
     // Jamais d'échec bloquant : le hook ne doit pas gêner l'IA.
     try {

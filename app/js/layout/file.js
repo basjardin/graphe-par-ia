@@ -12,9 +12,10 @@ export function layoutFile(lvl) {
     y += FLOW_H + FLOW_GAP;
   });
   // Colonne de droite : ce qui est utilisé plusieurs fois.
-  placeSides(lvl, sideX, (s, u) => ({ x1: sideX, y1: s.y + FLOW_H / 2, x2: lvl.flowW + 2, y2: u.y + FLOW_H / 2, cls: 'use' }));
+  const sTop = placeSides(lvl, sideX, (s, u) => ({ x1: sideX, y1: s.y + FLOW_H / 2, x2: lvl.flowW + 2, y2: u.y + FLOW_H / 2, cls: 'use' }));
   lvl.heads = [
     { x: 0, y: -14, label: 'Dans l’ordre du fichier, de haut en bas' },
-    { x: sideX, y: -14, label: 'Utilisé plusieurs fois' },
   ];
+  // Titre de la colonne de droite seulement s'il y a des blocs dedans.
+  if (sTop !== null) lvl.heads.push({ x: sideX, y: -14, label: 'Utilisé plusieurs fois' });
 }

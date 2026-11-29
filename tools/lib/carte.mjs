@@ -59,7 +59,7 @@ export function buildMap(dir, onStep = () => {}) {
     let proc;
     const bin = findClaude();
     if (!bin) return finish(false, 'Claude Code introuvable : installe-le, ou donne son chemin dans la variable CLAUDE_BIN');
-    try { proc = spawn(bin.includes(' ') && /\.cmd$/i.test(bin) ? `"${bin}"` : bin, args, { cwd: dir, stdio: ['pipe', 'pipe', 'pipe'], ...spawnOptions(bin) }); } catch (err) { return finish(false, err.message); }
+    try { proc = spawn(bin.includes(' ') && /\.cmd$/i.test(bin) ? `"${bin}"` : bin, args, { cwd: dir, stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, DOCIA_NO_HOOK: '1' }, ...spawnOptions(bin) }); } catch (err) { return finish(false, err.message); }
     process.on('exit', () => proc.kill()); // docia arrêté : Claude aussi
     proc.on('error', err => finish(false, err.code === 'ENOENT' ? 'Claude Code introuvable (commande « claude »)' : err.message));
     proc.stdin.end(prompt);
