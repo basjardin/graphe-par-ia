@@ -6,6 +6,7 @@ import { validateProject, findCycles } from '../../app/js/validate.js';
 import { layoutLevel } from '../../app/js/layout/index.js';
 import { linkParents, attachFiles } from '../../app/js/files.js';
 import { parseSections } from '../../app/js/sections.js';
+import { applyReview } from '../../app/js/review.js';
 import { loadProject } from './project.mjs';
 
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -21,6 +22,7 @@ export function prepare(data) {
   for (const [id, lvl] of Object.entries(state.LEVELS)) {
     try { layoutLevel(lvl); } catch (err) { layoutErrors.push(`${id}.json : mise en page impossible (${err.message})`); delete state.LEVELS[id]; }
   }
+  applyReview(state.LEVELS, data.review);
   state.FILES = attachFiles(data.files);
   return layoutErrors;
 }
@@ -58,7 +60,14 @@ export function checkProject(projectDir) {
     }
   }
 
-  // Avertissements : fichiers pas encore sur la carte, blocs à relire.
+  // review.json : un état enregistré pour un bloc qui n'existe plus est ignoré, on le signale.
+  const stale = Object.keys((data.review && data.review.nodes) || {}).filter(k => {
+    const [lid, id] = k.split(':');
+    return !(state.LEVELS[lid] && state.LEVELS[lid].nodes[id]);
+  });
+  if (stale.length) warnings.push(`review.json : ${stale.length} bloc(s) disparu(s) de la carte : ${stale.join(', ')}`);
+
+  // Avertissements : fichiers pas encore sur la carte.
   const lost = state.FILES.filter(f => !f.at);
   if (lost.length) warnings.push(`${lost.length} fichier(s) pas encore sur la carte : ${lost.map(f => f.p).join(', ')}`);
   return { errors, warnings, data };

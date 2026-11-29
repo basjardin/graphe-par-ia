@@ -2,6 +2,7 @@
 import { ICONS } from '../constants.js';
 import { state } from '../state.js';
 import { stateOf } from '../model.js';
+import { keyOf } from '../review.js';
 import { fixMojibake, parseSections, nodeRanges, changedRanges, highlight, inRanges } from '../sections.js';
 import { baseName, isDir, esc } from '../util.js';
 import { codeEl } from './dom.js';
@@ -19,10 +20,15 @@ async function loadText(path) {
   return t;
 }
 
+// Oublie le texte gardé en cache (fichiers modifiés sur le disque).
+export function forgetCode(paths) {
+  for (const p of paths) delete codeCache[p];
+}
+
 // Ouvre le lecteur sur le fichier du bloc n, ou sur un autre chemin (fichier rattaché).
 export async function openCode(n, path) {
   const target = path || n.path;
-  state.viewer = { node: n, path: target, from: path ? n.path : null };
+  state.viewer = { node: n, key: keyOf(n), path: target, from: path ? n.path : null };
   state.selectedEdge = null;
   codeEl.hidden = false;
   renderPanel();

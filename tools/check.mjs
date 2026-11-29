@@ -1,5 +1,5 @@
 // Vérification complète avant de rendre un travail : node tools/check.mjs
-// 1. taille des fichiers  2. tests unitaires  3. format .docia  4. rendu dans Chrome
+// 1. taille des fichiers  2. tests unitaires  3. format .docia  4. rendu dans Chrome  5. relecture + direct
 import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -7,6 +7,7 @@ import { ROOT } from './lib/project.mjs';
 import { checkProject } from './lib/checks.mjs';
 import { findChrome } from './browser.mjs';
 import { renderCheck } from './render.mjs';
+import { liveCheck } from './lib/e2e.mjs';
 
 const MAX_LINES = 250;
 const CODE_DIRS = ['app', 'tools', 'tests'];
@@ -44,8 +45,11 @@ step('Format .docia (wildgenes)', errors);
 for (const w of warnings) console.log('    attention : ' + w);
 
 // 4. Rendu de chaque vue dans Chrome.
-if (findChrome()) step('Rendu dans Chrome', await renderCheck(join(ROOT, 'wildgenes')));
-else console.log('- Rendu dans Chrome : sauté (Chrome introuvable)');
+// 5. Bout-en-bout sur une copie : « Marquer relu » enregistré, rechargement en direct.
+if (findChrome()) {
+  step('Rendu dans Chrome', await renderCheck(join(ROOT, 'wildgenes')));
+  step('Relecture enregistrée + rechargement en direct', await liveCheck());
+} else console.log('- Tests dans Chrome : sautés (Chrome introuvable)');
 
 console.log(failures.length ? `\nÉCHEC : ${failures.length} problème(s).` : '\nTout est vert.');
 process.exit(failures.length ? 1 : 0);

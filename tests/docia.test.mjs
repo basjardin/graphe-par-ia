@@ -1,0 +1,73 @@
+// Tests de l'outil docia : fichier modifié -> blocs à relire, review.json, API du serveur.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { cpSync, mkdtempSync, rmSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { ROOT, loadProject } from '../tools/lib/project.mjs';
+import { prepare } from '../tools/lib/checks.mjs';
+import { linesOf, blocksFor, relPath } from '../tools/lib/touched.mjs';
+import { setStates, loadReview, findProject } from '../tools/lib/review.mjs';
+import { startServer } from '../tools/lib/serve.mjs';
+import { state } from '../app/js/state.js';
+import { stateOf } from '../app/js/model.js';
+
+const WG = join(ROOT, 'wildgenes');
+const MIXIN = 'src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java';
+
+// Copie de .docia seul dans un dossier temporaire (les tests y écrivent review.json).
+function tempProject() {
+  const dir = mkdtempSync(join(tmpdir(), 'docia-test-'));
+  cpSync(join(WG, '.docia'), join(dir, '.docia'), { recursive: true });
+  return dir;
+}
+
+test('linesOf : lignes de chaque texte inséré, null si introuvable ou vide', () => {
+  assert.deepEqual(linesOf('a\nb\nc\nb', ['b']), [[1, 1], [3, 3]]);
+  assert.deepEqual(linesOf('a\nb\nc', ['b\nc']), [[1, 2]]);
+  assert.equal(linesOf('a', ['zz']), null);
+  assert.equal(linesOf('a', ['']), null);
+});
+
+test('relPath : ignore .docia et les fichiers hors projet', () => {
+  assert.equal(relPath(WG, join(WG, 'src', 'A.java')), 'src/A.java');
+  assert.equal(relPath(WG, join(WG, '.docia', 'levels', 'mix.json')), null);
+  assert.equal(relPath(WG, join(ROOT, 'app', 'server.py')), null);
+  assert.equal(findProject(join(WG, 'src', 'main')), WG);
+});
+
+test('blocksFor : seulement les parties touchées, sinon le bloc juste au-dessus, sinon tout le fichier', () => {
+  prepare(loadProject(WG));
+  const text = readFileSync(join(WG, MIXIN), 'utf8').replace(/\r\n/g, '\n');
+  const c3 = linesOf(text, ['matchesKey(BiomeKeys.DESERT)) return;']);
+  assert.deepEqual(blocksFor(WG, MIXIN, c3), ['mix:c3', 'mix:exit']);
+  assert.equal(blocksFor(WG, MIXIN, null).length > 10, true, 'position inconnue : tout le fichier');
+  assert.deepEqual(blocksFor(WG, 'src/main/generated/data/wildgenes/recipe/x.json', null), ['files:recipe'], 'fichier pris par un dossier');
+  assert.deepEqual(blocksFor(WG, 'build.gradle', null), [], 'fichier hors carte');
+});
+
+test('setStates écrit review.json ; prepare l\'applique aux blocs', () => {
+  const dir = tempProject();
+  try {
+    setStates(dir, { 'mix:c1': 'warn', 'root:tree': 'ok' }, 'test');
+    assert.equal(loadReview(dir).nodes['mix:c1'].why, 'test');
+    prepare(loadProject(dir));
+    assert.equal(state.LEVELS.mix.nodes.c1.state, 'warn');
+    assert.equal(stateOf(state.LEVELS.root.nodes.mix), 'warn');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('serveur : POST /api/review enregistre, /api/project le renvoie, valeur invalide refusée', async () => {
+  const dir = tempProject();
+  const server = await startServer(dir);
+  try {
+    const post = body => fetch(server.url + '/api/review', { method: 'POST', body: JSON.stringify(body) });
+    assert.equal((await post({ set: { 'mix:c2': 'ok' } })).status, 200);
+    const data = await (await fetch(server.url + '/api/project')).json();
+    assert.equal(data.review.nodes['mix:c2'].state, 'ok');
+    assert.equal((await post({ set: { 'mix:c2': 'fini' } })).status, 400);
+  } finally {
+    server.stop();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

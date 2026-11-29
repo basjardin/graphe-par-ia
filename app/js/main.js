@@ -3,10 +3,13 @@ import { state } from './state.js';
 import { linkParents, attachFiles } from './files.js';
 import { layoutLevel } from './layout/index.js';
 import { validateProject, findCycles } from './validate.js';
+import { applyReview } from './review.js';
 import { esc } from './util.js';
 import { initCamera } from './camera.js';
 import { initEvents } from './events.js';
-import { show } from './actions.js';
+import { show, refresh } from './actions.js';
+import { initLive } from './live.js';
+import { renderCode, forgetCode } from './render/code.js';
 import { drawKey } from './render/diagram.js';
 import { drawTree } from './render/tree.js';
 import { errorsEl } from './render/dom.js';
@@ -28,6 +31,7 @@ async function loadProject() {
   for (const [id, lvl] of Object.entries(state.LEVELS)) {
     try { layoutLevel(lvl); } catch (err) { state.LOAD_ERRORS.push(`${id}.json : ${err.message}`); delete state.LEVELS[id]; }
   }
+  applyReview(state.LEVELS, data.review);
   state.FILES = attachFiles(data.files);
   document.title = (state.CONFIG.name || 'Projet') + ' - lecteur de code';
   // Garde la vue ouverte si elle existe encore, sinon repart de la racine.
@@ -38,9 +42,31 @@ async function loadProject() {
   errorsEl.innerHTML = state.LOAD_ERRORS.map(e => `<div>${esc(e)}</div>`).join('');
 }
 
+// Rechargement en direct : la vue, la sélection, le code ouvert et la caméra sont gardés.
+async function reload(files) {
+  const before = state.trail.join('/');
+  await loadProject();
+  forgetCode(files);
+  if (state.selected && !state.LEVELS[state.trail[state.trail.length - 1]].nodes[state.selected]) state.selected = null;
+  // Le lecteur suit son bloc rechargé (même vue:bloc), sinon garde juste le fichier.
+  if (state.viewer && state.viewer.key) {
+    const [lid, id] = state.viewer.key.split(':');
+    state.viewer.node = (state.LEVELS[lid] && state.LEVELS[lid].nodes[id]) || null;
+  }
+  state.selectedEdge = null;
+  drawTree();
+  if (!state.trail.length) return;
+  if (state.trail.join('/') === before) refresh(); else show();
+  if (state.viewer && (!files.length || files.some(f => f === state.viewer.path || f.startsWith('.docia/')))) renderCode();
+}
+
 drawKey();
 initCamera();
 initEvents();
+initLive(files => reload(files).catch(err => {
+  errorsEl.hidden = false;
+  errorsEl.textContent = 'Rechargement impossible : ' + err.message;
+}));
 
 loadProject().then(() => {
   drawTree();

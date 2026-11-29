@@ -1,0 +1,87 @@
+"""Rechargement en direct : surveille le projet et prévient l'app (Server-Sent Events sur /api/events)."""
+import json
+import os
+import threading
+import time
+
+from .project import ALWAYS_IGNORED
+
+POLL = 0.4      # secondes entre deux tours de surveillance
+PING = 15       # secondes entre deux messages « toujours là » (garde la connexion ouverte)
+
+
+class Watcher:
+    def __init__(self, project):
+        self.project = project
+        self.version = 0
+        self.changed = []
+        self.cond = threading.Condition()
+        self.snapshot = self.scan()
+
+    def scan(self):
+        """{ chemin relatif : (date de modif, taille) } pour .docia/ et les fichiers non ignorés."""
+        root = self.project.root
+        ignore = {p.rstrip("/") for p in self.project.config().get("ignore", [])}
+        out = {}
+        for dirpath, dirnames, filenames in os.walk(root):
+            rel_dir = os.path.relpath(dirpath, root).replace(os.sep, "/")
+            rel_dir = "" if rel_dir == "." else rel_dir + "/"
+            # .docia est surveillé (c'est la carte) ; les autres dossiers ignorés ne le sont pas.
+            dirnames[:] = [d for d in dirnames if (d == ".docia" and not rel_dir) or
+                           (d not in ALWAYS_IGNORED and (rel_dir + d) not in ignore)]
+            for name in filenames:
+                if name.endswith(".tmp"):
+                    continue
+                try:
+                    st = os.stat(os.path.join(dirpath, name))
+                except OSError:
+                    continue
+                out[rel_dir + name] = (st.st_mtime_ns, st.st_size)
+        return out
+
+    def run(self):
+        while True:
+            time.sleep(POLL)
+            try:
+                snap = self.scan()
+            except OSError:
+                continue
+            # Fichiers ajoutés, supprimés ou modifiés depuis le dernier tour.
+            diff = sorted(k for k in set(snap) | set(self.snapshot) if snap.get(k) != self.snapshot.get(k))
+            self.snapshot = snap
+            if diff:
+                with self.cond:
+                    self.version += 1
+                    self.changed = diff
+                    self.cond.notify_all()
+
+    def start(self):
+        threading.Thread(target=self.run, daemon=True).start()
+        return self
+
+
+def make_events_route(watcher):
+    def handle(handler, project):
+        handler.send_response(200)
+        handler.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        handler.send_header("Connection", "keep-alive")
+        handler.end_headers()
+        seen = watcher.version
+        try:
+            handler.wfile.write(b": connecte\n\n")
+            handler.wfile.flush()
+            while True:
+                # Attend un changement, ou envoie un ping au bout de PING secondes.
+                with watcher.cond:
+                    watcher.cond.wait_for(lambda: watcher.version != seen, timeout=PING)
+                    version, changed = watcher.version, watcher.changed
+                if version == seen:
+                    handler.wfile.write(b": ping\n\n")
+                else:
+                    seen = version
+                    data = json.dumps({"version": version, "files": changed[:200]}, ensure_ascii=False)
+                    handler.wfile.write(f"event: change\ndata: {data}\n\n".encode("utf-8"))
+                handler.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, OSError):
+            pass  # l'onglet a été fermé
+    return handle

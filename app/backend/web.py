@@ -12,8 +12,9 @@ APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 mimetypes.add_type("text/javascript", ".js")
 mimetypes.add_type("text/javascript", ".mjs")
 
-# Routes en plus des fichiers statiques : chemin exact -> méthode (rempli par les autres modules).
+# Routes en plus des fichiers statiques : chemin exact -> fonction(handler, project) (branchées par server.py).
 EXTRA_ROUTES = {}
+POST_ROUTES = {}
 
 
 def make_handler(project):
@@ -49,6 +50,12 @@ def make_handler(project):
             if path.startswith("/code/") or path.startswith("/list/"):
                 return self.serve_project_file(path)
             return super().do_GET()
+
+        def do_POST(self):
+            path = urllib.parse.urlparse(self.path).path
+            if path in POST_ROUTES:
+                return POST_ROUTES[path](self, project)
+            return self.reply(404, "not found", "text/plain")
 
         # /code/<chemin> : contenu d'un fichier ; /list/<chemin> : contenu d'un dossier.
         def serve_project_file(self, path):

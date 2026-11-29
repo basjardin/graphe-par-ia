@@ -2,6 +2,8 @@
 import json
 import os
 
+from . import review
+
 ALWAYS_IGNORED = {".git", ".docia", "node_modules", "__pycache__"}
 
 
@@ -67,6 +69,7 @@ class Project:
             "levels": levels,
             "errors": errors,
             "files": self.list_files(),
+            "review": review.load(self),
         }
 
 

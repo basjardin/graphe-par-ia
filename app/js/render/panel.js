@@ -10,6 +10,13 @@ function list(items, cls) {
   return items.length ? `<ul class="${cls}">${items.map(i => `<li>${i}</li>`).join('')}</ul>` : '';
 }
 
+// « Modifié le 29/11 à 14:02 : raison » à partir de l'état enregistré dans review.json.
+function noteText(note) {
+  const d = note.at ? new Date(note.at) : null;
+  const when = d && !isNaN(d) ? `le ${d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' })} à ${d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}` : '';
+  return ['Signalé', when].filter(Boolean).join(' ') + (note.why ? ' : ' + note.why : '');
+}
+
 // Flèche sélectionnée : qui parle à qui, et comment.
 function edgeHtml(lvl) {
   const e = lvl.edges[state.selectedEdge];
@@ -47,6 +54,7 @@ export function renderPanel() {
       : k === 'folder' ? `Dossier ${baseName(n.path)}` : `Fichier ${baseName(n.path)}`;
     html += `<div class="kind"><svg class="ico" width="12" height="12" viewBox="0 0 10 10">${ICONS[k]}</svg>${what}</div>`;
   }
+  if (n.note && st !== 'ok') html += `<p class="why">${esc(noteText(n.note))}</p>`;
   html += `<p>${n.role}</p>`;
 
   // Fichiers rattachés (si autres que le fichier du bloc lui-même).

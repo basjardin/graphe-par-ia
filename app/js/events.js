@@ -1,5 +1,7 @@
 // Branche les clics et touches de la page sur les actions.
-import { state, current } from './state.js';
+import { state, current, currentId } from './state.js';
+import { keyOf, readKeys } from './review.js';
+import { saveReview } from './api.js';
 import { markRead, nativePath } from './model.js';
 import { fit, zoomAt, justDragged } from './camera.js';
 import { select, selectEdge, open, goTo, revealFile } from './actions.js';
@@ -49,7 +51,10 @@ export function initEvents() {
     if (!n) return;
     if (act === 'zoom') open(state.selected);
     else if (act === 'code') openCode(n);
-    else if (act === 'read') { markRead(n); paintStates(); renderPanel(); }
+    else if (act === 'read') {
+      saveReview(readKeys(currentId(), state.selected), 'ok');
+      markRead(n); paintStates(); renderPanel();
+    }
   });
 
   // Lecteur de code : entrée de dossier, fermer, retour, copier, marquer relu.
@@ -64,6 +69,8 @@ export function initEvents() {
     else if (act === 'copy') {
       navigator.clipboard.writeText(nativePath(viewer.path)).then(() => { e.target.textContent = 'Chemin copié'; });
     } else if (act === 'read') {
+      const key = keyOf(viewer.node);
+      if (key) saveReview(readKeys(...key.split(':')), 'ok');
       markRead(viewer.node);
       paintStates();
       renderCode();

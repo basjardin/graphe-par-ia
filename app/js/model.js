@@ -13,11 +13,11 @@ export function kindOf(n) {
   return isDir(n.path) ? 'folder' : 'file';
 }
 
-// État d'un bloc : le sien pour une feuille, le pire de ses enfants pour un groupe.
+// État d'un bloc : le sien pour une feuille ; pour un groupe, le pire entre le sien et ceux de ses enfants.
 export function stateOf(n) {
   if (n.state === 'ext') return 'ext';
   if (hasChild(n)) {
-    let worst = 'ok';
+    let worst = RANK[n.state] ? n.state : 'ok';
     for (const c of Object.values(state.LEVELS[n.child].nodes)) {
       const s = stateOf(c);
       if (s !== 'ext' && RANK[s] > RANK[worst]) worst = s;
@@ -30,18 +30,19 @@ export function stateOf(n) {
 // Marque relu le bloc, ou toutes ses feuilles si c'est un groupe.
 export function markRead(n) {
   if (hasChild(n)) {
+    if (n.state) n.state = 'ok';
     for (const c of Object.values(state.LEVELS[n.child].nodes)) if (c.state !== 'ext') markRead(c);
   } else if (n.state !== 'ext') {
     n.state = 'ok';
   }
 }
 
-// Nombre de feuilles à relire dans tout le projet.
+// Nombre de blocs à relire dans tout le projet (état propre de chaque bloc, groupes compris).
 export function countTodo() {
   let todo = 0;
   for (const lvl of Object.values(state.LEVELS)) {
     for (const n of Object.values(lvl.nodes)) {
-      if (n.state === 'ext' || hasChild(n)) continue;
+      if (n.state === 'ext') continue;
       const s = n.state || 'ok';
       if (s === 'warn' || s === 'bad') todo++;
     }

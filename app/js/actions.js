@@ -18,6 +18,14 @@ export function show() {
   drawCrumbs();
 }
 
+// Redessine après un rechargement, sans toucher à la caméra.
+export function refresh() {
+  build();
+  paintStates();
+  renderPanel();
+  drawCrumbs();
+}
+
 // Sélectionne un bloc ; si le lecteur est ouvert, il suit le bloc.
 export function select(id) {
   state.selected = id;
