@@ -1,15 +1,22 @@
 // « docia carte » : Claude Code (sans fenêtre) construit la carte .docia du projet, tout seul.
 import { spawn } from 'node:child_process';
-import { appendFileSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fill, dociaCommand } from './init.mjs';
 
 const lockPath = dir => join(dir, '.docia', 'carte.lock');
 const cfgPath = dir => join(dir, '.docia', 'docia.json');
 
-// Vrai si la carte n'est encore que celle posée par « docia init ».
+// Vrai si la carte n'est encore que celle posée par « docia init » (repère « starter »,
+// ou une seule vue sans aucun lien ni vue de détail : carte de départ d'une ancienne version).
 export function isStarter(dir) {
-  try { return !!JSON.parse(readFileSync(cfgPath(dir), 'utf8')).starter; } catch { return false; }
+  try {
+    if (JSON.parse(readFileSync(cfgPath(dir), 'utf8')).starter) return true;
+    const levels = readdirSync(join(dir, '.docia', 'levels')).filter(f => f.endsWith('.json'));
+    if (levels.length !== 1) return false;
+    const root = JSON.parse(readFileSync(join(dir, '.docia', 'levels', levels[0]), 'utf8'));
+    return !(root.links || []).length && !(root.edges || []).length && !Object.values(root.nodes || {}).some(n => n.child);
+  } catch { return false; }
 }
 
 // Vrai si une construction tourne déjà (verrou dont le processus est vivant).
