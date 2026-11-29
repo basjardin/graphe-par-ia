@@ -17,6 +17,7 @@
 .einfo.sel text { fill: var(--surface); }
 .edges text { font-size: 11px; fill: var(--text2); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
 .edges text.left { text-anchor: start; }
+#labels > text { pointer-events: none; } /* textes au-dessus des blocs : ne bloquent pas les clics */
 
 .node { cursor: pointer; }
 .node .sh { fill: var(--surface); stroke: var(--border-strong); stroke-width: 0.5; }

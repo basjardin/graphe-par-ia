@@ -1,6 +1,7 @@
 // Mise en page « graph » : vue d'ensemble placée toute seule à partir des liens (aucune coordonnée à écrire).
 // Entrée : nodes, links [{ from, to, text?, how? }], zones [{ label, nodes: [ids] }] facultatives, col facultatif par bloc.
 import { NODE_W, NODE_H } from '../constants.js';
+import { spreadParallel, placeLabels } from './labels.js';
 
 export const COL_W = 185, ROW_H = 70, PAD_X = 20, PAD_TOP = 40, PAD_BOTTOM = 20, ZONE_GAP = 15, WRAP = 4;
 
@@ -105,24 +106,24 @@ export function layoutGraph(lvl) {
     else Object.assign(row, rows(b, col, lvl.links));
   }
 
+  // Écart entre colonnes : assez large pour le plus long texte de flèche horizontale (sinon il déborde sur les blocs).
+  const longest = Math.max(0, ...lvl.links.filter(l => col[l.from] !== col[l.to]).map(l => (l.text || '').length));
+  const colW = NODE_W + Math.min(150, Math.max(COL_W - NODE_W, longest * 6.4 + 26));
   // Bandes empilées ; toutes ont la largeur du schéma.
   const maxCol = Math.max(...Object.values(col));
-  const width = maxCol * COL_W + NODE_W + 2 * PAD_X;
+  const width = maxCol * colW + NODE_W + 2 * PAD_X;
   const zones = [];
   let y = 0;
   for (const b of bs) {
     const h = PAD_TOP + Math.max(...b.nodes.map(id => row[id])) * ROW_H + NODE_H + PAD_BOTTOM;
-    for (const id of b.nodes) Object.assign(lvl.nodes[id], { x: PAD_X + col[id] * COL_W, y: y + PAD_TOP + row[id] * ROW_H });
+    for (const id of b.nodes) Object.assign(lvl.nodes[id], { x: PAD_X + col[id] * colW, y: y + PAD_TOP + row[id] * ROW_H });
     if (b.framed) zones.push({ x: 0, y, w: width, h, label: b.label });
     y += h + ZONE_GAP;
   }
   lvl.zones = zones;
 
-  // Flèches : texte au-dessus si elle est plutôt horizontale, à droite sinon.
-  lvl.edges = lvl.links.map(l => {
-    const e = clip(lvl.nodes[l.from], lvl.nodes[l.to], 2);
-    const mx = (e.x1 + e.x2) / 2, my = (e.y1 + e.y2) / 2, flat = Math.abs(e.x2 - e.x1) >= Math.abs(e.y2 - e.y1);
-    return { ...e, from: l.from, to: l.to, text: l.text || '', how: l.how,
-      lx: flat ? mx : mx + 12, ly: flat ? my - 11 : my + 4, left: !flat };
-  });
+  // Flèches entre les bords des blocs ; flèches parallèles écartées ; textes placés hors des blocs.
+  lvl.edges = lvl.links.map(l => ({ ...clip(lvl.nodes[l.from], lvl.nodes[l.to], 2), from: l.from, to: l.to, text: l.text || '', how: l.how }));
+  spreadParallel(lvl.edges);
+  placeLabels(lvl.edges, Object.values(lvl.nodes));
 }

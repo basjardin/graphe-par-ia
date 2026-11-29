@@ -7,6 +7,7 @@ export const world = $('world');
 export const zonesG = $('zones');
 export const edgesG = $('edges');
 export const nodesG = $('nodes');
+export const labelsG = $('labels'); // textes et pastilles des flèches, au-dessus des blocs
 export const panel = $('panel');
 export const codeEl = $('code');
 export const crumbs = $('crumbs');

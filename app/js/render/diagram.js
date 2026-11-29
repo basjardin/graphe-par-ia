@@ -6,7 +6,7 @@ import { filesOf, fileSub } from '../files.js';
 import { THEAD_H } from '../layout/table.js';
 import { isWide } from '../layout/index.js';
 import { esc } from '../util.js';
-import { zonesG, edgesG, nodesG, count, keyEl } from './dom.js';
+import { zonesG, edgesG, nodesG, labelsG, count, keyEl } from './dom.js';
 import { paintTree } from './tree.js';
 
 // [[shapeOf]]
@@ -96,13 +96,14 @@ export function build() {
     (lvl.heads || []).map(h => `<text class="zl" x="${h.x}" y="${h.y}">${esc(h.label)}</text>`).join('') +
     tableHead(lvl);
 
-  // Flèches, avec pastille « i » cliquable quand elles ont une explication.
-  edgesG.innerHTML = lvl.edges.map((e, i) => {
-    const mx = (e.x1 + e.x2) / 2, my = (e.y1 + e.y2) / 2;
-    return `<line${e.cls ? ` class="${e.cls}"` : ''} data-edge="${i}" x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}"/>` +
-      (e.text ? `<text x="${e.lx}" y="${e.ly}"${e.left ? ' class="left"' : ''}>${e.text}</text>` : '') +
-      (e.how ? `<line class="hit" data-edge="${i}" x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}"/>` +
-        `<g class="einfo" data-edge="${i}"><circle cx="${mx}" cy="${my}" r="7.5"/><text x="${mx}" y="${my + 3.5}">i</text></g>` : '');
+  // Flèches sous les blocs ; leurs textes et pastilles « i » au-dessus (jamais cachés par un bloc).
+  edgesG.innerHTML = lvl.edges.map((e, i) =>
+    `<line${e.cls ? ` class="${e.cls}"` : ''} data-edge="${i}" x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}"/>` +
+    (e.how ? `<line class="hit" data-edge="${i}" x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}"/>` : '')).join('');
+  labelsG.innerHTML = lvl.edges.map((e, i) => {
+    const px = e.px ?? (e.x1 + e.x2) / 2, py = e.py ?? (e.y1 + e.y2) / 2;
+    return (e.text ? `<text x="${e.lx}" y="${e.ly}"${e.left ? ' class="left"' : ''}>${esc(e.text)}</text>` : '') +
+      (e.how ? `<g class="einfo" data-edge="${i}"><circle cx="${px}" cy="${py}" r="7.5"/><text x="${px}" y="${py + 3.5}">i</text></g>` : '');
   }).join('');
 
   // Blocs.
@@ -129,7 +130,7 @@ export function paintStates() {
     g.classList.toggle('group', hasChild(n));
     g.classList.toggle('sel', id === state.selected);
   });
-  edgesG.querySelectorAll('.einfo').forEach(g => g.classList.toggle('sel', +g.dataset.edge === state.selectedEdge));
+  labelsG.querySelectorAll('.einfo').forEach(g => g.classList.toggle('sel', +g.dataset.edge === state.selectedEdge));
   const todo = countTodo();
   count.textContent = todo === 0 ? 'Tout est relu' : `${todo} à relire`;
   paintTree();

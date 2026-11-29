@@ -71,6 +71,13 @@
       "path": "tests/helpers.mjs",
       "role": "Petits outils communs : remplir l'état avec de petites vues.",
       "child": "d-tests-helpers"
+    },
+    "labels": {
+      "t": "Test flèches",
+      "s": "labels.test.mjs",
+      "path": "tests/labels.test.mjs",
+      "role": "Vérifie que les textes de flèches évitent les blocs et que les flèches parallèles sont écartées.",
+      "child": "d-tests-labels-test"
     }
   },
   "zones": [
@@ -88,7 +95,8 @@
       "label": "Mises en page",
       "nodes": [
         "layout",
-        "graph"
+        "graph",
+        "labels"
       ]
     },
     {

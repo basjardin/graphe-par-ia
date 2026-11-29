@@ -43,6 +43,13 @@
       "path": "app/js/layout/sides.js",
       "role": "Place les blocs « utilisés plusieurs fois » à droite des mises en page de fichier.",
       "child": "d-app-js-layout-sides"
+    },
+    "labels": {
+      "t": "Textes de flèches",
+      "s": "labels.js",
+      "path": "app/js/layout/labels.js",
+      "role": "Place les textes et pastilles des flèches hors des blocs, et écarte les flèches qui se superposent.",
+      "child": "d-app-js-layout-labels"
     }
   },
   "zones": [
@@ -64,7 +71,8 @@
     {
       "label": "En commun",
       "nodes": [
-        "sides"
+        "sides",
+        "labels"
       ]
     }
   ],
@@ -102,6 +110,11 @@
     {
       "from": "table",
       "to": "sides",
+      "text": "utilise"
+    },
+    {
+      "from": "graph",
+      "to": "labels",
       "text": "utilise"
     }
   ]
