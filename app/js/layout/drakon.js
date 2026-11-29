@@ -7,7 +7,7 @@ export function layoutDrakon(lvl) {
   const hw = (W - 20) / 2;
   lvl.head.forEach((id, i) => Object.assign(N[id], { x: i * (hw + 20), y: 0, w: hw, h }));
   const top = h + 60, railX = W + 270, exits = [];
-  let y = top, prev = null, branch = null;
+  let y = top, prev = null, branch = null, loops = 0;
 
   // Déroulé principal, un bloc par ligne.
   for (const id of lvl.flow) {
@@ -25,7 +25,14 @@ export function layoutDrakon(lvl) {
     // Condition : le « non » va soit au rail de sortie, soit à un bloc posé à droite.
     if (n.shape === 'cond') {
       const cy = y + h / 2;
-      if (n.no === lvl.exit) {
+      const back = lvl.flow.indexOf(n.no);
+      if (back >= 0) {
+        // « non » vers un bloc du déroulé : rail court à droite, puis retour dans ce bloc.
+        const rx = W + 30 + 10 * (loops++), ty = top + back * (h + gap) + h / 2;
+        E.push({ x1: W, y1: cy, x2: rx, y2: cy, cls: 'seg', text: 'non', lx: W + 6, ly: cy - 6, left: true });
+        E.push({ x1: rx, y1: cy, x2: rx, y2: ty, cls: 'seg' });
+        E.push({ x1: rx, y1: ty, x2: W + 2, y2: ty, cls: 'flow' });
+      } else if (n.no === lvl.exit) {
         E.push({ x1: W, y1: cy, x2: railX, y2: cy, cls: 'seg', text: 'non', lx: W + 10, ly: cy - 6, left: true });
         exits.push(cy);
       } else {

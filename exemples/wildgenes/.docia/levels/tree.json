@@ -13,11 +13,11 @@
   ],
   "nodes": {
     "imports": {
-      "t": "import",
+      "t": "Outils de Minecraft et du mod utilisés",
       "names": [
         "import (13 lignes)"
       ],
-      "s": "Outils de Minecraft et du mod utilisés",
+      "s": "import",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/world/ModConfiguredFeatures.java",
       "sections": [
         "imports"
@@ -25,11 +25,11 @@
       "role": "La liste des classes dont ce fichier a besoin. Une seule vient du mod : ModBlocks."
     },
     "key": {
-      "t": "DESERT_OAK_KEY",
+      "t": "Nom de l'arbre : wildgenes:desert_oak",
       "names": [
         "DESERT_OAK_KEY"
       ],
-      "s": "Nom de l'arbre : wildgenes:desert_oak",
+      "s": "DESERT_OAK_KEY",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/world/ModConfiguredFeatures.java",
       "sections": [
         "key"
@@ -43,12 +43,12 @@
       ]
     },
     "recipe": {
-      "t": "bootstrap()",
+      "t": "Recette de l'arbre",
       "names": [
         "bootstrap(context)",
         "context.register(DESERT_OAK_KEY, …)"
       ],
-      "s": "Recette de l'arbre",
+      "s": "bootstrap()",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/world/ModConfiguredFeatures.java",
       "sections": [
         "recipe"
@@ -66,12 +66,12 @@
       ]
     },
     "trunk": {
-      "t": "StraightTrunkPlacer",
+      "t": "Tronc droit de 2 à 3 blocs",
       "names": [
         "BlockStateProvider.of(DESERT_OAK_LOGS)",
         "new StraightTrunkPlacer(2, 1, 0)"
       ],
-      "s": "Tronc droit de 2 à 3 blocs",
+      "s": "StraightTrunkPlacer",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/world/ModConfiguredFeatures.java",
       "sections": [
         "trunk"
@@ -89,12 +89,12 @@
       ]
     },
     "leaves": {
-      "t": "BlobFoliagePlacer",
+      "t": "Feuillage : petite boule de rayon 1",
       "names": [
         "BlockStateProvider.of(DESERT_OAK_LEAVES)",
         "new BlobFoliagePlacer(1, 0, 1)"
       ],
-      "s": "Feuillage : petite boule de rayon 1",
+      "s": "BlobFoliagePlacer",
       "state": "bad",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/world/ModConfiguredFeatures.java",
       "sections": [
@@ -120,11 +120,11 @@
       }
     },
     "size": {
-      "t": "TwoLayersFeatureSize",
+      "t": "Place libre exigée autour de l'arbre",
       "names": [
         "new TwoLayersFeatureSize(1, 0, 1)"
       ],
-      "s": "Place libre exigée autour de l'arbre",
+      "s": "TwoLayersFeatureSize",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/world/ModConfiguredFeatures.java",
       "sections": [
         "size"
@@ -143,12 +143,12 @@
         "trunk",
         "leaves"
       ],
-      "t": "ModBlocks",
+      "t": "Autre fichier du mod (externe)",
       "names": [
         "ModBlocks.DESERT_OAK_LOGS",
         "ModBlocks.DESERT_OAK_LEAVES"
       ],
-      "s": "Autre fichier du mod (externe)",
+      "s": "ModBlocks",
       "state": "ext",
       "role": "Le fichier qui crée les blocs. Ici on lui emprunte la bûche et les feuilles.",
       "sends": "On lui demande : la bûche et les feuilles",

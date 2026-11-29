@@ -21,8 +21,8 @@
   "exit": "exit",
   "nodes": {
     "imports": {
-      "t": "import (15 lignes)",
-      "s": "Classes utilisées",
+      "t": "Classes utilisées",
+      "s": "import (15 lignes)",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
       "sections": [
         "imports"
@@ -30,8 +30,8 @@
       "role": "La liste des classes dont ce fichier a besoin. Une seule vient du mod : ModConfiguredFeatures."
     },
     "mixin": {
-      "t": "@Mixin(SaplingBlock)",
-      "s": "Se colle sur la pousse",
+      "t": "Se colle sur la pousse",
+      "s": "@Mixin(SaplingBlock)",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
       "sections": [
         "mixin"
@@ -46,8 +46,8 @@
     },
     "recv": {
       "shape": "start",
-      "t": "wildgenes$mutate(world, pos, state, …)",
-      "s": "Minecraft appelle generate()",
+      "t": "Minecraft appelle generate()",
+      "s": "wildgenes$mutate(world, pos, state, …)",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
       "sections": [
         "recv"
@@ -77,8 +77,8 @@
     "c1": {
       "shape": "cond",
       "no": "exit",
-      "t": "state.isOf(Blocks.OAK_SAPLING)",
-      "s": "Pousse de chêne ?",
+      "t": "Pousse de chêne ?",
+      "s": "state.isOf(Blocks.OAK_SAPLING)",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
       "sections": [
         "c1"
@@ -97,8 +97,8 @@
     "c2": {
       "shape": "cond",
       "no": "exit",
-      "t": "state.get(SaplingBlock.STAGE) != 0",
-      "s": "Pousse prête (stade 1) ?",
+      "t": "Pousse prête (stade 1) ?",
+      "s": "state.get(SaplingBlock.STAGE) != 0",
       "state": "warn",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
       "sections": [
@@ -118,8 +118,8 @@
     "c3": {
       "shape": "cond",
       "no": "exit",
-      "t": "world.getBiome(pos).matchesKey(DESERT)",
-      "s": "Dans le désert ?",
+      "t": "Dans le désert ?",
+      "s": "world.getBiome(pos).matchesKey(DESERT)",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
       "sections": [
         "c3"
@@ -136,8 +136,8 @@
       }
     },
     "find": {
-      "t": "….get(ModConfiguredFeatures.DESERT_OAK_KEY)",
-      "s": "Cherche le plan de l'arbre",
+      "t": "Cherche le plan de l'arbre",
+      "s": "….get(ModConfiguredFeatures.DESERT_OAK_KEY)",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
       "sections": [
         "find"
@@ -157,8 +157,8 @@
     "found": {
       "shape": "cond",
       "no": "exit",
-      "t": "arbre != null",
-      "s": "Plan trouvé ?",
+      "t": "Plan trouvé ?",
+      "s": "arbre != null",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
       "sections": [
         "find"
@@ -173,8 +173,8 @@
       }
     },
     "place": {
-      "t": "setBlockState(pos, AIR) + arbre.generate(…)",
-      "s": "Retire la pousse, pose l'arbre",
+      "t": "Retire la pousse, pose l'arbre",
+      "s": "setBlockState(pos, AIR) + arbre.generate(…)",
       "state": "warn",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
       "sections": [
@@ -195,8 +195,8 @@
     "ok": {
       "shape": "cond",
       "no": "restore",
-      "t": "arbre.generate(…) == true",
-      "s": "Arbre posé ?",
+      "t": "Arbre posé ?",
+      "s": "arbre.generate(…) == true",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
       "sections": [
         "place"
@@ -204,8 +204,8 @@
       "role": "generate() renvoie false si l'arbre n'a pas pu être posé."
     },
     "restore": {
-      "t": "setBlockState(pos, state)",
-      "s": "Remet la pousse",
+      "t": "Remet la pousse",
+      "s": "setBlockState(pos, state)",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
       "sections": [
         "place"
@@ -221,8 +221,8 @@
     },
     "stop": {
       "shape": "end",
-      "t": "ci.cancel()",
-      "s": "Annule l'arbre normal",
+      "t": "Annule l'arbre normal",
+      "s": "ci.cancel()",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
       "sections": [
         "stop"
@@ -244,8 +244,8 @@
     },
     "exit": {
       "shape": "end",
-      "t": "return",
-      "s": "Minecraft fait son arbre normal",
+      "t": "Minecraft fait son arbre normal",
+      "s": "return",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
       "sections": [
         "c1",
@@ -262,8 +262,8 @@
         "find",
         "place"
       ],
-      "t": "ServerWorld world",
-      "s": "Le monde",
+      "t": "Le monde",
+      "s": "ServerWorld world",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
       "sections": [
         "recv"
@@ -276,8 +276,8 @@
         "c3",
         "place"
       ],
-      "t": "BlockPos pos",
-      "s": "La position",
+      "t": "La position",
+      "s": "BlockPos pos",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
       "sections": [
         "recv"
@@ -290,8 +290,8 @@
         "c1",
         "c2"
       ],
-      "t": "BlockState state",
-      "s": "Le bloc de la pousse",
+      "t": "Le bloc de la pousse",
+      "s": "BlockState state",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
       "sections": [
         "recv"
@@ -303,8 +303,8 @@
       "usedBy": [
         "mixin"
       ],
-      "t": "SaplingBlock",
-      "s": "Classe de Minecraft",
+      "t": "Classe de Minecraft",
+      "s": "SaplingBlock",
       "state": "ext",
       "role": "La classe de Minecraft qui gère les pousses. Le mod ne la modifie pas : il colle du code dedans.",
       "sends": "Reçoit : le code de ce fichier, collé dans generate()",
@@ -315,8 +315,8 @@
       "usedBy": [
         "find"
       ],
-      "t": "DESERT_OAK_KEY",
-      "s": "ModConfiguredFeatures",
+      "t": "ModConfiguredFeatures",
+      "s": "DESERT_OAK_KEY",
       "state": "ext",
       "role": "L'étiquette du plan de l'arbre, définie dans ModConfiguredFeatures.java.",
       "sends": "On lui demande : DESERT_OAK_KEY",

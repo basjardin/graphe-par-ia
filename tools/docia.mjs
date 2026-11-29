@@ -96,10 +96,11 @@ try {
     console.log('Claude construit la carte :');
     process.exitCode = (await buildMap(dir, s => console.log('  ' + s))) ? 0 : 1;
   } else if (cmd === 'check') {
-    const { errors, warnings } = checkProject(projectOr(opts));
+    const { errors, warnings, advice } = checkProject(projectOr(opts));
     for (const w of warnings) console.log('attention : ' + w);
+    for (const a of advice) console.log('à compléter : ' + a);
     for (const e of errors) console.log('ERREUR : ' + e);
-    console.log(errors.length ? `${errors.length} erreur(s).` : 'Carte .docia correcte.');
+    console.log(errors.length ? `${errors.length} erreur(s).` : advice.length ? `Format correct, mais ${advice.length} point(s) à compléter.` : 'Carte .docia correcte et complète.');
     process.exitCode = errors.length ? 1 : 0;
   } else if (cmd === 'map') {
     load(projectOr(opts));

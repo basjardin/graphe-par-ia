@@ -46,3 +46,14 @@ test('drakon : un « non » vers la sortie part sur le rail, sinon vers un bloc 
   assert.equal(lvl.nodes.out.y, lvl.nodes.end.y, 'sortie alignée sur le dernier bloc');
   assert.ok(lvl.edges.some(e => e.text === 'oui'));
 });
+
+test('drakon : un « non » vers un bloc du déroulé revient dans ce bloc par un rail à droite', () => {
+  const lvl = {
+    layout: 'drakon', flowW: 300, sideW: 100, head: [], exit: 'out', flow: ['c', 'a', 'b'],
+    nodes: { c: { t: 'c', shape: 'cond', no: 'b' }, a: { t: 'a' }, b: { t: 'b' }, out: { t: 'out' } },
+  };
+  layoutLevel(lvl);
+  const b = lvl.nodes.b, last = lvl.edges.find(e => e.x2 === 302 && e.y2 === b.y + b.h / 2);
+  assert.ok(last, 'flèche qui entre dans le bloc « b » par la droite');
+  assert.equal(lvl.nodes.b.x, 0, 'le bloc reste dans le déroulé');
+});

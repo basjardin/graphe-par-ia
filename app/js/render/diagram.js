@@ -20,14 +20,15 @@ function shapeOf(n) {
   return `<rect class="sh" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
 }
 
-// Bloc large (vues avec mise en page) : icône + titre + code.
+// Bloc large (vues avec mise en page) : icône + titre + code (« s », facultatif : titre centré sinon).
 function drawWide(id, n, k) {
   const pad = n.shape === 'cond' ? 18 : n.shape ? 16 : 10;
+  const room = n.w - pad - 18 - (n.shape === 'cond' ? 18 : 10);
   const icon = k === 'ext' ? '' :
-    `<svg class="ico" x="${n.x + pad}" y="${n.y + 12}" width="10" height="10" viewBox="0 0 10 10">${ICONS[k]}</svg>`;
+    `<svg class="ico" x="${n.x + pad}" y="${n.y + (n.s ? 12 : 19)}" width="10" height="10" viewBox="0 0 10 10">${ICONS[k]}</svg>`;
   return `<g class="node fnode${n.side ? ' side' : ''}" data-id="${id}">${shapeOf(n)}` + icon +
-    `<text class="t" x="${n.x + pad + 18}" y="${n.y + 20}">${esc(n.s)}</text>` +
-    `<text class="s mono" x="${n.x + pad + 18}" y="${n.y + 37}">${esc(n.t)}</text></g>`;
+    `<text class="t" x="${n.x + pad + 18}" y="${n.y + (n.s ? 20 : 28)}" data-fit="${room}">${esc(n.t)}</text>` +
+    (n.s ? `<text class="s mono" x="${n.x + pad + 18}" y="${n.y + 37}" data-fit="${room}">${esc(n.s)}</text>` : '') + '</g>';
 }
 
 // Ligne de tableau : une cellule par colonne.
@@ -39,10 +40,12 @@ function drawRow(id, n, lvl) {
     }).join('') + '</g>';
 }
 
-// Texte trop long pour le bloc : resserré pour tenir dans la largeur (charW = largeur moyenne d'une lettre).
-function fit(text, charW) {
-  const max = NODE_W - 14;
-  return String(text).length * charW > max ? ` textLength="${max}" lengthAdjust="spacingAndGlyphs"` : '';
+// Textes plus larges que leur bloc (mesurés après dessin) : resserrés pour tenir, jamais étirés.
+function fitTexts(root) {
+  root.querySelectorAll('text[data-fit]').forEach(t => {
+    const max = +t.dataset.fit;
+    if (t.getComputedTextLength() > max) { t.setAttribute('textLength', max); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+  });
 }
 
 // Bloc compact (vues d'ensemble) : titre centré + fichiers rattachés.
@@ -50,12 +53,13 @@ function drawSmall(id, n, k) {
   const icon = k === 'ext' ? '' :
     `<svg class="ico" x="${n.x + 7}" y="${n.y + 6}" width="10" height="10" viewBox="0 0 10 10">${ICONS[k]}</svg>`;
   const fsub = k === 'ext' ? null : fileSub(filesOf(currentId(), id));
-  const sub = fsub ? fsub.s : n.s;
+  const sub = fsub ? fsub.s : n.s || '';
+  const room = NODE_W - 14;
   return `<g class="node" data-id="${id}"><rect class="sh" x="${n.x}" y="${n.y}" width="${NODE_W}" height="${NODE_H}" rx="6"/>` +
     icon +
     (fsub && fsub.lc ? `<text class="lc" x="${n.x + NODE_W - 7}" y="${n.y + 14}">${fsub.lc}</text>` : '') +
-    `<text class="t" x="${n.x + NODE_W / 2}" y="${n.y + 27}"${fit(n.t, 7.4)}>${esc(n.t)}</text>` +
-    `<text class="s${fsub ? ' mono' : ''}" x="${n.x + NODE_W / 2}" y="${n.y + 42}"${fit(sub, fsub ? 5.8 : 6)}>${esc(sub)}</text></g>`;
+    `<text class="t" x="${n.x + NODE_W / 2}" y="${n.y + (sub ? 27 : 31)}" data-fit="${room}">${esc(n.t)}</text>` +
+    `<text class="s${fsub ? ' mono' : ''}" x="${n.x + NODE_W / 2}" y="${n.y + 42}" data-fit="${room}">${esc(sub)}</text></g>`;
 }
 
 function tableHead(lvl) {
@@ -100,6 +104,7 @@ export function build() {
     if (wide) return drawWide(id, n, k);
     return drawSmall(id, n, k);
   }).join('');
+  fitTexts(nodesG);
 }
 
 // Met à jour couleurs d'état et sélection sans redessiner.

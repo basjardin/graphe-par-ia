@@ -8,6 +8,7 @@ import { linkParents, attachFiles } from '../../app/js/files.js';
 import { parseSections } from '../../app/js/sections.js';
 import { applyReview } from '../../app/js/review.js';
 import { loadProject } from './project.mjs';
+import { adviceFor } from './advice.mjs';
 
 const clone = o => JSON.parse(JSON.stringify(o));
 
@@ -27,7 +28,7 @@ export function prepare(data) {
   return layoutErrors;
 }
 
-// Renvoie { errors, warnings, data } ; errors vide = projet correct.
+// Renvoie { errors, warnings, advice, data } ; errors vide = projet correct, advice vide = carte complète.
 export function checkProject(projectDir) {
   const data = loadProject(projectDir);
   const errors = [...data.errors, ...validateProject(data.config, data.levels)];
@@ -70,5 +71,5 @@ export function checkProject(projectDir) {
   // Avertissements : fichiers pas encore sur la carte.
   const lost = state.FILES.filter(f => !f.at);
   if (lost.length) warnings.push(`${lost.length} fichier(s) pas encore sur la carte : ${lost.map(f => f.p).join(', ')}`);
-  return { errors, warnings, data };
+  return { errors, warnings, advice: adviceFor(projectDir, data.files), data };
 }

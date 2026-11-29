@@ -154,8 +154,8 @@
   ],
   "nodes": {
     "imports": {
-      "t": "import (12 lignes)",
-      "s": "Classes utilisées",
+      "t": "Classes utilisées",
+      "s": "import (12 lignes)",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/block/ModBlocks.java",
       "sections": [
         "imports"
@@ -163,8 +163,8 @@
       "role": "La liste des classes dont ce fichier a besoin (types de blocs, registres, outils de Fabric)."
     },
     "register": {
-      "t": "register(String name, Block block)",
-      "s": "Appelée pour chaque ligne du tableau",
+      "t": "Appelée pour chaque ligne du tableau",
+      "s": "register(String name, Block block)",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/block/ModBlocks.java",
       "sections": [
         "register"
@@ -199,8 +199,8 @@
       }
     },
     "init": {
-      "t": "initialize()",
-      "s": "Appelée au lancement",
+      "t": "Appelée au lancement",
+      "s": "initialize()",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/block/ModBlocks.java",
       "sections": [
         "init"
@@ -208,8 +208,8 @@
       "role": "Fonction appelée une seule fois, par Wildgenes.java. Elle contient les trois règles à droite (hache, feu, onglets)."
     },
     "strip": {
-      "t": "StrippableBlockRegistry",
-      "s": "Colonne « Hache »",
+      "t": "Colonne « Hache »",
+      "s": "StrippableBlockRegistry",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/block/ModBlocks.java",
       "sections": [
         "strip"
@@ -223,8 +223,8 @@
       ]
     },
     "fire": {
-      "t": "FlammableBlockRegistry",
-      "s": "Colonne « Brûle »",
+      "t": "Colonne « Brûle »",
+      "s": "FlammableBlockRegistry",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/block/ModBlocks.java",
       "sections": [
         "fire"
@@ -245,8 +245,8 @@
       }
     },
     "tabs": {
-      "t": "ItemGroupEvents",
-      "s": "Colonne « Onglet »",
+      "t": "Colonne « Onglet »",
+      "s": "ItemGroupEvents",
       "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/block/ModBlocks.java",
       "sections": [
         "tabs"

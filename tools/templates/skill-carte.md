@@ -23,7 +23,12 @@ Format complet : `{{format}}`. Lis-le d'abord.
    - déroulé avec des conditions : `drakon` ; liste de parties : `file` ; liste de déclarations : `table` ;
    - un ensemble de fichiers : une vue `graph` de plus.
    - Parties d'un fichier : commentaire `// [[id]]` (ou `# [[id]]`) au-dessus dans le code, et `"sections": ["id"]` sur le bloc. Commentaire seulement, ne change pas le code.
+   - Dans une vue de détail, chaque bloc a `path` (son fichier) et `sections` : l'humain clique dessus pour voir ses lignes.
+   - Chaque bloc a `t` (titre lisible) et, si utile, `s` (le code court : nom de fonction, condition).
+   - `drakon` : `no` d'une condition = `exit`, un bloc posé à droite (hors `flow`), ou un bloc plus loin dans `flow`.
+   - Un dossier de code : une vue `graph` avec un bloc par fichier, et des vues de détail pour les gros fichiers.
 5. Chaque fichier doit avoir sa place : `path` ou `files` d'un bloc, ou un dossier parent sur la carte. Les fichiers sans intérêt (build, cache) vont dans `ignore` de `.docia/docia.json`. Groupes de la liste de gauche : `groups` de `docia.json`.
 6. Ne mets pas de `state` (sauf `ext`) : c'est le hook et l'humain qui gèrent la relecture.
-7. `{{docia}} check` jusqu'à « Carte .docia correcte », sans fichier « pas encore sur la carte ».
+7. `{{docia}} check` : corrige chaque erreur et chaque ligne « à compléter », puis relance.
+   Continue jusqu'à « Carte .docia correcte et complète ». Ne t'arrête pas avant : une carte incomplète n'aide pas l'humain.
 8. Résume à l'humain en 3 lignes : les vues créées et ce qu'il doit regarder en premier.
