@@ -2,6 +2,7 @@
 import { state } from './state.js';
 import { linkParents, attachFiles } from './files.js';
 import { layoutLevel } from './layout/index.js';
+import { validateProject, findCycles } from './validate.js';
 import { esc } from './util.js';
 import { initCamera } from './camera.js';
 import { initEvents } from './events.js';
@@ -19,6 +20,9 @@ async function loadProject() {
   state.PROJECT_DIR = data.dir;
   state.LEVELS = data.levels;
   state.LOAD_ERRORS = [...data.errors];
+  // Signale les erreurs de format, et coupe les boucles de vues qui bloqueraient l'app.
+  state.LOAD_ERRORS.push(...validateProject(state.CONFIG, state.LEVELS));
+  for (const c of findCycles(state.LEVELS)) delete state.LEVELS[c.level].nodes[c.node].child;
   linkParents();
   // Une vue qui ne se met pas en page est retirée et signalée, sans bloquer les autres.
   for (const [id, lvl] of Object.entries(state.LEVELS)) {
@@ -28,7 +32,6 @@ async function loadProject() {
   document.title = (state.CONFIG.name || 'Projet') + ' - lecteur de code';
   // Garde la vue ouverte si elle existe encore, sinon repart de la racine.
   const root = state.CONFIG.root || 'root';
-  if (!state.LEVELS[root]) state.LOAD_ERRORS.push(`Niveau de départ « ${root} » introuvable dans .docia/levels/`);
   state.trail = state.trail.filter(id => state.LEVELS[id]);
   if (!state.trail.length && state.LEVELS[root]) state.trail = [root];
   errorsEl.hidden = !state.LOAD_ERRORS.length;

@@ -15,3 +15,6 @@ wildgenes/run/
 # Divers
 .DS_Store
 Thumbs.db
+
+# Captures de tools/shots.mjs
+shots/

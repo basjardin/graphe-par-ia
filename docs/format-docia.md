@@ -1,0 +1,65 @@
+# Format `.docia`
+
+Dossier `.docia/` à la racine du projet documenté. Vérifié par `app/js/validate.js` (format) et `tools/validate.mjs` (format + disque).
+
+```
+.docia/
+  docia.json        réglages du projet
+  levels/<id>.json  une vue par fichier ; <id> = nom du fichier sans .json
+```
+
+## docia.json
+
+| Champ | Type | Rôle |
+|---|---|---|
+| `name` | texte | Nom affiché dans l'onglet. |
+| `root` | id de vue | Vue de départ (défaut `root`). |
+| `ignore` | liste de chemins | Fichiers/dossiers exclus de la liste (`build/`). |
+| `groups` | liste de `[nom, préfixe]` | Groupes de la liste de gauche ; premier préfixe qui correspond gagne. |
+
+## Une vue (`levels/<id>.json`)
+
+| Champ | Type | Rôle |
+|---|---|---|
+| `title` | texte | Titre dans le fil d'Ariane. **Requis.** |
+| `nodes` | objet `id -> bloc` | Les blocs. **Requis, au moins un.** |
+| `layout` | `file`, `drakon`, `table` ou absent | Absent : positions écrites à la main (`x`, `y`). |
+| `edges` | liste de flèches | Vue sans `layout` seulement. |
+| `zones` | liste `{ x, y, w, h, label }` | Cadres de fond, vue sans `layout`. |
+
+### Bloc
+
+| Champ | Type | Rôle |
+|---|---|---|
+| `t` | texte | Titre. **Requis.** |
+| `role` | texte | Une phrase : à quoi sert le bloc. **Requis.** |
+| `s` | texte | Sous-titre (code, nom technique). |
+| `x`, `y` | nombre | Position, requise sans `layout`. |
+| `path` | chemin | Fichier ou dossier (`/` final) du bloc. |
+| `files` | liste de chemins | Autres fichiers rattachés à ce bloc. |
+| `sections` | liste d'ids | Parties du fichier, marquées `// [[id]]` dans le code. `imports` existe toujours. |
+| `child` | id de vue | Double-clic : ouvre cette vue. |
+| `state` | `ok`, `warn`, `bad`, `ext` | Relu / modifié à relire / problème / externe. Défaut `ok`. |
+| `shape` | `cond`, `start`, `end` | Forme (vue `drakon`). |
+| `no` | id de bloc | Condition : où va la réponse « non ». |
+| `side` + `usedBy` | booléen + ids | Bloc « utilisé plusieurs fois », relié à ses utilisateurs. |
+| `uses` | liste `[nom, explication]` | Outils utilisés. |
+| `names` | liste de textes | Noms dans le code. |
+| `review` | `{ verdict: ok\|watch, good: [], watch: [] }` | Avis de relecture. |
+| `sends`, `gets` | texte | Bloc externe : ce qu'il envoie / attend. |
+
+Un fichier du projet est rattaché au bloc dont `path`/`files` est exactement son chemin (la vue la plus profonde gagne), sinon au bloc du dossier parent le plus proche. Les blocs `sections`, `side` ou `ext` ne prennent pas de fichiers.
+
+### Flèche (vue sans `layout`)
+
+`{ x1, y1, x2, y2 }` requis. Option : `text`, `lx`, `ly` (position du texte), `left`, `from` + `to` (ids de blocs), `how` (explication, demande `from` et `to`).
+
+### Mises en page
+
+- `file` : `flowW`, `sideW`, `flow` (ids, de haut en bas).
+- `drakon` : `flowW`, `sideW`, `head` (ids d'en-tête), `flow`, `exit` (bloc de sortie). Chaque `cond` du `flow` a un `no`.
+- `table` : `above` (ids, le premier a `path`), `below` (ids), `cols` (`{ k, label, w, mono? }`), `rows` (`{ name, ... }`, une ligne par élément).
+
+## Erreurs
+
+L'app affiche les erreurs dans un bandeau rouge sans planter. Une boucle de vues (`child` qui revient en arrière) est coupée et signalée.

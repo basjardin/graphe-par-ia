@@ -1,0 +1,51 @@
+// Vérification complète avant de rendre un travail : node tools/check.mjs
+// 1. taille des fichiers  2. tests unitaires  3. format .docia  4. rendu dans Chrome
+import { spawnSync } from 'node:child_process';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { ROOT } from './lib/project.mjs';
+import { checkProject } from './lib/checks.mjs';
+import { findChrome } from './browser.mjs';
+import { renderCheck } from './render.mjs';
+
+const MAX_LINES = 250;
+const CODE_DIRS = ['app', 'tools', 'tests'];
+const failures = [];
+const step = (name, problems) => {
+  console.log(`${problems.length ? '✗' : '✓'} ${name}`);
+  for (const p of problems) console.log('    ' + p);
+  failures.push(...problems);
+};
+
+// 1. Aucun fichier de code ne dépasse MAX_LINES lignes (garde les fichiers faciles à partager entre agents).
+function walk(dir) {
+  return readdirSync(dir).flatMap(name => {
+    const full = join(dir, name);
+    if (name === '__pycache__' || name === 'node_modules') return [];
+    return statSync(full).isDirectory() ? walk(full) : [full];
+  });
+}
+const tooLong = CODE_DIRS.flatMap(d => walk(join(ROOT, d)))
+  .filter(f => /\.(js|mjs|py|css|html)$/.test(f))
+  .map(f => [relative(ROOT, f).replace(/\\/g, '/'), readFileSync(f, 'utf8').split('\n').length])
+  .filter(([, n]) => n > MAX_LINES)
+  .map(([f, n]) => `${f} : ${n} lignes (max ${MAX_LINES}, à découper)`);
+step(`Fichiers de ${MAX_LINES} lignes max`, tooLong);
+
+// 2. Tests unitaires (node --test).
+const testFiles = readdirSync(join(ROOT, 'tests')).filter(f => f.endsWith('.test.mjs')).map(f => join('tests', f));
+const t = spawnSync(process.execPath, ['--test', ...testFiles], { cwd: ROOT, encoding: 'utf8' });
+const summary = (t.stdout.match(/ℹ (pass|fail) \d+/g) || []).join(', ');
+step(`Tests unitaires (${summary})`, t.status === 0 ? [] : [t.stdout.split('\n').filter(l => /✖|Error|expected|actual/.test(l)).slice(0, 30).join('\n    ')]);
+
+// 3. Format .docia du projet exemple.
+const { errors, warnings } = checkProject(join(ROOT, 'wildgenes'));
+step('Format .docia (wildgenes)', errors);
+for (const w of warnings) console.log('    attention : ' + w);
+
+// 4. Rendu de chaque vue dans Chrome.
+if (findChrome()) step('Rendu dans Chrome', await renderCheck(join(ROOT, 'wildgenes')));
+else console.log('- Rendu dans Chrome : sauté (Chrome introuvable)');
+
+console.log(failures.length ? `\nÉCHEC : ${failures.length} problème(s).` : '\nTout est vert.');
+process.exit(failures.length ? 1 : 0);

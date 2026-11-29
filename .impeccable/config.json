@@ -25,7 +25,7 @@
         "rule": "codex-grid-background",
         "value": "*",
         "files": [
-          "app/style.css"
+          "app/css/base.css"
         ],
         "createdAt": "2026-11-28T22:47:49.116Z",
         "reason": "agent: .stage is a pan/zoom diagram canvas; dot grid follows view (applyView), canvas surface exception"

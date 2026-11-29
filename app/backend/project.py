@@ -1,0 +1,89 @@
+"""Lecture d'un projet .docia sur le disque : réglages, vues, fichiers."""
+import json
+import os
+
+ALWAYS_IGNORED = {".git", ".docia", "node_modules", "__pycache__"}
+
+
+class Project:
+    def __init__(self, root):
+        self.root = os.path.realpath(root)
+        self.docia = os.path.join(self.root, ".docia")
+
+    def exists(self):
+        return os.path.isdir(self.docia)
+
+    def inside(self, full):
+        """Vrai si le chemin absolu est dans le projet (bloque les ../)."""
+        return full == self.root or full.startswith(self.root + os.sep)
+
+    def resolve(self, rel):
+        """Chemin relatif (avec /) -> chemin absolu, ou None s'il sort du projet."""
+        full = os.path.realpath(os.path.join(self.root, rel))
+        return full if self.inside(full) else None
+
+    def config(self):
+        return read_json(os.path.join(self.docia, "docia.json"), {})
+
+    def load_levels(self):
+        """Toutes les vues .docia/levels/*.json ; un JSON cassé devient une erreur, pas un plantage."""
+        folder = os.path.join(self.docia, "levels")
+        levels, errors = {}, []
+        if os.path.isdir(folder):
+            for name in sorted(os.listdir(folder)):
+                if not name.endswith(".json"):
+                    continue
+                try:
+                    levels[name[:-5]] = read_json(os.path.join(folder, name))
+                except json.JSONDecodeError as e:
+                    errors.append(f"{name} : JSON invalide ({e})")
+        return levels, errors
+
+    def list_files(self):
+        """Tous les fichiers du projet (chemins relatifs, avec /), sauf ceux ignorés."""
+        ignore = [p.rstrip("/") for p in self.config().get("ignore", [])]
+        out = []
+        for dirpath, dirnames, filenames in os.walk(self.root):
+            rel_dir = os.path.relpath(dirpath, self.root).replace(os.sep, "/")
+            rel_dir = "" if rel_dir == "." else rel_dir + "/"
+            # Élague les dossiers ignorés avant d'y descendre.
+            dirnames[:] = sorted(
+                d for d in dirnames
+                if d not in ALWAYS_IGNORED and (rel_dir + d) not in ignore
+            )
+            for name in sorted(filenames):
+                rel = rel_dir + name
+                if rel in ignore:
+                    continue
+                out.append({"p": rel, "n": count_lines(os.path.join(dirpath, name))})
+        return out
+
+    def payload(self):
+        """Tout ce dont l'app a besoin, en un seul objet (réponse de /api/project)."""
+        levels, errors = self.load_levels()
+        return {
+            "config": self.config(),
+            "dir": self.root.replace(os.sep, "/") + "/",
+            "levels": levels,
+            "errors": errors,
+            "files": self.list_files(),
+        }
+
+
+def read_json(path, default=None):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return default
+
+
+def count_lines(full):
+    try:
+        with open(full, "rb") as f:
+            data = f.read(2_000_000)
+    except OSError:
+        return 0
+    if b"\0" in data[:8000]:
+        return 0  # binaire (image...)
+    return data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)

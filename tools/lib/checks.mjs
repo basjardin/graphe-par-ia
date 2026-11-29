@@ -1,0 +1,65 @@
+// Vérification complète d'un projet : format, fichiers sur le disque, sections [[id]], mises en page.
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { state } from '../../app/js/state.js';
+import { validateProject, findCycles } from '../../app/js/validate.js';
+import { layoutLevel } from '../../app/js/layout/index.js';
+import { linkParents, attachFiles } from '../../app/js/files.js';
+import { parseSections } from '../../app/js/sections.js';
+import { loadProject } from './project.mjs';
+
+const clone = o => JSON.parse(JSON.stringify(o));
+
+// Charge le projet dans l'état partagé de l'app, comme le fait main.js.
+export function prepare(data) {
+  state.CONFIG = data.config || {};
+  state.PROJECT_DIR = data.dir;
+  state.LEVELS = clone(data.levels);
+  for (const c of findCycles(state.LEVELS)) delete state.LEVELS[c.level].nodes[c.node].child;
+  linkParents();
+  const layoutErrors = [];
+  for (const [id, lvl] of Object.entries(state.LEVELS)) {
+    try { layoutLevel(lvl); } catch (err) { layoutErrors.push(`${id}.json : mise en page impossible (${err.message})`); delete state.LEVELS[id]; }
+  }
+  state.FILES = attachFiles(data.files);
+  return layoutErrors;
+}
+
+// Renvoie { errors, warnings, data } ; errors vide = projet correct.
+export function checkProject(projectDir) {
+  const data = loadProject(projectDir);
+  const errors = [...data.errors, ...validateProject(data.config, data.levels)];
+  const warnings = [];
+  errors.push(...prepare(data));
+
+  // Positions : chaque bloc doit finir avec des coordonnées valides.
+  for (const [lid, lvl] of Object.entries(state.LEVELS)) {
+    for (const [id, n] of Object.entries(lvl.nodes)) {
+      if (![n.x, n.y].every(Number.isFinite)) errors.push(`${lid}.json : bloc « ${id} » sans position après mise en page (absent de flow/head/... ?)`);
+    }
+  }
+
+  // Chemins et sections : ce que la carte cite doit exister dans le code.
+  const textCache = {};
+  const text = p => (textCache[p] ??= readFileSync(join(projectDir, p), 'utf8').replace(/\r\n/g, '\n').split('\n'));
+  for (const [lid, lvl] of Object.entries(data.levels)) {
+    for (const [id, n] of Object.entries(lvl.nodes || {})) {
+      if (!n || n.state === 'ext') continue;
+      for (const p of [n.path, ...(n.files || [])].filter(Boolean)) {
+        if (!existsSync(join(projectDir, p))) errors.push(`${lid}.json : bloc « ${id} » cite « ${p} », introuvable`);
+      }
+      if (!n.path || !n.sections || !n.sections.length) continue;
+      const full = join(projectDir, n.path);
+      if (!existsSync(full) || statSync(full).isDirectory()) continue;
+      const found = parseSections(text(n.path));
+      for (const s of n.sections) {
+        if (!found[s]) errors.push(`${lid}.json : bloc « ${id} » : section [[${s}]] absente de ${n.path}`);
+      }
+    }
+  }
+
+  // Avertissements : fichiers pas encore sur la carte, blocs à relire.
+  const lost = state.FILES.filter(f => !f.at);
+  if (lost.length) warnings.push(`${lost.length} fichier(s) pas encore sur la carte : ${lost.map(f => f.p).join(', ')}`);
+  return { errors, warnings, data };
+}
