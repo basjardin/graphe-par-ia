@@ -6,7 +6,8 @@
     "tools/__pycache__/",
     "build/",
     ".gradle/",
-    "run/"
+    "run/",
+    "CLAUDE.md"
   ],
   "groups": [
     [

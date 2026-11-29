@@ -6,7 +6,10 @@ Dossier `.docia/` à la racine du projet documenté. Vérifié par `app/js/valid
 .docia/
   docia.json        réglages du projet
   levels/<id>.json  une vue par fichier ; <id> = nom du fichier sans .json
+  review.json       états de relecture (écrit par l'app et l'outil docia, pas à la main)
 ```
+
+Toujours ignorés dans la liste des fichiers : `.git`, `.docia`, `.claude`, `node_modules`, `__pycache__`.
 
 ## docia.json
 
@@ -62,6 +65,16 @@ Un fichier du projet est rattaché au bloc dont `path`/`files` est exactement so
 - `file` : `flowW`, `sideW`, `flow` (ids, de haut en bas).
 - `drakon` : `flowW`, `sideW`, `head` (ids d'en-tête), `flow`, `exit` (bloc de sortie). Chaque `cond` du `flow` a un `no`.
 - `table` : `above` (ids, le premier a `path`), `below` (ids), `cols` (`{ k, label, w, mono? }`), `rows` (`{ name, ... }`, une ligne par élément).
+
+## review.json
+
+```json
+{ "nodes": { "mix:c3": { "state": "warn", "at": "2026-11-29T14:23:16+01:00", "why": "modifié par l'IA (Edit)" } } }
+```
+
+- Clé `vue:bloc` ; `state` : `ok` (relu), `warn` (à relire), `bad` (problème). Prime sur le `state` écrit dans la vue.
+- `warn` : écrit par le hook (`docia hook`) ou `docia touched`. `bad` : `docia flag`. `ok` : bouton « Marquer relu ».
+- Un groupe (bloc avec `child`) prend le pire état entre le sien et ceux de ses blocs.
 
 ## Erreurs
 

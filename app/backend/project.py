@@ -4,7 +4,7 @@ import os
 
 from . import review
 
-ALWAYS_IGNORED = {".git", ".docia", "node_modules", "__pycache__"}
+ALWAYS_IGNORED = {".git", ".docia", ".claude", "node_modules", "__pycache__"}
 
 
 class Project:

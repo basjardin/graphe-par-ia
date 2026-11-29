@@ -1,44 +1,53 @@
 # doc ia : lecteur de code pour suivre ce que l'IA code
 
 App web locale : affiche la carte d'un projet (`.docia/`), les blocs à relire, le code de chaque bloc.
-Projet exemple : `wildgenes/` (mod Minecraft). `maquette/` = ancienne maquette, référence seulement, ne pas modifier.
+Se met à jour en direct pendant que l'IA code. Projet exemple : `wildgenes/` (mod Minecraft).
+`maquette/` = ancienne maquette, référence seulement, ne pas modifier.
 
 ## Lancer
 
 - App : `python app/server.py wildgenes 5174` puis http://localhost:5174
-- Vérif complète : `node tools/check.mjs` (taille des fichiers, tests, format, rendu Chrome)
+- Vérif complète : `node tools/check.mjs` (taille des fichiers, tests, format, rendu Chrome, bout-en-bout)
 - Tests seuls : `npm test` ; format seul : `node tools/validate.mjs wildgenes`
+- Outil pour l'IA : `node tools/docia.mjs` (check, map, todo, touched, flag, hook)
 - Captures des vues : `node tools/shots.mjs wildgenes shots`
 
 ## Carte des fichiers
 
 | Fichier | Rôle |
 |---|---|
-| `app/server.py` | Entrée du serveur ; `--dump` affiche le projet en JSON. |
+| `app/server.py` | Entrée du serveur ; branche les routes ; `--dump` affiche le projet en JSON. |
 | `app/backend/project.py` | Lecture du projet : réglages, vues, liste des fichiers. |
 | `app/backend/web.py` | HTTP : fichiers de l'app, `/api/project`, `/code/`, `/list/`. |
-| `app/js/main.js` | Démarrage : charge le projet, valide, met en page. |
+| `app/backend/review.py` | `.docia/review.json` ; `POST /api/review` (« Marquer relu »). |
+| `app/backend/live.py` | Surveille le projet ; `/api/events` (rechargement en direct). |
+| `app/js/main.js` | Démarrage et rechargement : charge, valide, met en page, applique review.json. |
 | `app/js/state.js` | État partagé (vues, fichiers, sélection, caméra). |
 | `app/js/model.js` | Règles des blocs : type, état, relecture. |
 | `app/js/files.js` | Rattachement des fichiers aux blocs. |
 | `app/js/sections.js` | Sections `[[id]]` du code, coloration. |
 | `app/js/validate.js` | Validateur du format `.docia` (pur). |
+| `app/js/review.js` | États de review.json appliqués aux blocs, clés `vue:bloc`. |
 | `app/js/layout/*.js` | Une mise en page par fichier (`graph` auto, `file`, `drakon`, `table`). |
 | `app/js/render/*.js` | Dessin : schéma, liste, panneau, lecteur de code, fil d'Ariane. |
 | `app/js/camera.js` | Zoom et déplacement. |
-| `app/js/actions.js` | Navigation : afficher, sélectionner, ouvrir. |
+| `app/js/actions.js` | Navigation : afficher, rafraîchir, sélectionner, ouvrir. |
 | `app/js/events.js` | Clics et touches. |
+| `app/js/api.js`, `live.js` | Écriture vers le serveur ; écoute des changements. |
 | `app/css/*.css` | Styles (ordre de chargement important : base, code, diagram). |
-| `tools/` | Outils Node : vérif, rendu Chrome, captures. |
-| `tests/` | Tests `node --test` des modules purs. |
+| `tools/docia.mjs` | Outil en ligne de commande pour l'IA ; logique dans `tools/lib/`. |
+| `tools/check.mjs`, `render.mjs`, `browser.mjs` | Vérif complète ; Chrome sans fenêtre. |
+| `tests/` | Tests `node --test`. |
 | `docs/format-docia.md` | Format des fichiers `.docia`. |
+| `docs/consignes-ia.md` | Consignes à copier dans le CLAUDE.md d'un projet documenté. |
 
 ## Règles
 
 - Lancer `node tools/check.mjs` avant de rendre un travail. Tout doit être vert.
 - Aucun fichier de code de plus de 250 lignes : découper sinon.
-- Modules purs (`state`, `model`, `files`, `sections`, `validate`, `layout/*`) : pas de DOM, testables sous Node.
+- Modules purs (`state`, `model`, `files`, `sections`, `validate`, `review`, `layout/*`) : pas de DOM, testables sous Node.
 - Une tâche = ses fichiers. Deux tâches en parallèle ne touchent jamais le même fichier.
 - Nouveau champ du format `.docia` : l'ajouter dans `validate.js`, `docs/format-docia.md` et un test.
+- Les tests qui écrivent (review.json, fichiers) travaillent sur une copie temporaire, jamais sur `wildgenes/`.
 - Commentaires : une ligne, en français, sur les étapes importantes (pas sur chaque ligne).
 - Textes de l'interface en français simple.
