@@ -32,6 +32,7 @@ async function loadProject() {
     try { layoutLevel(lvl); } catch (err) { state.LOAD_ERRORS.push(`${id}.json : ${err.message}`); delete state.LEVELS[id]; }
   }
   applyReview(state.LEVELS, data.review);
+  state.RAW_FILES = data.files;
   state.FILES = attachFiles(data.files);
   document.title = (state.CONFIG.name || 'Projet') + ' - lecteur de code';
   // Garde la vue ouverte si elle existe encore, sinon repart de la racine.

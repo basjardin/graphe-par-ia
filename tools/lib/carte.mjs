@@ -40,10 +40,13 @@ function describe(tool) {
   return tool.name;
 }
 
-// Lance Claude ; onStep(texte) à chaque étape. Renvoie true si la carte a été construite.
-export function buildMap(dir, onStep = () => {}) {
-  const prompt = fill('skill-carte.md', dociaCommand()).replace(/^---[\s\S]*?---\n/, '') +
-    '\n\nTu travailles seul, sans poser de question. Dans le code du projet, ajoute seulement des commentaires [[id]], ne change rien d\'autre.\n';
+const RULES = '\n\nTu travailles seul, sans poser de question. Dans le code du projet, ajoute seulement des commentaires [[id]], ne change rien d\'autre.\n';
+const ROUNDS = 3; // tours de Claude au maximum pour compléter la carte
+
+// Construit la carte : Claude travaille, docia vérifie la couverture, Claude reprend ce qui manque.
+// onStep(texte) à chaque étape. Renvoie true si la carte est correcte et complète.
+export async function buildMap(dir, onStep = () => {}) {
+  const { checkProject } = await import('./checks.mjs');
   const log = join(dir, '.docia', 'carte.log');
   const step = text => {
     writeFileSync(lockPath(dir), JSON.stringify({ pid: process.pid, step: text, at: new Date().toISOString() }));
@@ -51,17 +54,48 @@ export function buildMap(dir, onStep = () => {}) {
     onStep(text);
   };
   writeFileSync(log, '');
-  step('démarre');
+  let prompt = fill('skill-carte.md', dociaCommand()).replace(/^---[\s\S]*?---\n/, '') + RULES;
+  let left = [], error = null;
+  for (let round = 1; round <= ROUNDS; round++) {
+    step(round === 1 ? 'démarre' : `tour ${round} : ${left.length} point(s) à compléter`);
+    const r = await runClaude(dir, prompt, step, log);
+    if (!r.ok) { error = r.error; break; }
+    // Vérification indépendante de Claude : erreurs de format + couverture de chaque fichier et dossier.
+    const { errors, advice } = checkProject(dir);
+    left = [...errors.map(e => 'ERREUR : ' + e), ...advice];
+    if (!left.length) break;
+    prompt = `La carte .docia de ce projet n'est pas finie. « ${dociaCommand()} check » signale encore :\n` +
+      left.map(l => '- ' + l).join('\n') + '\n\nComplète-la en suivant ces consignes :\n\n' +
+      fill('skill-carte.md', dociaCommand()).replace(/^---[\s\S]*?---\n/, '') + RULES;
+  }
+  const success = !error && !left.length;
+  // Carte complète : elle n'est plus « de départ ».
+  if (success) {
+    try {
+      const cfg = JSON.parse(readFileSync(cfgPath(dir), 'utf8'));
+      delete cfg.starter;
+      writeFileSync(cfgPath(dir), JSON.stringify(cfg, null, 2) + '\n', 'utf8');
+    } catch { /* docia.json illisible : check le signalera */ }
+  }
+  const end = error ? `échec : ${error}` : left.length ? `carte incomplète après ${ROUNDS} tours : ${left.length} point(s) restent (docia check)` : 'carte terminée, complète';
+  appendFileSync(log, end + '\n' + left.join('\n') + '\n');
+  onStep(end);
+  if (existsSync(lockPath(dir))) rmSync(lockPath(dir), { force: true });
+  return success;
+}
 
+// Un passage de Claude Code sans fenêtre ; renvoie { ok, error }.
+function runClaude(dir, prompt, step, log) {
   return new Promise(resolve => {
     const args = ['-p', '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits',
       '--allowedTools', 'Read', 'Glob', 'Grep', 'Edit', 'Write', 'Bash(node:*)'];
-    let proc;
     const bin = findClaude();
-    if (!bin) return finish(false, 'Claude Code introuvable : installe-le, ou donne son chemin dans la variable CLAUDE_BIN');
-    try { proc = spawn(bin.includes(' ') && /\.cmd$/i.test(bin) ? `"${bin}"` : bin, args, { cwd: dir, stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, DOCIA_NO_HOOK: '1' }, ...spawnOptions(bin) }); } catch (err) { return finish(false, err.message); }
-    process.on('exit', () => proc.kill()); // docia arrêté : Claude aussi
-    proc.on('error', err => finish(false, err.code === 'ENOENT' ? 'Claude Code introuvable (commande « claude »)' : err.message));
+    if (!bin) return resolve({ ok: false, error: 'Claude Code introuvable : installe-le, ou donne son chemin dans la variable CLAUDE_BIN' });
+    let proc;
+    try { proc = spawn(bin.includes(' ') && /\.cmd$/i.test(bin) ? `"${bin}"` : bin, args, { cwd: dir, stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, DOCIA_NO_HOOK: '1' }, ...spawnOptions(bin) }); } catch (err) { return resolve({ ok: false, error: err.message }); }
+    const kill = () => proc.kill();
+    process.on('exit', kill); // docia arrêté : Claude aussi
+    proc.on('error', err => resolve({ ok: false, error: err.message }));
     proc.stdin.end(prompt);
 
     // Flux JSON ligne par ligne : une étape par outil utilisé, puis le résultat final.
@@ -77,24 +111,9 @@ export function buildMap(dir, onStep = () => {}) {
       }
     });
     proc.stderr.on('data', d => appendFileSync(log, String(d)));
-    proc.on('exit', () => finish(ok, ok ? null : 'Claude s\'est arrêté avant la fin (voir .docia/carte.log)'));
-
-    let done = false;
-    function finish(success, error) {
-      if (done) return;
-      done = true;
-      // Carte construite : elle n'est plus « de départ ».
-      if (success) {
-        try {
-          const cfg = JSON.parse(readFileSync(cfgPath(dir), 'utf8'));
-          delete cfg.starter;
-          writeFileSync(cfgPath(dir), JSON.stringify(cfg, null, 2) + '\n', 'utf8');
-        } catch { /* docia.json illisible : check le signalera */ }
-      }
-      appendFileSync(log, success ? 'Carte terminée.\n' : `Échec : ${error}\n`);
-      onStep(success ? 'carte terminée' : 'échec : ' + error);
-      if (existsSync(lockPath(dir))) rmSync(lockPath(dir), { force: true });
-      resolve(success);
-    }
+    proc.on('exit', () => {
+      process.off('exit', kill);
+      resolve(ok ? { ok } : { ok, error: 'Claude s\'est arrêté avant la fin (voir .docia/carte.log)' });
+    });
   });
 }

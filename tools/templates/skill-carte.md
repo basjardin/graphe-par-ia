@@ -27,7 +27,13 @@ Format complet : `{{format}}`. Lis-le d'abord.
    - Chaque bloc a `t` (titre lisible) et, si utile, `s` (le code court : nom de fonction, condition).
    - `drakon` : `no` d'une condition = `exit`, un bloc posé à droite (hors `flow`), ou un bloc plus loin dans `flow`.
    - Un dossier de code : une vue `graph` avec un bloc par fichier, et des vues de détail pour les gros fichiers.
-5. Chaque fichier doit avoir sa place : `path` ou `files` d'un bloc, ou un dossier parent sur la carte. Les fichiers sans intérêt (build, cache) vont dans `ignore` de `.docia/docia.json`. Groupes de la liste de gauche : `groups` de `docia.json`.
+5. Tout est décrit, sans exception (« docia check » le vérifie) :
+   - chaque fichier de code a son propre bloc (`path` ou `files`) avec un `role` ;
+   - chaque fichier de code de 15 lignes ou plus a sa vue de détail (organigramme) ;
+   - chaque dossier qui contient des fichiers a un bloc qui le décrit (`path`, ou `files` d'un bloc qui regroupe plusieurs dossiers proches) ;
+     par exemple une vue `graph` pour un dossier de fichiers générés, avec un bloc par sous-dossier ;
+   - chaque fichier à la racine est décrit, ou mis dans `ignore`.
+   Chaque fichier doit aussi avoir sa place : `path` ou `files` d'un bloc, ou un dossier parent sur la carte. Les fichiers sans intérêt (build, cache) vont dans `ignore` de `.docia/docia.json`. Groupes de la liste de gauche : `groups` de `docia.json`.
 6. Ne mets pas de `state` (sauf `ext`) : c'est le hook et l'humain qui gèrent la relecture.
 7. `{{docia}} check` : corrige chaque erreur et chaque ligne « à compléter », puis relance.
    Continue jusqu'à « Carte .docia correcte et complète ». Ne t'arrête pas avant : une carte incomplète n'aide pas l'humain.

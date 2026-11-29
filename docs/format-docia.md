@@ -79,3 +79,15 @@ Un fichier du projet est rattaché au bloc dont `path`/`files` est exactement so
 ## Erreurs
 
 L'app affiche les erreurs dans un bandeau rouge sans planter. Une boucle de vues (`child` qui revient en arrière) est coupée et signalée.
+
+## Carte complète (« docia check » : lignes « à compléter »)
+
+Règles de couverture, dans `app/js/advice.js` (aussi affichées en bas de la liste de fichiers de l'app) :
+
+- chaque fichier de code a son propre bloc (`path` ou `files`) avec un `role` non vide ;
+- chaque fichier de code de 15 lignes ou plus a sa vue de détail (`child` du bloc, ou bloc dans une vue de détail) ;
+- chaque dossier qui contient des fichiers est le `path` ou dans les `files` d'un bloc (ou tous ses fichiers sont décrits) ;
+- chaque fichier à la racine est décrit, ou dans `ignore` ;
+- dans une vue de détail, chaque bloc a `path` et `sections`.
+
+`docia carte` relance Claude (3 tours max) tant que ces règles ne sont pas toutes respectées.

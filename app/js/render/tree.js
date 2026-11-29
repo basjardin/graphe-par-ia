@@ -2,6 +2,7 @@
 import { state, current, currentId } from '../state.js';
 import { levelsUnder, filesOf, sumLines, fileLabel } from '../files.js';
 import { esc } from '../util.js';
+import { coverage } from '../advice.js';
 import { treeEl } from './dom.js';
 
 // Dessine la liste, rangée par groupes.
@@ -18,7 +19,16 @@ export function drawTree() {
         return `<li><button type="button" data-fi="${i}"><span class="fn">${esc(fileLabel(f))}</span>` +
           `<span class="fl">${f.count ? f.count + ' fich.' : f.n + ' l.'}</span></button></li>`;
       }).join('') + '</ul>').join('') +
-    `<div class="tfoot">${FILES.some(f => !f.at) ? `<b>${FILES.filter(f => !f.at).length} fichier(s) pas encore sur la carte.</b> ` : 'Chaque fichier a sa place sur la carte. '}Clic : le montrer.</div>`;
+    `<div class="tfoot">${FILES.some(f => !f.at) ? `<b>${FILES.filter(f => !f.at).length} fichier(s) pas encore sur la carte.</b> ` : 'Chaque fichier a sa place sur la carte. '}Clic : le montrer.` +
+    coverageHtml() + '</div>';
+}
+
+// Ce qui n'est pas encore décrit (mêmes règles que « docia check »), en détail au survol.
+function coverageHtml() {
+  const left = coverage(state.RAW_FILES, 8);
+  return left.length
+    ? `<div class="tcover" title="${esc(left.join('\n')).replace(/"/g, '&quot;')}"><b>Carte incomplète : ${left.length} point(s).</b> Survoler pour le détail ; « docia carte » pour compléter.</div>`
+    : '<div class="tcover ok">Chaque fichier et dossier est décrit.</div>';
 }
 
 // Grise ce qui est hors de la vue, surligne les fichiers du bloc sélectionné.

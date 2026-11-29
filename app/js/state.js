@@ -3,6 +3,7 @@
 export const state = {
   LEVELS: {},         // vues du projet (.docia/levels/*.json), par id
   FILES: [],          // fichiers du projet, rattachés à un bloc (voir files.js)
+  RAW_FILES: [],      // tous les fichiers tels que listés par le serveur ({ p, n })
   CONFIG: {},         // contenu de .docia/docia.json
   PROJECT_DIR: '',    // chemin absolu du projet, avec / final
   LOAD_ERRORS: [],    // erreurs affichées dans le bandeau rouge

@@ -20,7 +20,28 @@ test('gros fichier sans vue de détail, bloc de détail sans path : signalés ; 
     const { errors, advice } = checkProject(dir);
     assert.deepEqual(errors, []);
     assert.equal(advice.length, 2);
-    assert.match(advice.join('\n'), /root:gros « Gros » : 80 lignes sans vue de détail/);
+    assert.match(advice.join('\n'), /sans vue de détail .*gros\.py \(80 l\., bloc root:gros\)/);
     assert.match(advice.join('\n'), /d:a « A » : pas de « path »/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('couverture : chaque dossier et fichier à la racine décrits, description vide signalée', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'docia-cover-'));
+  try {
+    mkdirSync(join(dir, '.docia', 'levels'), { recursive: true });
+    mkdirSync(join(dir, 'gen', 'a'), { recursive: true });
+    mkdirSync(join(dir, 'gen', 'b'), { recursive: true });
+    writeFileSync(join(dir, 'gen', 'a', '1.json'), '{}');
+    writeFileSync(join(dir, 'gen', 'b', '2.json'), '{}');
+    writeFileSync(join(dir, 'README.md'), 'x');
+    writeFileSync(join(dir, '.docia', 'docia.json'), '{"root": "root"}');
+    const root = { title: 'R', layout: 'graph', nodes: {
+      gen: { t: 'Générés', role: 'Fichiers générés.', path: 'gen/', files: ['gen/a/'] },
+      vide: { t: 'Vide', role: 'rôle à écrire' } } };
+    writeFileSync(join(dir, '.docia', 'levels', 'root.json'), JSON.stringify(root));
+    const text = checkProject(dir).advice.join('\n');
+    assert.match(text, /root:vide « Vide » : description \(role\) vide ou à écrire/);
+    assert.match(text, /dossiers sans bloc .*\(1\) : gen\/b\//, 'gen/a décrit par files, gen/b non');
+    assert.match(text, /racine non décrits .*README\.md/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

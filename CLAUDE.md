@@ -36,6 +36,7 @@ Se met à jour en direct pendant que l'IA code.
 | `app/js/files.js` | Rattachement des fichiers aux blocs. |
 | `app/js/sections.js` | Sections `[[id]]` du code, coloration. |
 | `app/js/validate.js` | Validateur du format `.docia` (pur). |
+| `app/js/advice.js` | Couverture : chaque fichier et dossier décrit (pur, « à compléter »). |
 | `app/js/review.js` | États de review.json appliqués aux blocs, clés `vue:bloc`. |
 | `app/js/layout/*.js` | Une mise en page par fichier (`graph` auto, `file`, `drakon`, `table`). |
 | `app/js/render/*.js` | Dessin : schéma, liste, panneau, lecteur de code, fil d'Ariane. |

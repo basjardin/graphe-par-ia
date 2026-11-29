@@ -51,6 +51,8 @@
 .tree button.on { background: var(--accent); color: var(--surface); }
 .tree .fn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tree .fl { flex: none; font-variant-numeric: tabular-nums; opacity: 0.75; }
+.tree .tcover { margin-top: 6px; }
+.tree .tcover b { color: var(--warn-text); }
 .tree .tfoot { margin: 12px 4px 0; padding-top: 8px; border-top: 0.5px solid var(--border); color: var(--muted); }
 
 .panel .hcount { font-weight: 400; color: var(--muted); }
