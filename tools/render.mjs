@@ -1,9 +1,8 @@
 // Test de rendu : ouvre chaque vue dans Chrome sans fenêtre et échoue à la moindre erreur JS.
 // Usage : node tools/render.mjs [dossier du projet]   (sortie 0 = OK, 1 = erreur, 2 = Chrome absent)
-import { join } from 'node:path';
 import { findChrome, openBrowser, openLevel, waitFor } from './browser.mjs';
 import { startServer } from './lib/serve.mjs';
-import { ROOT } from './lib/project.mjs';
+import { EXAMPLE } from './lib/project.mjs';
 import { levelChains } from './lib/levels.mjs';
 
 export async function renderCheck(projectDir) {
@@ -40,7 +39,7 @@ export async function renderCheck(projectDir) {
 // Lancé directement (pas importé) : affiche le résultat.
 if (process.argv[1] && process.argv[1].endsWith('render.mjs')) {
   if (!findChrome()) { console.log('Chrome introuvable : test de rendu sauté.'); process.exit(2); }
-  const problems = await renderCheck(process.argv[2] || join(ROOT, 'wildgenes'));
+  const problems = await renderCheck(process.argv[2] || EXAMPLE);
   for (const p of problems) console.log('ERREUR : ' + p);
   console.log(problems.length ? `${problems.length} problème(s) de rendu.` : 'Rendu OK : toutes les vues s\'affichent sans erreur.');
   process.exit(problems.length ? 1 : 0);

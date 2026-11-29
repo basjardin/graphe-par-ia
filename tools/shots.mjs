@@ -1,12 +1,13 @@
 // Capture chaque vue d'un projet .docia en PNG.
-// Usage : node tools/shots.mjs [dossier projet] [dossier sortie]   (lance son propre serveur)
+// Usage : node tools/shots.mjs [dossier projet] [dossier sortie]   (défaut : exemples/wildgenes, shots)   (lance son propre serveur)
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { openBrowser, openLevel, waitFor } from './browser.mjs';
 import { startServer } from './lib/serve.mjs';
 import { levelChains } from './lib/levels.mjs';
+import { EXAMPLE } from './lib/project.mjs';
 
-const [project = 'wildgenes', out = 'shots'] = process.argv.slice(2);
+const [project = EXAMPLE, out = 'shots'] = process.argv.slice(2);
 
 const server = await startServer(project);
 const page = await openBrowser();

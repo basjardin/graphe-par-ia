@@ -5,15 +5,15 @@ import { join, sep } from 'node:path';
 import { openBrowser, waitFor } from '../browser.mjs';
 import { startServer } from './serve.mjs';
 import { setStates, loadReview } from './review.mjs';
-import { ROOT } from './project.mjs';
+import { EXAMPLE } from './project.mjs';
 
-const SKIP = [`${sep}build`, `${sep}.gradle`, `${sep}run`].map(s => join(ROOT, 'wildgenes') + s);
+const SKIP = [`${sep}build`, `${sep}.gradle`, `${sep}run`].map(s => EXAMPLE + s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export async function liveCheck() {
   const problems = [];
   const dir = mkdtempSync(join(tmpdir(), 'docia-e2e-'));
-  cpSync(join(ROOT, 'wildgenes'), dir, { recursive: true, filter: src => !SKIP.some(s => src === s || src.startsWith(s + sep)) });
+  cpSync(EXAMPLE, dir, { recursive: true, filter: src => !SKIP.some(s => src === s || src.startsWith(s + sep)) });
   const server = await startServer(dir);
   const page = await openBrowser();
   const click = sel => page.eval(`document.querySelector(${JSON.stringify(sel)}).dispatchEvent(new MouseEvent('click', { bubbles: true }))`);

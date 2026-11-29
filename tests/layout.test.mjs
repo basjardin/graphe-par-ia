@@ -1,11 +1,10 @@
 // Tests des mises en page : chaque vue du projet exemple + cas construits.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { join } from 'node:path';
 import { layoutLevel } from '../app/js/layout/index.js';
-import { loadProject, ROOT } from '../tools/lib/project.mjs';
+import { loadProject, EXAMPLE } from '../tools/lib/project.mjs';
 
-const data = loadProject(join(ROOT, 'wildgenes'));
+const data = loadProject(EXAMPLE);
 const finite = n => [n.x, n.y, n.w ?? 1, n.h ?? 1].every(Number.isFinite);
 const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 

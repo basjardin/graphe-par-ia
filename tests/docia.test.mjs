@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ROOT, loadProject } from '../tools/lib/project.mjs';
+import { ROOT, EXAMPLE, loadProject } from '../tools/lib/project.mjs';
 import { prepare } from '../tools/lib/checks.mjs';
 import { linesOf, blocksFor, relPath } from '../tools/lib/touched.mjs';
 import { setStates, loadReview, findProject } from '../tools/lib/review.mjs';
@@ -12,7 +12,7 @@ import { startServer } from '../tools/lib/serve.mjs';
 import { state } from '../app/js/state.js';
 import { stateOf } from '../app/js/model.js';
 
-const WG = join(ROOT, 'wildgenes');
+const WG = EXAMPLE;
 const MIXIN = 'src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java';
 
 // Copie de .docia seul dans un dossier temporaire (les tests y écrivent review.json).

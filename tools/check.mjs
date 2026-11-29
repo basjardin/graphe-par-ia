@@ -3,7 +3,7 @@
 import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { ROOT } from './lib/project.mjs';
+import { ROOT, EXAMPLE } from './lib/project.mjs';
 import { checkProject } from './lib/checks.mjs';
 import { findChrome } from './browser.mjs';
 import { renderCheck } from './render.mjs';
@@ -40,14 +40,14 @@ const summary = (t.stdout.match(/ℹ (pass|fail) \d+/g) || []).join(', ');
 step(`Tests unitaires (${summary})`, t.status === 0 ? [] : [t.stdout.split('\n').filter(l => /✖|Error|expected|actual/.test(l)).slice(0, 30).join('\n    ')]);
 
 // 3. Format .docia du projet exemple.
-const { errors, warnings } = checkProject(join(ROOT, 'wildgenes'));
+const { errors, warnings } = checkProject(EXAMPLE);
 step('Format .docia (wildgenes)', errors);
 for (const w of warnings) console.log('    attention : ' + w);
 
 // 4. Rendu de chaque vue dans Chrome.
 // 5. Bout-en-bout sur une copie : « Marquer relu » enregistré, rechargement en direct.
 if (findChrome()) {
-  step('Rendu dans Chrome', await renderCheck(join(ROOT, 'wildgenes')));
+  step('Rendu dans Chrome', await renderCheck(EXAMPLE));
   step('Relecture enregistrée + rechargement en direct', await liveCheck());
 } else console.log('- Tests dans Chrome : sautés (Chrome introuvable)');
 

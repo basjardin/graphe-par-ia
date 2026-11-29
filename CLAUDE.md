@@ -1,8 +1,9 @@
 # doc ia : lecteur de code pour suivre ce que l'IA code
 
 App web locale : affiche la carte d'un projet (`.docia/`), les blocs à relire, le code de chaque bloc.
-Se met à jour en direct pendant que l'IA code. Projet exemple : `wildgenes/` (mod Minecraft).
-`maquette/` = ancienne maquette, référence seulement, ne pas modifier.
+Se met à jour en direct pendant que l'IA code.
+`exemples/wildgenes/` = copie figée d'un mod Minecraft, sert aux tests (le vrai mod est dans `../wildgenes`).
+`docs/maquette/` = première maquette, archive, ne pas modifier.
 
 ## Utiliser sur un projet
 
@@ -12,11 +13,11 @@ Se met à jour en direct pendant que l'IA code. Projet exemple : `wildgenes/` (m
 
 ## Développer l'outil
 
-- App sur l'exemple : `cd wildgenes` puis `docia open` (ou `python app/server.py wildgenes 5174` depuis ici)
+- App sur l'exemple : `cd exemples/wildgenes` puis `docia open`
 - Vérif complète : `node tools/check.mjs` (taille des fichiers, tests, format, rendu Chrome, bout-en-bout)
-- Tests seuls : `npm test` ; format seul : `node tools/validate.mjs wildgenes`
+- Tests seuls : `npm test` ; format seul : `node tools/validate.mjs exemples/wildgenes`
 - Outil : `docia` (init, open, check, map, todo, touched, flag, hook)
-- Captures des vues : `node tools/shots.mjs wildgenes shots`
+- Captures des vues : `node tools/shots.mjs` (exemple par défaut, dans `shots/`)
 
 ## Carte des fichiers
 
@@ -54,6 +55,6 @@ Se met à jour en direct pendant que l'IA code. Projet exemple : `wildgenes/` (m
 - Modules purs (`state`, `model`, `files`, `sections`, `validate`, `review`, `layout/*`) : pas de DOM, testables sous Node.
 - Une tâche = ses fichiers. Deux tâches en parallèle ne touchent jamais le même fichier.
 - Nouveau champ du format `.docia` : l'ajouter dans `validate.js`, `docs/format-docia.md` et un test.
-- Les tests qui écrivent (review.json, fichiers) travaillent sur une copie temporaire, jamais sur `wildgenes/`.
+- Les tests qui écrivent (review.json, fichiers) travaillent sur une copie temporaire, jamais sur `exemples/wildgenes/`.
 - Commentaires : une ligne, en français, sur les étapes importantes (pas sur chaque ligne).
 - Textes de l'interface en français simple.

@@ -1,14 +1,13 @@
 // Tests du validateur .docia et de la vérification complète.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { join } from 'node:path';
 import { validateProject, validateLevel, findCycles } from '../app/js/validate.js';
 import { checkProject } from '../tools/lib/checks.mjs';
-import { ROOT } from '../tools/lib/project.mjs';
+import { EXAMPLE } from '../tools/lib/project.mjs';
 import { level } from './helpers.mjs';
 
 test('le projet exemple wildgenes est valide', () => {
-  const { errors } = checkProject(join(ROOT, 'wildgenes'));
+  const { errors } = checkProject(EXAMPLE);
   assert.deepEqual(errors, []);
 });
 

@@ -7,10 +7,10 @@ __pycache__/
 .impeccable/hook.cache.json
 **/.impeccable/hook.cache.json
 
-# Gradle (projet exemple wildgenes)
-wildgenes/build/
-wildgenes/.gradle/
-wildgenes/run/
+# Gradle (projet exemple)
+exemples/*/build/
+exemples/*/.gradle/
+exemples/*/run/
 
 # Divers
 .DS_Store

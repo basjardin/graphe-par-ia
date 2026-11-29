@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+// Projet exemple utilisé par les tests (copie figée du mod wildgenes).
+export const EXAMPLE = join(ROOT, 'exemples', 'wildgenes');
 const SERVER = join(ROOT, 'app', 'server.py');
 
 // Premier Python qui répond : variable PYTHON, sinon python, sinon python3.
