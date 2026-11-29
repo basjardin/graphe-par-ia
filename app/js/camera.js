@@ -2,6 +2,7 @@
 import { GRID } from './constants.js';
 import { state, current } from './state.js';
 import { nw, nh } from './model.js';
+import { isWide } from './layout/index.js';
 import { stage, world, zpct, treeEl } from './render/dom.js';
 
 // Applique state.view au SVG et à la grille de fond.
@@ -35,7 +36,7 @@ export function fit() {
   const kw = (W - padL - padR) / bw;
   let k = Math.max(0.2, Math.min(kw, (H - padT - padB) / bh, 1.4));
   let tall = false;
-  if (lvl.layout && k < 0.75) { k = 0.75; tall = true; }
+  if (isWide(lvl) && k < 0.75) { k = 0.75; tall = true; }
   view.k = k;
   view.x = padL + Math.max(0, (W - padL - padR - bw * k) / 2) - minX * k;
   view.y = tall ? padT - minY * k : padT + (H - padT - padB - bh * k) / 2 - minY * k;

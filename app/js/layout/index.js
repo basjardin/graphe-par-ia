@@ -2,13 +2,17 @@
 import { layoutFile } from './file.js';
 import { layoutDrakon } from './drakon.js';
 import { layoutTable } from './table.js';
+import { layoutGraph } from './graph.js';
+
+const LAYOUTS = { file: layoutFile, drakon: layoutDrakon, table: layoutTable, graph: layoutGraph };
+
+// Vues « détail d'un fichier » : blocs larges, lecture de haut en bas.
+export function isWide(lvl) { return ['file', 'drakon', 'table'].includes(lvl.layout); }
 
 // Sans « layout », la vue garde les x/y écrits dans son JSON.
 export function layoutLevel(lvl) {
   if (lvl.laid) return;
   lvl.laid = true;
   lvl.edges = lvl.edges || [];
-  if (lvl.layout === 'file') layoutFile(lvl);
-  else if (lvl.layout === 'drakon') layoutDrakon(lvl);
-  else if (lvl.layout === 'table') layoutTable(lvl);
+  if (LAYOUTS[lvl.layout]) LAYOUTS[lvl.layout](lvl);
 }

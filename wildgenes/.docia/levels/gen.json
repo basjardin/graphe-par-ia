@@ -1,9 +1,56 @@
 {
   "title": "Générateurs",
+  "layout": "graph",
   "nodes": {
+    "models": {
+      "t": "Modèles",
+      "s": "ModModelProvider",
+      "path": "src/client/java/fr/commandbrine/wildgenes/wildgenes/client/datagen/ModModelProvider.java",
+      "role": "Dit comment chaque bloc est dessiné : cube, bûche, escalier, porte…",
+      "uses": [
+        [
+          "FabricModelProvider",
+          "Base fournie par Fabric pour fabriquer les modèles."
+        ]
+      ]
+    },
+    "blocks": {
+      "t": "ModBlocks",
+      "col": 2,
+      "s": "Voisin (externe)",
+      "state": "ext",
+      "role": "La liste des 14 blocs que les outils lisent.",
+      "sends": "On lui demande : la liste des blocs",
+      "gets": "Il renvoie : les 14 blocs"
+    },
+    "lang": {
+      "t": "Textes",
+      "s": "Mod*LangProvider (2)",
+      "path": "src/client/java/fr/commandbrine/wildgenes/wildgenes/client/datagen/ModFrenchLangProvider.java",
+      "role": "Écrit le nom de chaque bloc en français et en anglais (deux fichiers : ModFrenchLangProvider et ModEnglishLangProvider).",
+      "uses": [
+        [
+          "FabricLanguageProvider",
+          "Base fournie par Fabric pour fabriquer les fichiers de langue."
+        ]
+      ],
+      "files": [
+        "src/client/java/fr/commandbrine/wildgenes/wildgenes/client/datagen/ModEnglishLangProvider.java"
+      ]
+    },
+    "loot": {
+      "t": "Butin",
+      "s": "ModLootTableProvider",
+      "path": "src/client/java/fr/commandbrine/wildgenes/wildgenes/client/datagen/ModLootTableProvider.java",
+      "role": "Dit ce que chaque bloc donne quand on le casse. Les feuilles donnent parfois une pousse et des bâtons.",
+      "uses": [
+        [
+          "FabricBlockLootTableProvider",
+          "Base fournie par Fabric pour fabriquer les tables de butin."
+        ]
+      ]
+    },
     "main": {
-      "x": 10,
-      "y": 200,
       "t": "Chef d'orchestre",
       "s": "WildgenesDataGenerator",
       "path": "src/client/java/fr/commandbrine/wildgenes/wildgenes/client/WildgenesDataGenerator.java",
@@ -23,54 +70,15 @@
         ]
       ]
     },
-    "models": {
-      "x": 195,
-      "y": 20,
-      "t": "Modèles",
-      "s": "ModModelProvider",
-      "path": "src/client/java/fr/commandbrine/wildgenes/wildgenes/client/datagen/ModModelProvider.java",
-      "role": "Dit comment chaque bloc est dessiné : cube, bûche, escalier, porte…",
-      "uses": [
-        [
-          "FabricModelProvider",
-          "Base fournie par Fabric pour fabriquer les modèles."
-        ]
-      ]
-    },
-    "lang": {
-      "x": 195,
-      "y": 100,
-      "t": "Textes",
-      "s": "Mod*LangProvider (2)",
-      "path": "src/client/java/fr/commandbrine/wildgenes/wildgenes/client/datagen/ModFrenchLangProvider.java",
-      "role": "Écrit le nom de chaque bloc en français et en anglais (deux fichiers : ModFrenchLangProvider et ModEnglishLangProvider).",
-      "uses": [
-        [
-          "FabricLanguageProvider",
-          "Base fournie par Fabric pour fabriquer les fichiers de langue."
-        ]
-      ],
-      "files": [
-        "src/client/java/fr/commandbrine/wildgenes/wildgenes/client/datagen/ModEnglishLangProvider.java"
-      ]
-    },
-    "loot": {
-      "x": 195,
-      "y": 180,
-      "t": "Butin",
-      "s": "ModLootTableProvider",
-      "path": "src/client/java/fr/commandbrine/wildgenes/wildgenes/client/datagen/ModLootTableProvider.java",
-      "role": "Dit ce que chaque bloc donne quand on le casse. Les feuilles donnent parfois une pousse et des bâtons.",
-      "uses": [
-        [
-          "FabricBlockLootTableProvider",
-          "Base fournie par Fabric pour fabriquer les tables de butin."
-        ]
-      ]
+    "files": {
+      "t": "Fichiers",
+      "s": "generated/ (externe)",
+      "state": "ext",
+      "role": "Reçoit tout ce que fabriquent les outils.",
+      "sends": "Reçoit : fichiers JSON",
+      "gets": "Renvoie : rien"
     },
     "recipes": {
-      "x": 195,
-      "y": 260,
       "t": "Recettes",
       "s": "ModRecipeProvider",
       "path": "src/client/java/fr/commandbrine/wildgenes/wildgenes/client/datagen/ModRecipeProvider.java",
@@ -83,8 +91,6 @@
       ]
     },
     "tags": {
-      "x": 195,
-      "y": 340,
       "t": "Catégories",
       "s": "Mod*TagProvider (2)",
       "path": "src/client/java/fr/commandbrine/wildgenes/wildgenes/client/datagen/ModBlockTagProvider.java",
@@ -100,8 +106,6 @@
       ]
     },
     "world": {
-      "x": 195,
-      "y": 420,
       "t": "Monde",
       "s": "ModWorldGenerator",
       "path": "src/client/java/fr/commandbrine/wildgenes/wildgenes/client/datagen/ModWorldGenerator.java",
@@ -113,30 +117,9 @@
         ]
       ]
     },
-    "blocks": {
-      "x": 380,
-      "y": 20,
-      "t": "ModBlocks",
-      "s": "Voisin (externe)",
-      "state": "ext",
-      "role": "La liste des 14 blocs que les outils lisent.",
-      "sends": "On lui demande : la liste des blocs",
-      "gets": "Il renvoie : les 14 blocs"
-    },
-    "files": {
-      "x": 380,
-      "y": 200,
-      "t": "Fichiers",
-      "s": "generated/ (externe)",
-      "state": "ext",
-      "role": "Reçoit tout ce que fabriquent les outils.",
-      "sends": "Reçoit : fichiers JSON",
-      "gets": "Renvoie : rien"
-    },
     "tree": {
-      "x": 380,
-      "y": 420,
       "t": "Arbre",
+      "col": 2,
       "s": "ModConfiguredFeatures",
       "state": "ext",
       "role": "Le plan de l'arbre, lu par ModWorldGenerator.",
@@ -144,141 +127,69 @@
       "gets": "Il renvoie : le plan"
     }
   },
-  "edges": [
+  "links": [
     {
-      "x1": 140,
-      "y1": 215,
-      "x2": 193,
-      "y2": 55,
-      "text": "",
-      "lx": 0,
-      "ly": 0
+      "from": "main",
+      "to": "models"
     },
     {
-      "x1": 140,
-      "y1": 220,
-      "x2": 193,
-      "y2": 135,
-      "text": "",
-      "lx": 0,
-      "ly": 0
+      "from": "main",
+      "to": "lang"
     },
     {
-      "x1": 140,
-      "y1": 225,
-      "x2": 193,
-      "y2": 205,
-      "text": "lance",
-      "lx": 164,
-      "ly": 196,
       "from": "main",
       "to": "loot",
+      "text": "lance",
       "how": "WildgenesDataGenerator.java ajoute chaque outil avec pack.addProvider(…)."
     },
     {
-      "x1": 140,
-      "y1": 230,
-      "x2": 193,
-      "y2": 285,
-      "text": "",
-      "lx": 0,
-      "ly": 0
+      "from": "main",
+      "to": "recipes"
     },
     {
-      "x1": 140,
-      "y1": 235,
-      "x2": 193,
-      "y2": 365,
-      "text": "",
-      "lx": 0,
-      "ly": 0
+      "from": "main",
+      "to": "tags"
     },
     {
-      "x1": 140,
-      "y1": 240,
-      "x2": 193,
-      "y2": 445,
-      "text": "",
-      "lx": 0,
-      "ly": 0
+      "from": "main",
+      "to": "world"
     },
     {
-      "x1": 380,
-      "y1": 45,
-      "x2": 327,
-      "y2": 45,
-      "text": "lisent",
-      "lx": 353,
-      "ly": 36,
       "from": "blocks",
       "to": "models",
+      "text": "lisent",
       "how": "Chaque outil importe ModBlocks.java et cite les blocs un par un."
     },
     {
-      "x1": 327,
-      "y1": 45,
-      "x2": 378,
-      "y2": 205,
-      "text": "",
-      "lx": 0,
-      "ly": 0
+      "from": "models",
+      "to": "files"
     },
     {
-      "x1": 327,
-      "y1": 125,
-      "x2": 378,
-      "y2": 212,
-      "text": "",
-      "lx": 0,
-      "ly": 0
+      "from": "lang",
+      "to": "files"
     },
     {
-      "x1": 327,
-      "y1": 205,
-      "x2": 378,
-      "y2": 220,
-      "text": "produisent",
-      "lx": 352,
-      "ly": 200,
       "from": "loot",
       "to": "files",
+      "text": "produisent",
       "how": "Quand on lance la tâche Gradle runDatagen, chaque outil écrit des fichiers JSON dans src/main/generated."
     },
     {
-      "x1": 327,
-      "y1": 285,
-      "x2": 378,
-      "y2": 232,
-      "text": "",
-      "lx": 0,
-      "ly": 0
+      "from": "recipes",
+      "to": "files"
     },
     {
-      "x1": 327,
-      "y1": 365,
-      "x2": 378,
-      "y2": 240,
-      "text": "",
-      "lx": 0,
-      "ly": 0
+      "from": "tags",
+      "to": "files"
     },
     {
-      "x1": 327,
-      "y1": 445,
-      "x2": 378,
-      "y2": 248,
-      "text": "",
-      "lx": 0,
-      "ly": 0
+      "from": "world",
+      "to": "files"
     },
     {
-      "x1": 380,
-      "y1": 445,
-      "x2": 327,
-      "y2": 445,
-      "text": "lit",
-      "lx": 353,
-      "ly": 436
+      "from": "tree",
+      "to": "world",
+      "text": "lit"
     }
   ]
 }

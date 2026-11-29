@@ -23,7 +23,7 @@ Projet exemple : `wildgenes/` (mod Minecraft). `maquette/` = ancienne maquette, 
 | `app/js/files.js` | Rattachement des fichiers aux blocs. |
 | `app/js/sections.js` | Sections `[[id]]` du code, coloration. |
 | `app/js/validate.js` | Validateur du format `.docia` (pur). |
-| `app/js/layout/*.js` | Une mise en page par fichier (`file`, `drakon`, `table`). |
+| `app/js/layout/*.js` | Une mise en page par fichier (`graph` auto, `file`, `drakon`, `table`). |
 | `app/js/render/*.js` | Dessin : schéma, liste, panneau, lecteur de code, fil d'Ariane. |
 | `app/js/camera.js` | Zoom et déplacement. |
 | `app/js/actions.js` | Navigation : afficher, sélectionner, ouvrir. |

@@ -23,9 +23,10 @@ Dossier `.docia/` à la racine du projet documenté. Vérifié par `app/js/valid
 |---|---|---|
 | `title` | texte | Titre dans le fil d'Ariane. **Requis.** |
 | `nodes` | objet `id -> bloc` | Les blocs. **Requis, au moins un.** |
-| `layout` | `file`, `drakon`, `table` ou absent | Absent : positions écrites à la main (`x`, `y`). |
+| `layout` | `graph`, `file`, `drakon`, `table` ou absent | `graph` conseillé pour les vues d'ensemble. Absent : positions écrites à la main (`x`, `y`). |
+| `links` | liste de liens | Vue `graph` : `{ from, to, text?, how? }`. |
 | `edges` | liste de flèches | Vue sans `layout` seulement. |
-| `zones` | liste `{ x, y, w, h, label }` | Cadres de fond, vue sans `layout`. |
+| `zones` | liste | Vue `graph` : `{ label, nodes: [ids] }`, bandes de haut en bas. Sans `layout` : `{ x, y, w, h, label }`. |
 
 ### Bloc
 
@@ -35,6 +36,7 @@ Dossier `.docia/` à la racine du projet documenté. Vérifié par `app/js/valid
 | `role` | texte | Une phrase : à quoi sert le bloc. **Requis.** |
 | `s` | texte | Sous-titre (code, nom technique). |
 | `x`, `y` | nombre | Position, requise sans `layout`. |
+| `col` | entier ≥ 0 | Vue `graph` : force la colonne (ex. bloc externe à droite). Ne pousse pas les autres blocs. |
 | `path` | chemin | Fichier ou dossier (`/` final) du bloc. |
 | `files` | liste de chemins | Autres fichiers rattachés à ce bloc. |
 | `sections` | liste d'ids | Parties du fichier, marquées `// [[id]]` dans le code. `imports` existe toujours. |
@@ -56,6 +58,7 @@ Un fichier du projet est rattaché au bloc dont `path`/`files` est exactement so
 
 ### Mises en page
 
+- `graph` : tout est calculé. Chaque lien place sa cible une colonne plus à droite (même colonne permise entre deux zones). Les lignes s'alignent sur les voisins. Zone qu'aucun lien ne touche : grille de 4 par ligne. Pas d'`edges`, pas de `x`/`y`.
 - `file` : `flowW`, `sideW`, `flow` (ids, de haut en bas).
 - `drakon` : `flowW`, `sideW`, `head` (ids d'en-tête), `flow`, `exit` (bloc de sortie). Chaque `cond` du `flow` a un `no`.
 - `table` : `above` (ids, le premier a `path`), `below` (ids), `cols` (`{ k, label, w, mono? }`), `rows` (`{ name, ... }`, une ligne par élément).

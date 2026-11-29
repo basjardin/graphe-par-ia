@@ -3,7 +3,7 @@
 
 const STATES = ['ok', 'warn', 'bad', 'ext'];
 const SHAPES = ['cond', 'start', 'end'];
-const LAYOUTS = ['file', 'drakon', 'table'];
+const LAYOUTS = ['file', 'drakon', 'table', 'graph'];
 const VERDICTS = ['ok', 'watch'];
 
 const isStr = v => typeof v === 'string';
@@ -42,6 +42,7 @@ function validateNode(id, n, lvl, levels, err) {
   if ('child' in n && !levels[n.child]) err(`${at} : vue enfant « ${n.child} » introuvable`);
   if ('usedBy' in n && !(isStrList(n.usedBy) && n.usedBy.every(u => lvl.nodes[u]))) err(`${at} : « usedBy » cite un bloc inconnu`);
   if (n.side && !(Array.isArray(n.usedBy) && n.usedBy.length)) err(`${at} : un bloc « side » doit avoir « usedBy »`);
+  if ('col' in n && !(Number.isInteger(n.col) && n.col >= 0)) err(`${at} : « col » doit être un entier ≥ 0`);
   if ('no' in n && !lvl.nodes[n.no]) err(`${at} : « no » cite un bloc inconnu « ${n.no} »`);
   // Avis de relecture.
   if ('review' in n) {
@@ -76,6 +77,7 @@ function validateLayout(lvl, err) {
       if (n && n.shape === 'cond' && !n.no) err(`condition « ${id} » sans « no » (où va la réponse « non »)`);
     }
   }
+  if (lvl.layout === 'graph') validateGraph(lvl, err);
   if (lvl.layout === 'table') {
     checkIds(lvl, 'above', err, { min: 1 });
     checkIds(lvl, 'below', err, { min: 1 });
@@ -86,6 +88,26 @@ function validateLayout(lvl, err) {
     }
     if (!(Array.isArray(lvl.rows) && lvl.rows.every(r => r && isStr(r.name)))) err('« rows » doit être une liste d\'objets avec « name »');
   }
+}
+
+// Vue « graph » : liens entre blocs et zones listant leurs blocs (aucune coordonnée).
+function validateGraph(lvl, err) {
+  if ('edges' in lvl) err('vue « graph » : écrire « links » (from/to), pas « edges »');
+  if ('links' in lvl && !Array.isArray(lvl.links)) { err('« links » doit être une liste'); return; }
+  (lvl.links || []).forEach((l, i) => {
+    const at = `lien n°${i + 1}`;
+    for (const k of ['from', 'to']) if (!l || !lvl.nodes[l[k]]) err(`${at} : « ${k} » doit citer un bloc existant`);
+    if (l && l.from === l.to) err(`${at} : un bloc ne peut pas pointer sur lui-même`);
+  });
+  const seen = new Set();
+  (lvl.zones || []).forEach((z, i) => {
+    if (!z || !isStr(z.label) || !isStrList(z.nodes)) { err(`zone n°${i + 1} : « label » et « nodes » (ids) requis`); return; }
+    for (const id of z.nodes) {
+      if (!lvl.nodes[id]) err(`zone « ${z.label} » : bloc inconnu « ${id} »`);
+      if (seen.has(id)) err(`bloc « ${id} » dans deux zones`);
+      seen.add(id);
+    }
+  });
 }
 
 // Flèches et zones d'une vue sans mise en page.

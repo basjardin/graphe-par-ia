@@ -4,6 +4,7 @@ import { state, current, currentId } from '../state.js';
 import { kindOf, stateOf, hasChild, countTodo } from '../model.js';
 import { filesOf, fileSub } from '../files.js';
 import { THEAD_H } from '../layout/table.js';
+import { isWide } from '../layout/index.js';
 import { esc } from '../util.js';
 import { zonesG, edgesG, nodesG, count, keyEl } from './dom.js';
 import { paintTree } from './tree.js';
@@ -69,7 +70,7 @@ export function drawKey() {
 // Redessine tout le SVG de la vue courante.
 export function build() {
   const lvl = current();
-  const wide = !!lvl.layout;
+  const wide = isWide(lvl);
   // Fond : zones, titres de colonnes, en-tête de tableau.
   zonesG.innerHTML = (lvl.zones || []).map(z =>
     `<rect class="zone" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="12"/>` +
