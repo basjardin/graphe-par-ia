@@ -82,7 +82,7 @@ try {
   if (cmd === 'init') {
     const dir = opts.project || process.cwd();
     for (const line of initProject(dir)) console.log('- ' + line);
-    console.log('Ensuite : « docia open » pour voir la carte, et demander à l’IA de la compléter (voir CLAUDE.md).');
+    console.log('Ensuite : ouvre Claude Code dans ce dossier, tape /docia-carte pour qu’il construise la carte, puis « docia open ».');
   } else if (cmd === 'open') {
     await openApp(projectOr(opts), { port: opts.port || 5174, browser: !opts.noBrowser });
   } else if (cmd === 'check') {

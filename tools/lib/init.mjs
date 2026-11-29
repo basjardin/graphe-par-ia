@@ -1,6 +1,6 @@
 // « docia init » : prépare un projet existant (carte de départ, hook Claude Code, consignes dans CLAUDE.md).
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, statSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { ROOT } from './project.mjs';
 
 const SKIP = new Set(['.git', '.docia', '.claude', 'node_modules', '__pycache__', 'build', 'dist', 'out', 'target', '.gradle', '.idea', '.vscode']);
@@ -35,14 +35,28 @@ function addHook(dir, cmd) {
   return true;
 }
 
+// Modèle de tools/templates avec la commande docia et le chemin du format remplis.
+function fill(name, cmd) {
+  return readFileSync(join(ROOT, 'tools', 'templates', name), 'utf8')
+    .replaceAll('{{docia}}', cmd).replaceAll('{{format}}', join(ROOT, 'docs', 'format-docia.md').replace(/\\/g, '/'));
+}
+
 // Ajoute les consignes à la fin de CLAUDE.md (une seule fois).
 function addInstructions(dir, cmd) {
   const path = join(dir, 'CLAUDE.md');
   const old = existsSync(path) ? readFileSync(path, 'utf8') : '';
   if (old.includes(MARK)) return false;
-  const text = readFileSync(join(ROOT, 'tools', 'templates', 'claude-section.md'), 'utf8')
-    .replaceAll('{{docia}}', cmd).replaceAll('{{format}}', join(ROOT, 'docs', 'format-docia.md').replace(/\\/g, '/'));
-  writeFileSync(path, (old ? old.trimEnd() + '\n\n' : '') + text, 'utf8');
+  writeFileSync(path, (old ? old.trimEnd() + '\n\n' : '') + fill('claude-section.md', cmd), 'utf8');
+  return true;
+}
+
+// Commande /docia-carte pour Claude Code (remise à jour si l'outil a changé).
+function addSkill(dir, cmd) {
+  const path = join(dir, '.claude', 'skills', 'docia-carte', 'SKILL.md');
+  const text = fill('skill-carte.md', cmd);
+  if (existsSync(path) && readFileSync(path, 'utf8') === text) return false;
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, text, 'utf8');
   return true;
 }
 
@@ -59,5 +73,6 @@ export function initProject(dir) {
   } else done.push('.docia/ existe déjà : gardé tel quel');
   done.push(addHook(dir, cmd) ? 'hook ajouté dans .claude/settings.json' : 'hook déjà présent');
   done.push(addInstructions(dir, cmd) ? 'consignes ajoutées à CLAUDE.md' : 'consignes déjà dans CLAUDE.md');
+  done.push(addSkill(dir, cmd) ? 'commande /docia-carte ajoutée pour Claude Code' : 'commande /docia-carte déjà à jour');
   return done;
 }

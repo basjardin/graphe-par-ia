@@ -27,5 +27,8 @@ test('init sur un projet existant : carte valide, réglages Claude gardés, rien
     assert.ok(md.startsWith('# Projet'));
     assert.equal(md.split('## Carte du projet (.docia)').length, 2, 'consignes ajoutées une seule fois');
     assert.ok(!md.includes('{{'), 'plus de {{...}} à remplacer');
+    const skill = readFileSync(join(dir, '.claude', 'skills', 'docia-carte', 'SKILL.md'), 'utf8');
+    assert.match(skill, /^---\nname: docia-carte\n/);
+    assert.ok(!skill.includes('{{'), 'commande /docia-carte remplie');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

@@ -46,7 +46,7 @@ Se met à jour en direct pendant que l'IA code.
 | `tools/check.mjs`, `render.mjs`, `browser.mjs` | Vérif complète ; Chrome sans fenêtre. |
 | `tests/` | Tests `node --test`. |
 | `docs/format-docia.md` | Format des fichiers `.docia`. |
-| `tools/templates/claude-section.md` | Consignes ajoutées au CLAUDE.md d'un projet par `docia init`. |
+| `tools/templates/*.md` | Consignes CLAUDE.md et commande `/docia-carte`, posées dans un projet par `docia init`. |
 
 ## Règles
 

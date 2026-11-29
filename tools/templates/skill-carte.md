@@ -1,0 +1,28 @@
+---
+name: docia-carte
+description: Construit ou complète la carte .docia du projet (vues, blocs, liens) pour le lecteur de code. À utiliser quand l'utilisateur demande de créer, compléter ou refaire la carte du projet.
+---
+
+# Construire la carte .docia du projet
+
+Un humain lit cette carte à la place du code, dans le lecteur (`{{docia}} open`).
+Elle doit lui faire comprendre le projet sans ouvrir les fichiers. Écris en français simple, sans jargon.
+Format complet : `{{format}}`. Lis-le d'abord.
+
+## Étapes
+
+1. `{{docia}} map` : ce qui existe déjà. Garde ce qui est juste, ne recrée pas tout.
+2. Explore le projet : point d'entrée, fichiers principaux, qui appelle qui.
+3. Vue d'ensemble `.docia/levels/root.json` :
+   - `"layout": "graph"`, 5 à 12 blocs. Un bloc = un fichier, un dossier ou un acteur externe (`"state": "ext"`).
+   - `zones` : regroupe par moment ou par rôle (ex. « Au démarrage », « Pendant l'utilisation », « Préparé à l'avance »).
+   - `links` : qui appelle / lit / produit quoi. `text` = un verbe (« lance », « lit »). `how` = une phrase sur comment ils communiquent.
+   - `role` de chaque bloc : une phrase qui dit à quoi il sert, pas comment.
+4. Vues de détail : pour chaque fichier important (logique, décisions), un bloc avec `"child": "<id>"` et une vue `.docia/levels/<id>.json` :
+   - déroulé avec des conditions : `drakon` ; liste de parties : `file` ; liste de déclarations : `table` ;
+   - un ensemble de fichiers : une vue `graph` de plus.
+   - Parties d'un fichier : commentaire `// [[id]]` (ou `# [[id]]`) au-dessus dans le code, et `"sections": ["id"]` sur le bloc. Commentaire seulement, ne change pas le code.
+5. Chaque fichier doit avoir sa place : `path` ou `files` d'un bloc, ou un dossier parent sur la carte. Les fichiers sans intérêt (build, cache) vont dans `ignore` de `.docia/docia.json`. Groupes de la liste de gauche : `groups` de `docia.json`.
+6. Ne mets pas de `state` (sauf `ext`) : c'est le hook et l'humain qui gèrent la relecture.
+7. `{{docia}} check` jusqu'à « Carte .docia correcte », sans fichier « pas encore sur la carte ».
+8. Résume à l'humain en 3 lignes : les vues créées et ce qu'il doit regarder en premier.
