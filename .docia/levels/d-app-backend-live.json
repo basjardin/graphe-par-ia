@@ -1,0 +1,40 @@
+{
+  "title": "live.py",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "Watcher",
+    "make_events_route"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "app/backend/live.py"
+    },
+    "Watcher": {
+      "t": "Watcher",
+      "s": "class Watcher",
+      "sections": [
+        "Watcher"
+      ],
+      "role": "Regarde les fichiers du projet et garde la liste de ce qui a changé.",
+      "path": "app/backend/live.py"
+    },
+    "make_events_route": {
+      "t": "make_events_route",
+      "s": "def make_events_route(session)",
+      "sections": [
+        "make_events_route"
+      ],
+      "role": "Route /api/events : envoie les changements à la page en direct.",
+      "path": "app/backend/live.py"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "api.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "saveReview"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "app/js/api.js"
+    },
+    "saveReview": {
+      "t": "saveReview",
+      "s": "async function saveReview(keys, value)",
+      "sections": [
+        "saveReview"
+      ],
+      "role": "Enregistre des états de relecture dans .docia/review.json ; affiche l'erreur dans le bandeau si ça échoue.",
+      "path": "app/js/api.js"
+    }
+  }
+}

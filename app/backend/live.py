@@ -10,6 +10,7 @@ POLL = 0.4      # secondes entre deux tours de surveillance
 PING = 15       # secondes entre deux messages « toujours là » (garde la connexion ouverte)
 
 
+# [[Watcher]]
 class Watcher:
     def __init__(self, project):
         self.project = project
@@ -67,6 +68,7 @@ class Watcher:
         return self
 
 
+# [[make_events_route]]
 def make_events_route(session):
     def handle(handler, project):
         watcher = session.watcher

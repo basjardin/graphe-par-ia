@@ -1,5 +1,6 @@
 // État partagé de l'app : données du projet + ce qui est affiché ou sélectionné.
 
+// [[contenu]]
 export const state = {
   LEVELS: {},         // vues du projet (.docia/levels/*.json), par id
   FILES: [],          // fichiers du projet, rattachés à un bloc (voir files.js)

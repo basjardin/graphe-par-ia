@@ -2,6 +2,7 @@
 import { state } from '../state.js';
 import { crumbs } from './dom.js';
 
+// [[drawCrumbs]]
 export function drawCrumbs() {
   const trail = state.trail;
   crumbs.innerHTML = '<button type="button" class="home-btn" data-home>Projets</button><span class="sep">|</span>' + trail.map((id, i) => {

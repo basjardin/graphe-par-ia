@@ -10,6 +10,7 @@ import { python, ROOT } from './project.mjs';
 export const HOME = process.env.DOCIA_HOME || join(homedir(), '.docia');
 const STATE = join(HOME, 'app.json');
 
+// [[firstFreePort]]
 function firstFreePort(start) {
   return new Promise(res => {
     const s = createServer();
@@ -18,6 +19,7 @@ function firstFreePort(start) {
   });
 }
 
+// [[appWindow]]
 // Fenêtre d'app sur url ; renvoie le processus (null si Chrome absent : onglet du navigateur par défaut).
 export function appWindow(url) {
   const chrome = findChrome();
@@ -31,6 +33,7 @@ export function appWindow(url) {
     '--no-first-run', '--no-default-browser-check'], { stdio: 'ignore' });
 }
 
+// [[running]]
 // App déjà ouverte : son serveur répond encore.
 async function running() {
   try {
@@ -40,6 +43,7 @@ async function running() {
   return null;
 }
 
+// [[runApp]]
 export async function runApp(projectDir = null) {
   mkdirSync(HOME, { recursive: true });
   // Déjà lancée : on ouvre juste une fenêtre de plus sur le même serveur.

@@ -11,6 +11,7 @@ HOME = os.environ.get("DOCIA_HOME") or os.path.join(os.path.expanduser("~"), ".d
 RECENT = os.path.join(HOME, "recent.json")
 
 
+# [[Session]]
 class Session:
     def __init__(self):
         self.project = None
@@ -38,6 +39,7 @@ class Session:
             self.watcher = None
 
 
+# [[recent]]
 def recent():
     """Projets récents, du plus récent au plus ancien ; ceux qui n'existent plus sont retirés."""
     try:
@@ -48,6 +50,7 @@ def recent():
     return [i for i in items if isinstance(i, dict) and os.path.isdir(i.get("dir", ""))]
 
 
+# [[remember]]
 def remember(folder):
     items = [i for i in recent() if os.path.normcase(i["dir"]) != os.path.normcase(folder)]
     items.insert(0, {"dir": folder, "at": time.time()})
@@ -56,6 +59,7 @@ def remember(folder):
         json.dump(items[:20], f, ensure_ascii=False, indent=2)
 
 
+# [[forget]]
 def forget(folder):
     items = [i for i in recent() if os.path.normcase(i["dir"]) != os.path.normcase(folder)]
     os.makedirs(HOME, exist_ok=True)

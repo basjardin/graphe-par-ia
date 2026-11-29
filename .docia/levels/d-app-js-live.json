@@ -1,0 +1,20 @@
+{
+  "title": "live.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "initLive"
+  ],
+  "nodes": {
+    "initLive": {
+      "t": "initLive",
+      "s": "function initLive(onChange)",
+      "sections": [
+        "initLive"
+      ],
+      "role": "onChange(files) est appelé avec la liste des chemins modifiés (regroupés sur 150 ms).",
+      "path": "app/js/live.js"
+    }
+  }
+}

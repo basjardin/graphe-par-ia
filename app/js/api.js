@@ -1,6 +1,7 @@
 // Appels au serveur qui modifient le projet.
 import { errorsEl } from './render/dom.js';
 
+// [[saveReview]]
 // Enregistre des états de relecture dans .docia/review.json ; affiche l'erreur dans le bandeau si ça échoue.
 export async function saveReview(keys, value) {
   try {

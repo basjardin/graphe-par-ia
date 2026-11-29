@@ -1,5 +1,6 @@
 // Rechargement en direct : écoute /api/events et relance le chargement quand un fichier du projet change.
 
+// [[initLive]]
 // onChange(files) est appelé avec la liste des chemins modifiés (regroupés sur 150 ms).
 export function initLive(onChange) {
   if (typeof EventSource === 'undefined') return;

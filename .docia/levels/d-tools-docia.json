@@ -1,0 +1,80 @@
+{
+  "title": "docia.mjs",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "parse",
+    "projectOr",
+    "load",
+    "touch",
+    "hook",
+    "commandes"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "tools/docia.mjs"
+    },
+    "parse": {
+      "t": "parse",
+      "s": "function parse(argv)",
+      "sections": [
+        "parse"
+      ],
+      "role": "Options : --project, --lines ; le reste = arguments.",
+      "path": "tools/docia.mjs"
+    },
+    "projectOr": {
+      "t": "projectOr",
+      "s": "function projectOr(opts, start = process.cwd())",
+      "sections": [
+        "projectOr"
+      ],
+      "role": "Trouve le dossier du projet (option --project, sinon le dossier courant).",
+      "path": "tools/docia.mjs"
+    },
+    "load": {
+      "t": "load",
+      "s": "function load(dir) { prepare(loadProject(dir)); return dir; }",
+      "sections": [
+        "load"
+      ],
+      "role": "Charge le projet dans l'état partagé (mise en page + états de relecture).",
+      "path": "tools/docia.mjs"
+    },
+    "touch": {
+      "t": "touch",
+      "s": "function touch(dir, file, ranges, why)",
+      "sections": [
+        "touch"
+      ],
+      "role": "Marque les blocs d'un fichier ; renvoie { keys, rel } (keys vide si le fichier n'est pas sur la carte).",
+      "path": "tools/docia.mjs"
+    },
+    "hook": {
+      "t": "hook",
+      "s": "function hook(input)",
+      "sections": [
+        "hook"
+      ],
+      "role": "Hook PostToolUse : déduit le fichier et les lignes modifiées de l'appel d'outil.",
+      "path": "tools/docia.mjs"
+    },
+    "commandes": {
+      "t": "Commandes",
+      "s": "open, app, carte, check…",
+      "sections": [
+        "commandes"
+      ],
+      "role": "Choisit la commande tapée (init, open, app, raccourci, carte, check, map, à relire, touched, flag, hook) et l'exécute.",
+      "path": "tools/docia.mjs"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "title": "home.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "api",
+    "card",
+    "render",
+    "open",
+    "showError",
+    "showHome",
+    "goHome"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "app/js/render/home.js"
+    },
+    "api": {
+      "t": "api",
+      "s": "async function api(path, body)",
+      "sections": [
+        "api"
+      ],
+      "role": "Appelle le serveur pour l'accueil.",
+      "path": "app/js/render/home.js"
+    },
+    "card": {
+      "t": "card",
+      "s": "function card(p)",
+      "sections": [
+        "card"
+      ],
+      "role": "Une carte de projet récent.",
+      "path": "app/js/render/home.js"
+    },
+    "render": {
+      "t": "render",
+      "s": "async function render()",
+      "sections": [
+        "render"
+      ],
+      "role": "Dessine la liste des projets récents et les boutons.",
+      "path": "app/js/render/home.js"
+    },
+    "open": {
+      "t": "open",
+      "s": "async function open(dir, build)",
+      "sections": [
+        "open"
+      ],
+      "role": "Ouvre un projet (build : faire construire la carte par Claude) puis recharge l'app sur lui.",
+      "path": "app/js/render/home.js"
+    },
+    "showError": {
+      "t": "showError",
+      "s": "function showError(msg)",
+      "sections": [
+        "showError"
+      ],
+      "role": "Affiche une erreur sur l'accueil.",
+      "path": "app/js/render/home.js"
+    },
+    "showHome": {
+      "t": "showHome",
+      "s": "async function showHome()",
+      "sections": [
+        "showHome"
+      ],
+      "role": "Montre l'accueil et branche ses boutons.",
+      "path": "app/js/render/home.js"
+    },
+    "goHome": {
+      "t": "goHome",
+      "s": "async function goHome()",
+      "sections": [
+        "goHome"
+      ],
+      "role": "Retour à l'accueil depuis un projet.",
+      "path": "app/js/render/home.js"
+    }
+  }
+}

@@ -5,6 +5,7 @@ import { nw, nh } from './model.js';
 import { isWide } from './layout/index.js';
 import { stage, world, zpct, treeEl } from './render/dom.js';
 
+// [[applyView]]
 // Applique state.view au SVG et à la grille de fond.
 export function applyView() {
   const view = state.view;
@@ -15,6 +16,7 @@ export function applyView() {
   zpct.textContent = Math.round(view.k * 100) + '%';
 }
 
+// [[fit]]
 // Cadre toute la vue courante dans l'espace libre (entre la liste et le panneau).
 export function fit() {
   const lvl = current(), view = state.view;
@@ -43,6 +45,7 @@ export function fit() {
   applyView();
 }
 
+// [[zoomAt]]
 // Zoom centré sur le point (mx, my) de l'écran.
 export function zoomAt(mx, my, factor) {
   const view = state.view;
@@ -57,9 +60,11 @@ export function zoomAt(mx, my, factor) {
 let drag = null;
 let suppressClick = false;
 
+// [[justDragged]]
 // Vrai juste après un glisser : le clic qui suit ne doit pas sélectionner.
 export function justDragged() { return suppressClick; }
 
+// [[initCamera]]
 export function initCamera() {
   stage.addEventListener('wheel', e => {
     e.preventDefault();

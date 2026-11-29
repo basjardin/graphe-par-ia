@@ -10,6 +10,7 @@ const SERVER = join(ROOT, 'app', 'server.py');
 
 // Premier Python qui répond : variable PYTHON, sinon python, sinon python3.
 let pythonExe = null;
+// [[python]]
 export function python() {
   if (pythonExe) return pythonExe;
   for (const exe of [process.env.PYTHON, 'python', 'python3'].filter(Boolean)) {
@@ -19,6 +20,7 @@ export function python() {
   throw new Error('Python introuvable (variable PYTHON pour donner le chemin)');
 }
 
+// [[loadProject]]
 // Renvoie { config, dir, levels, errors, files } comme /api/project.
 export function loadProject(projectDir) {
   const r = spawnSync(python(), [SERVER, projectDir, '--dump'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });

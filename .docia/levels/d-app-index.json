@@ -1,0 +1,40 @@
+{
+  "title": "index.html",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "entete",
+    "zones",
+    "demarrage"
+  ],
+  "nodes": {
+    "entete": {
+      "t": "En-tête",
+      "s": "<head>",
+      "sections": [
+        "entete"
+      ],
+      "role": "Titre, icône et feuilles de style de la page.",
+      "path": "app/index.html"
+    },
+    "zones": {
+      "t": "Zones de la page",
+      "s": "<body>",
+      "sections": [
+        "zones"
+      ],
+      "role": "Schéma, fil d'Ariane, liste de fichiers, légende, panneau, lecteur de code, zoom, accueil.",
+      "path": "app/index.html"
+    },
+    "demarrage": {
+      "t": "Démarrage",
+      "s": "js/main.js",
+      "sections": [
+        "demarrage"
+      ],
+      "role": "Lance le code de la page (main.js).",
+      "path": "app/index.html"
+    }
+  }
+}

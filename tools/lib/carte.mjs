@@ -6,8 +6,10 @@ import { fill, dociaCommand } from './init.mjs';
 import { findClaude, spawnOptions } from './claude-bin.mjs';
 
 const lockPath = dir => join(dir, '.docia', 'carte.lock');
+// [[cfgPath]]
 const cfgPath = dir => join(dir, '.docia', 'docia.json');
 
+// [[isStarter]]
 // Vrai si la carte n'est encore que celle posée par « docia init » (repère « starter »,
 // ou une seule vue sans aucun lien ni vue de détail : carte de départ d'une ancienne version).
 export function isStarter(dir) {
@@ -20,6 +22,7 @@ export function isStarter(dir) {
   } catch { return false; }
 }
 
+// [[isBuilding]]
 // Vrai si une construction tourne déjà (verrou dont le processus est vivant).
 export function isBuilding(dir) {
   try {
@@ -29,6 +32,7 @@ export function isBuilding(dir) {
   } catch { return false; }
 }
 
+// [[describe]]
 // Phrase courte pour chaque action de Claude (affichée dans la console et dans l'app).
 function describe(tool) {
   const i = tool.input || {}, f = i.file_path || i.path || i.pattern || '';
@@ -43,6 +47,7 @@ function describe(tool) {
 const RULES = '\n\nTu travailles seul, sans poser de question. Dans le code du projet, ajoute seulement des commentaires [[id]], ne change rien d\'autre.\n';
 const ROUNDS = 3; // tours de Claude au maximum pour compléter la carte
 
+// [[buildMap]]
 // Construit la carte : Claude travaille, docia vérifie la couverture, Claude reprend ce qui manque.
 // onStep(texte) à chaque étape. Renvoie true si la carte est correcte et complète.
 export async function buildMap(dir, onStep = () => {}) {
@@ -84,6 +89,7 @@ export async function buildMap(dir, onStep = () => {}) {
   return success;
 }
 
+// [[runClaude]]
 // Un passage de Claude Code sans fenêtre ; renvoie { ok, error }.
 function runClaude(dir, prompt, step, log) {
   return new Promise(resolve => {

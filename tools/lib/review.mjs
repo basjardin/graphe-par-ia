@@ -4,6 +4,7 @@ import { join, dirname, resolve } from 'node:path';
 
 export function reviewPath(projectDir) { return join(projectDir, '.docia', 'review.json'); }
 
+// [[loadReview]]
 export function loadReview(projectDir) {
   try {
     const data = JSON.parse(readFileSync(reviewPath(projectDir), 'utf8'));
@@ -11,6 +12,7 @@ export function loadReview(projectDir) {
   } catch { return { nodes: {} }; }
 }
 
+// [[nowIso]]
 // Date locale avec fuseau, comme datetime.isoformat() côté Python.
 function nowIso() {
   const d = new Date(), off = -d.getTimezoneOffset(), pad = n => String(Math.floor(Math.abs(n))).padStart(2, '0');
@@ -18,6 +20,7 @@ function nowIso() {
   return `${local}${off >= 0 ? '+' : '-'}${pad(off / 60)}:${pad(off % 60)}`;
 }
 
+// [[setStates]]
 // Enregistre des états { "vue:bloc": "warn" } ; écriture atomique (fichier temporaire puis remplacement).
 export function setStates(projectDir, changes, why) {
   const data = loadReview(projectDir);
@@ -30,6 +33,7 @@ export function setStates(projectDir, changes, why) {
   return data;
 }
 
+// [[findProject]]
 // Dossier projet : le plus proche parent (de start) qui contient .docia/.
 export function findProject(start) {
   let dir = resolve(start);

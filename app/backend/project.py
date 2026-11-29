@@ -7,6 +7,7 @@ from . import review
 ALWAYS_IGNORED = {".git", ".docia", ".claude", "node_modules", "__pycache__"}
 
 
+# [[Project]]
 class Project:
     def __init__(self, root):
         self.root = os.path.realpath(root)
@@ -74,6 +75,7 @@ class Project:
         }
 
 
+# [[read_json]]
 def read_json(path, default=None):
     try:
         with open(path, encoding="utf-8") as f:
@@ -82,6 +84,7 @@ def read_json(path, default=None):
         return default
 
 
+# [[read_json_safe]]
 def read_json_safe(path):
     """JSON du fichier, ou None s'il manque ou est en cours d'écriture."""
     try:
@@ -90,6 +93,7 @@ def read_json_safe(path):
         return None
 
 
+# [[count_lines]]
 def count_lines(full):
     try:
         with open(full, "rb") as f:

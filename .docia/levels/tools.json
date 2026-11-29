@@ -1,0 +1,116 @@
+{
+  "title": "tools : les outils",
+  "layout": "graph",
+  "nodes": {
+    "docia": {
+      "t": "Commande docia",
+      "s": "docia.mjs",
+      "path": "tools/docia.mjs",
+      "role": "La commande docia : open, app, carte, init, check, map, à relire, touched, flag, hook.",
+      "child": "d-tools-docia"
+    },
+    "check": {
+      "t": "Vérif complète",
+      "s": "check.mjs",
+      "path": "tools/check.mjs",
+      "role": "Vérifie tout avant de rendre un travail : taille, tests, format, rendu, bout en bout.",
+      "child": "d-tools-check"
+    },
+    "render": {
+      "t": "Test de rendu",
+      "s": "render.mjs",
+      "path": "tools/render.mjs",
+      "role": "Ouvre chaque vue dans Chrome sans fenêtre et échoue à la moindre erreur.",
+      "child": "d-tools-render"
+    },
+    "browser": {
+      "t": "Chrome caché",
+      "s": "browser.mjs",
+      "path": "tools/browser.mjs",
+      "role": "Pilote Chrome sans fenêtre, sans aucune dépendance.",
+      "child": "d-tools-browser"
+    },
+    "shots": {
+      "t": "Captures",
+      "s": "shots.mjs",
+      "path": "tools/shots.mjs",
+      "role": "Prend une capture d'écran de chaque vue d'un projet.",
+      "child": "d-tools-shots"
+    },
+    "validate": {
+      "t": "Vérif format",
+      "s": "validate.mjs",
+      "path": "tools/validate.mjs",
+      "role": "Vérifie le format .docia d'un projet depuis le terminal.",
+      "child": "d-tools-validate"
+    },
+    "lib": {
+      "t": "Boîte à outils",
+      "s": "lib/",
+      "path": "tools/lib/",
+      "child": "lib",
+      "role": "Les fonctions derrière la commande docia : lancer, construire la carte, vérifier, suivre la relecture."
+    },
+    "templates": {
+      "t": "Modèles",
+      "s": "templates/",
+      "path": "tools/templates/",
+      "child": "templates",
+      "role": "Textes que « docia init » pose dans un projet (consignes et commande /docia-carte)."
+    }
+  },
+  "zones": [
+    {
+      "label": "La commande docia",
+      "nodes": [
+        "docia",
+        "lib",
+        "templates"
+      ]
+    },
+    {
+      "label": "Vérifier l'outil",
+      "nodes": [
+        "check",
+        "validate",
+        "render",
+        "shots",
+        "browser"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "docia",
+      "to": "lib",
+      "text": "utilise",
+      "how": "La commande ne fait que choisir ; le travail est dans lib/."
+    },
+    {
+      "from": "lib",
+      "to": "templates",
+      "text": "copie",
+      "how": "init.mjs copie ces textes dans le projet."
+    },
+    {
+      "from": "check",
+      "to": "validate",
+      "text": "lance"
+    },
+    {
+      "from": "check",
+      "to": "render",
+      "text": "lance"
+    },
+    {
+      "from": "render",
+      "to": "browser",
+      "text": "pilote"
+    },
+    {
+      "from": "shots",
+      "to": "browser",
+      "text": "pilote"
+    }
+  ]
+}

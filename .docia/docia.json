@@ -1,0 +1,14 @@
+{
+  "name": "doc ia (lecteur de code)",
+  "root": "root",
+  "ignore": [
+    "CLAUDE.md",
+    "exemples/",
+    "docs/maquette/",
+    "shots/",
+    "node_modules/",
+    ".impeccable/",
+    "package-lock.json"
+  ],
+  "groups": []
+}

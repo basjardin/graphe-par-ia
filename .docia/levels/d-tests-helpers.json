@@ -1,0 +1,40 @@
+{
+  "title": "helpers.mjs",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "setLevels",
+    "level"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "tests/helpers.mjs"
+    },
+    "setLevels": {
+      "t": "setLevels",
+      "s": "function setLevels(levels, config = {})",
+      "sections": [
+        "setLevels"
+      ],
+      "role": "Met des vues dans l'état de l'app et calcule les liens parent -> enfant.",
+      "path": "tests/helpers.mjs"
+    },
+    "level": {
+      "t": "level",
+      "s": "function level(title, nodes, extra = {})",
+      "sections": [
+        "level"
+      ],
+      "role": "Vue minimale sans mise en page : blocs posés en x/y.",
+      "path": "tests/helpers.mjs"
+    }
+  }
+}

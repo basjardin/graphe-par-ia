@@ -1,0 +1,20 @@
+{
+  "title": "util.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "contenu"
+  ],
+  "nodes": {
+    "contenu": {
+      "t": "Petits outils",
+      "s": "util.js",
+      "sections": [
+        "contenu"
+      ],
+      "role": "Petits outils : nom d'un fichier, dossier ou non, protection du texte HTML.",
+      "path": "app/js/util.js"
+    }
+  }
+}

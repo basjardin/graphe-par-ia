@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkProject } from '../tools/lib/checks.mjs';
 
+// [[t1]]
 test('gros fichier sans vue de détail, bloc de détail sans path : signalés ; petit fichier : non', () => {
   const dir = mkdtempSync(join(tmpdir(), 'docia-advice-'));
   try {
@@ -25,6 +26,7 @@ test('gros fichier sans vue de détail, bloc de détail sans path : signalés ; 
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+// [[t2]]
 test('couverture : chaque dossier et fichier à la racine décrits, description vide signalée', () => {
   const dir = mkdtempSync(join(tmpdir(), 'docia-cover-'));
   try {

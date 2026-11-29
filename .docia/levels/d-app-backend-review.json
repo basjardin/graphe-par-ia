@@ -1,0 +1,70 @@
+{
+  "title": "review.py",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "review_path",
+    "load",
+    "save",
+    "apply_changes",
+    "handle_post"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "app/backend/review.py"
+    },
+    "review_path": {
+      "t": "review_path",
+      "s": "def review_path(project)",
+      "sections": [
+        "review_path"
+      ],
+      "role": "Chemin du fichier .docia/review.json.",
+      "path": "app/backend/review.py"
+    },
+    "load": {
+      "t": "load",
+      "s": "def load(project)",
+      "sections": [
+        "load"
+      ],
+      "role": "Lit review.json.",
+      "path": "app/backend/review.py"
+    },
+    "save": {
+      "t": "save",
+      "s": "def save(project, data)",
+      "sections": [
+        "save"
+      ],
+      "role": "Écrit review.json d'un seul coup, sans le casser en cas de panne.",
+      "path": "app/backend/review.py"
+    },
+    "apply_changes": {
+      "t": "apply_changes",
+      "s": "def apply_changes(project, changes, why=None)",
+      "sections": [
+        "apply_changes"
+      ],
+      "role": "Applique des changements d'état (relu, à relire, problème).",
+      "path": "app/backend/review.py"
+    },
+    "handle_post": {
+      "t": "handle_post",
+      "s": "def handle_post(handler, project)",
+      "sections": [
+        "handle_post"
+      ],
+      "role": "Reçoit « Marquer relu » de la page et l'enregistre.",
+      "path": "app/backend/review.py"
+    }
+  }
+}

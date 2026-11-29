@@ -6,6 +6,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { python, ROOT } from './project.mjs';
 
+// [[freePort]]
 // Demande un port libre au système.
 function freePort() {
   return new Promise((res, rej) => {
@@ -16,6 +17,7 @@ function freePort() {
   });
 }
 
+// [[startServer]]
 // Renvoie { url, stop() } une fois que /api/project répond.
 // projectDir null : serveur sans projet (accueil). env : variables en plus (ex. DOCIA_HOME de test).
 export async function startServer(projectDir, args = [], env = {}) {

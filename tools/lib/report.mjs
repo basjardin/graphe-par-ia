@@ -7,6 +7,7 @@ import { parseSections, nodeRanges } from '../../app/js/sections.js';
 
 const LABEL = { ok: '', warn: '[à relire]', bad: '[problème]', ext: '(externe)' };
 
+// [[mapText]]
 // Carte : vues imbriquées depuis la racine, un bloc par ligne avec son fichier.
 export function mapText() {
   const root = state.CONFIG.root || 'root';
@@ -35,6 +36,7 @@ export function mapText() {
   return out.join('\n');
 }
 
+// [[todoText]]
 // À relire : chaque bloc warn/bad avec ses lignes dans le fichier.
 export function todoText(projectDir) {
   const out = [];

@@ -1,0 +1,60 @@
+{
+  "title": "project.py",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "Project",
+    "read_json",
+    "read_json_safe",
+    "count_lines"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "app/backend/project.py"
+    },
+    "Project": {
+      "t": "Project",
+      "s": "class Project",
+      "sections": [
+        "Project"
+      ],
+      "role": "Un projet : ses réglages, ses vues, ses fichiers, et sa mise en JSON pour la page.",
+      "path": "app/backend/project.py"
+    },
+    "read_json": {
+      "t": "read_json",
+      "s": "def read_json(path, default=None)",
+      "sections": [
+        "read_json"
+      ],
+      "role": "Lit un fichier JSON (valeur par défaut s'il manque).",
+      "path": "app/backend/project.py"
+    },
+    "read_json_safe": {
+      "t": "read_json_safe",
+      "s": "def read_json_safe(path)",
+      "sections": [
+        "read_json_safe"
+      ],
+      "role": "Lit un JSON sans jamais planter : renvoie l'erreur à la place.",
+      "path": "app/backend/project.py"
+    },
+    "count_lines": {
+      "t": "count_lines",
+      "s": "def count_lines(full)",
+      "sections": [
+        "count_lines"
+      ],
+      "role": "Compte les lignes d'un fichier.",
+      "path": "app/backend/project.py"
+    }
+  }
+}

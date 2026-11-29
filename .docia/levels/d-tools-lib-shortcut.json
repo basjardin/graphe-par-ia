@@ -1,0 +1,60 @@
+{
+  "title": "shortcut.mjs",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "iconPixels",
+    "png",
+    "ico",
+    "makeShortcuts"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "tools/lib/shortcut.mjs"
+    },
+    "iconPixels": {
+      "t": "iconPixels",
+      "s": "function iconPixels(S = 64)",
+      "sections": [
+        "iconPixels"
+      ],
+      "role": "Icône 64×64 : carré bleu arrondi, trois blocs blancs reliés (une petite carte).",
+      "path": "tools/lib/shortcut.mjs"
+    },
+    "png": {
+      "t": "png",
+      "s": "function png(px, S = 64)",
+      "sections": [
+        "png"
+      ],
+      "role": "PNG minimal (RGBA, sans compression de filtre) puis ICO qui l'embarque.",
+      "path": "tools/lib/shortcut.mjs"
+    },
+    "ico": {
+      "t": "ico",
+      "s": "function ico(pngData, S = 64)",
+      "sections": [
+        "ico"
+      ],
+      "role": "Met le PNG dans un fichier d'icône .ico.",
+      "path": "tools/lib/shortcut.mjs"
+    },
+    "makeShortcuts": {
+      "t": "makeShortcuts",
+      "s": "function makeShortcuts()",
+      "sections": [
+        "makeShortcuts"
+      ],
+      "role": "Crée les raccourcis bureau et menu Démarrer.",
+      "path": "tools/lib/shortcut.mjs"
+    }
+  }
+}

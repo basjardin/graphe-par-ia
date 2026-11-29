@@ -4,6 +4,7 @@ import { state } from '../../app/js/state.js';
 import { isWide } from '../../app/js/layout/index.js';
 import { coverage } from '../../app/js/advice.js';
 
+// [[adviceFor]]
 export function adviceFor(projectDir, files) {
   const out = coverage(files);
   // Vue de détail : chaque bloc montre son morceau de code (path + sections).

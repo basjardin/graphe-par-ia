@@ -1,0 +1,110 @@
+{
+  "title": "diagram.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "shapeOf",
+    "drawWide",
+    "drawRow",
+    "fitTexts",
+    "drawSmall",
+    "tableHead",
+    "drawKey",
+    "build",
+    "paintStates"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "app/js/render/diagram.js"
+    },
+    "shapeOf": {
+      "t": "shapeOf",
+      "s": "function shapeOf(n)",
+      "sections": [
+        "shapeOf"
+      ],
+      "role": "Forme d'un bloc : hexagone pour une condition, sinon rectangle (arrondi selon le type).",
+      "path": "app/js/render/diagram.js"
+    },
+    "drawWide": {
+      "t": "drawWide",
+      "s": "function drawWide(id, n, k)",
+      "sections": [
+        "drawWide"
+      ],
+      "role": "Bloc large (vues avec mise en page) : icône + titre + code (« s », facultatif : titre centré sinon).",
+      "path": "app/js/render/diagram.js"
+    },
+    "drawRow": {
+      "t": "drawRow",
+      "s": "function drawRow(id, n, lvl)",
+      "sections": [
+        "drawRow"
+      ],
+      "role": "Ligne de tableau : une cellule par colonne.",
+      "path": "app/js/render/diagram.js"
+    },
+    "fitTexts": {
+      "t": "fitTexts",
+      "s": "function fitTexts(root)",
+      "sections": [
+        "fitTexts"
+      ],
+      "role": "Textes plus larges que leur bloc (mesurés après dessin) : resserrés pour tenir, jamais étirés.",
+      "path": "app/js/render/diagram.js"
+    },
+    "drawSmall": {
+      "t": "drawSmall",
+      "s": "function drawSmall(id, n, k)",
+      "sections": [
+        "drawSmall"
+      ],
+      "role": "Bloc compact (vues d'ensemble) : titre centré + fichiers rattachés.",
+      "path": "app/js/render/diagram.js"
+    },
+    "tableHead": {
+      "t": "tableHead",
+      "s": "function tableHead(lvl)",
+      "sections": [
+        "tableHead"
+      ],
+      "role": "Dessine l'en-tête des colonnes d'un tableau.",
+      "path": "app/js/render/diagram.js"
+    },
+    "drawKey": {
+      "t": "drawKey",
+      "s": "function drawKey()",
+      "sections": [
+        "drawKey"
+      ],
+      "role": "Légende du bas (types de blocs).",
+      "path": "app/js/render/diagram.js"
+    },
+    "build": {
+      "t": "build",
+      "s": "function build()",
+      "sections": [
+        "build"
+      ],
+      "role": "Redessine tout le SVG de la vue courante.",
+      "path": "app/js/render/diagram.js"
+    },
+    "paintStates": {
+      "t": "paintStates",
+      "s": "function paintStates()",
+      "sections": [
+        "paintStates"
+      ],
+      "role": "Met à jour couleurs d'état et sélection sans redessiner.",
+      "path": "app/js/render/diagram.js"
+    }
+  }
+}

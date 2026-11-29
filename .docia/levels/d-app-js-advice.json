@@ -1,0 +1,50 @@
+{
+  "title": "advice.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "described",
+    "coverage",
+    "hasDetail"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "app/js/advice.js"
+    },
+    "described": {
+      "t": "described",
+      "s": "function described()",
+      "sections": [
+        "described"
+      ],
+      "role": "Chemins décrits : path et files de chaque bloc (hors parties de fichier), avec le bloc qui les décrit.",
+      "path": "app/js/advice.js"
+    },
+    "coverage": {
+      "t": "coverage",
+      "s": "function coverage(files, max = 40)",
+      "sections": [
+        "coverage"
+      ],
+      "role": "Calcule la liste « manquant » : descriptions vides, fichiers, dossiers et racine non décrits.",
+      "path": "app/js/advice.js"
+    },
+    "hasDetail": {
+      "t": "hasDetail",
+      "s": "function hasDetail(path, d)",
+      "sections": [
+        "hasDetail"
+      ],
+      "role": "Un fichier a sa vue de détail si son bloc ouvre une vue, ou s'il est lui-même dans une vue de détail.",
+      "path": "app/js/advice.js"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "events.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "initEvents"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "app/js/events.js"
+    },
+    "initEvents": {
+      "t": "initEvents",
+      "s": "function initEvents()",
+      "sections": [
+        "initEvents"
+      ],
+      "role": "Branche tous les clics et touches de la page sur les actions.",
+      "path": "app/js/events.js"
+    }
+  }
+}

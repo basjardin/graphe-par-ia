@@ -1,0 +1,242 @@
+{
+  "title": "app/js : la page",
+  "layout": "graph",
+  "nodes": {
+    "main": {
+      "t": "Démarrage",
+      "s": "main.js",
+      "path": "app/js/main.js",
+      "role": "Point d'entrée de la page : charge le projet, vérifie, met en page, affiche.",
+      "child": "d-app-js-main"
+    },
+    "events": {
+      "t": "Clics et touches",
+      "s": "events.js",
+      "path": "app/js/events.js",
+      "role": "Branche les clics, touches et boutons de la page sur les actions.",
+      "child": "d-app-js-events"
+    },
+    "actions": {
+      "t": "Navigation",
+      "s": "actions.js",
+      "path": "app/js/actions.js",
+      "role": "Afficher une vue, sélectionner un bloc, entrer dans un bloc, remonter.",
+      "child": "d-app-js-actions"
+    },
+    "live": {
+      "t": "Direct (page)",
+      "s": "live.js",
+      "path": "app/js/live.js",
+      "role": "Écoute le serveur et recharge la page quand un fichier du projet change.",
+      "child": "d-app-js-live"
+    },
+    "api": {
+      "t": "Envoi serveur",
+      "s": "api.js",
+      "path": "app/js/api.js",
+      "role": "Envoie au serveur les changements d'état de relecture.",
+      "child": "d-app-js-api"
+    },
+    "state": {
+      "t": "État partagé",
+      "s": "state.js",
+      "path": "app/js/state.js",
+      "role": "Les données du projet et ce qui est affiché ou sélectionné, partagés par tous les modules.",
+      "child": "d-app-js-state"
+    },
+    "model": {
+      "t": "Règles des blocs",
+      "s": "model.js",
+      "path": "app/js/model.js",
+      "role": "Règles sur les blocs : type, état de relecture, taille.",
+      "child": "d-app-js-model"
+    },
+    "files": {
+      "t": "Fichiers",
+      "s": "files.js",
+      "path": "app/js/files.js",
+      "role": "Rattache chaque fichier du projet au bloc le plus précis de la carte.",
+      "child": "d-app-js-files"
+    },
+    "review": {
+      "t": "Relecture",
+      "s": "review.js",
+      "path": "app/js/review.js",
+      "role": "Applique aux blocs les états enregistrés dans review.json.",
+      "child": "d-app-js-review"
+    },
+    "sections": {
+      "t": "Lecture du code",
+      "s": "sections.js",
+      "path": "app/js/sections.js",
+      "role": "Repère les parties [[id]] du code, les lignes d'un bloc, et colore le code.",
+      "child": "d-app-js-sections"
+    },
+    "validate": {
+      "t": "Validateur",
+      "s": "validate.js",
+      "path": "app/js/validate.js",
+      "role": "Vérifie le format .docia et renvoie une liste d'erreurs lisibles.",
+      "child": "d-app-js-validate"
+    },
+    "advice": {
+      "t": "Couverture",
+      "s": "advice.js",
+      "path": "app/js/advice.js",
+      "role": "Vérifie que chaque fichier et chaque dossier est décrit sur la carte.",
+      "child": "d-app-js-advice"
+    },
+    "camera": {
+      "t": "Caméra",
+      "s": "camera.js",
+      "path": "app/js/camera.js",
+      "role": "Déplacer le schéma à la souris, zoomer, ajuster à l'écran.",
+      "child": "d-app-js-camera"
+    },
+    "constants": {
+      "t": "Constantes",
+      "s": "constants.js",
+      "path": "app/js/constants.js",
+      "role": "Tailles, libellés et icônes partagés par toute la page.",
+      "child": "d-app-js-constants"
+    },
+    "util": {
+      "t": "Petits outils",
+      "s": "util.js",
+      "path": "app/js/util.js",
+      "role": "Petits outils : nom d'un fichier, dossier ou non, protection du texte HTML.",
+      "child": "d-app-js-util"
+    },
+    "layout": {
+      "t": "Mises en page",
+      "s": "layout/",
+      "path": "app/js/layout/",
+      "child": "layout",
+      "role": "Place les blocs de chaque vue : graphe automatique, liste, déroulé, tableau."
+    },
+    "render": {
+      "t": "Dessin",
+      "s": "render/",
+      "path": "app/js/render/",
+      "child": "render",
+      "role": "Dessine le schéma, la liste, le panneau, le code et l'accueil."
+    }
+  },
+  "zones": [
+    {
+      "label": "Au démarrage",
+      "nodes": [
+        "main",
+        "validate",
+        "files",
+        "review",
+        "layout"
+      ]
+    },
+    {
+      "label": "Pendant l'utilisation",
+      "nodes": [
+        "events",
+        "actions",
+        "camera",
+        "live",
+        "api",
+        "render"
+      ]
+    },
+    {
+      "label": "Règles et données partagées",
+      "nodes": [
+        "state",
+        "model",
+        "sections",
+        "advice",
+        "constants",
+        "util"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "main",
+      "to": "validate",
+      "text": "vérifie",
+      "how": "main.js passe le projet au validateur avant de l'afficher."
+    },
+    {
+      "from": "main",
+      "to": "files",
+      "text": "rattache",
+      "how": "Chaque fichier est rattaché à un bloc."
+    },
+    {
+      "from": "main",
+      "to": "review",
+      "text": "applique",
+      "how": "Les états de review.json sont posés sur les blocs."
+    },
+    {
+      "from": "main",
+      "to": "layout",
+      "text": "met en page",
+      "how": "Chaque vue est placée avant d'être dessinée."
+    },
+    {
+      "from": "main",
+      "to": "events",
+      "text": "branche"
+    },
+    {
+      "from": "main",
+      "to": "live",
+      "text": "branche",
+      "how": "La page écoute /api/events."
+    },
+    {
+      "from": "events",
+      "to": "actions",
+      "text": "appelle"
+    },
+    {
+      "from": "events",
+      "to": "camera",
+      "text": "appelle"
+    },
+    {
+      "from": "events",
+      "to": "api",
+      "text": "envoie « relu »",
+      "how": "saveReview envoie POST /api/review."
+    },
+    {
+      "from": "actions",
+      "to": "render",
+      "text": "redessine"
+    },
+    {
+      "from": "render",
+      "to": "model",
+      "text": "lit"
+    },
+    {
+      "from": "render",
+      "to": "sections",
+      "text": "lit"
+    },
+    {
+      "from": "render",
+      "to": "advice",
+      "text": "lit"
+    },
+    {
+      "from": "model",
+      "to": "state",
+      "text": "lit"
+    },
+    {
+      "from": "model",
+      "to": "constants",
+      "text": "lit"
+    }
+  ]
+}

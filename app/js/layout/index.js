@@ -6,9 +6,11 @@ import { layoutGraph } from './graph.js';
 
 const LAYOUTS = { file: layoutFile, drakon: layoutDrakon, table: layoutTable, graph: layoutGraph };
 
+// [[isWide]]
 // Vues « détail d'un fichier » : blocs larges, lecture de haut en bas.
 export function isWide(lvl) { return ['file', 'drakon', 'table'].includes(lvl.layout); }
 
+// [[layoutLevel]]
 // Sans « layout », la vue garde les x/y écrits dans son JSON.
 export function layoutLevel(lvl) {
   if (lvl.laid) return;

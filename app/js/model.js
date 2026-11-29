@@ -5,6 +5,7 @@ import { isDir } from './util.js';
 
 export function hasChild(n) { return !!(n.child && state.LEVELS[n.child]); }
 
+// [[kindOf]]
 // Type affiché : fichier entier, dossier, partie de fichier ou externe.
 export function kindOf(n) {
   if (n.state === 'ext') return 'ext';
@@ -13,6 +14,7 @@ export function kindOf(n) {
   return isDir(n.path) ? 'folder' : 'file';
 }
 
+// [[stateOf]]
 // État d'un bloc : le sien pour une feuille ; pour un groupe, le pire entre le sien et ceux de ses enfants.
 export function stateOf(n) {
   if (n.state === 'ext') return 'ext';
@@ -27,6 +29,7 @@ export function stateOf(n) {
   return n.state || 'ok';
 }
 
+// [[markRead]]
 // Marque relu le bloc, ou toutes ses feuilles si c'est un groupe.
 export function markRead(n) {
   if (hasChild(n)) {
@@ -37,6 +40,7 @@ export function markRead(n) {
   }
 }
 
+// [[countTodo]]
 // Nombre de blocs à relire dans tout le projet (état propre de chaque bloc, groupes compris).
 export function countTodo() {
   let todo = 0;
@@ -50,6 +54,7 @@ export function countTodo() {
   return todo;
 }
 
+// [[nativePath]]
 // Chemin Windows complet, pour « Copier le chemin ».
 export function nativePath(path) { return (state.PROJECT_DIR + path).replace(/\//g, '\\'); }
 

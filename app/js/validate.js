@@ -10,6 +10,7 @@ const isStr = v => typeof v === 'string';
 const isNum = v => typeof v === 'number' && Number.isFinite(v);
 const isStrList = v => Array.isArray(v) && v.every(isStr);
 
+// [[validateConfig]]
 // Réglages du projet.
 export function validateConfig(cfg) {
   const out = [];
@@ -24,6 +25,7 @@ export function validateConfig(cfg) {
   return out;
 }
 
+// [[validateNode]]
 // Un bloc : champs connus et liens vers d'autres blocs ou vues.
 function validateNode(id, n, lvl, levels, err) {
   const at = `bloc « ${id} »`;
@@ -54,6 +56,7 @@ function validateNode(id, n, lvl, levels, err) {
   if (!lvl.layout && !(isNum(n.x) && isNum(n.y))) err(`${at} : x et y requis (vue sans « layout »)`);
 }
 
+// [[checkIds]]
 // Liste d'ids qui doivent tous exister dans la vue.
 function checkIds(lvl, key, err, { min = 0 } = {}) {
   const ids = lvl[key];
@@ -62,6 +65,7 @@ function checkIds(lvl, key, err, { min = 0 } = {}) {
   for (const id of ids) if (!lvl.nodes[id]) err(`« ${key} » cite un bloc inconnu « ${id} »`);
 }
 
+// [[validateLayout]]
 // Champs propres à chaque mise en page.
 function validateLayout(lvl, err) {
   if (lvl.layout === 'file' || lvl.layout === 'drakon') {
@@ -90,6 +94,7 @@ function validateLayout(lvl, err) {
   }
 }
 
+// [[validateGraph]]
 // Vue « graph » : liens entre blocs et zones listant leurs blocs (aucune coordonnée).
 function validateGraph(lvl, err) {
   if ('edges' in lvl) err('vue « graph » : écrire « links » (from/to), pas « edges »');
@@ -110,6 +115,7 @@ function validateGraph(lvl, err) {
   });
 }
 
+// [[validateEdgesZones]]
 // Flèches et zones d'une vue sans mise en page.
 function validateEdgesZones(lvl, err) {
   if ('edges' in lvl && !Array.isArray(lvl.edges)) { err('« edges » doit être une liste'); return; }
@@ -124,6 +130,7 @@ function validateEdgesZones(lvl, err) {
   });
 }
 
+// [[validateLevel]]
 // Une vue entière.
 export function validateLevel(id, lvl, levels) {
   const out = [];
@@ -138,6 +145,7 @@ export function validateLevel(id, lvl, levels) {
   return out;
 }
 
+// [[validateProject]]
 // Tout le projet : réglages, chaque vue, vue de départ, boucles entre vues.
 export function validateProject(cfg, levels) {
   const out = validateConfig(cfg);
@@ -148,6 +156,7 @@ export function validateProject(cfg, levels) {
   return out;
 }
 
+// [[findCycles]]
 // Liens « child » qui referment une boucle de vues (une vue qui s'ouvre elle-même, même indirectement).
 export function findCycles(levels) {
   const found = [], seen = new Set();

@@ -1,0 +1,80 @@
+{
+  "title": "code.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "loadText",
+    "forgetCode",
+    "openCode",
+    "closeCode",
+    "headHtml",
+    "renderCode"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "app/js/render/code.js"
+    },
+    "loadText": {
+      "t": "loadText",
+      "s": "async function loadText(path)",
+      "sections": [
+        "loadText"
+      ],
+      "role": "Texte d'un fichier du projet (gardé en cache).",
+      "path": "app/js/render/code.js"
+    },
+    "forgetCode": {
+      "t": "forgetCode",
+      "s": "function forgetCode(paths)",
+      "sections": [
+        "forgetCode"
+      ],
+      "role": "Oublie le texte gardé en cache (fichiers modifiés sur le disque).",
+      "path": "app/js/render/code.js"
+    },
+    "openCode": {
+      "t": "openCode",
+      "s": "async function openCode(n, path)",
+      "sections": [
+        "openCode"
+      ],
+      "role": "Ouvre le lecteur sur le fichier du bloc n, ou sur un autre chemin (fichier rattaché).",
+      "path": "app/js/render/code.js"
+    },
+    "closeCode": {
+      "t": "closeCode",
+      "s": "function closeCode()",
+      "sections": [
+        "closeCode"
+      ],
+      "role": "Ferme le lecteur de code.",
+      "path": "app/js/render/code.js"
+    },
+    "headHtml": {
+      "t": "headHtml",
+      "s": "function headHtml(node, path, from, canRead)",
+      "sections": [
+        "headHtml"
+      ],
+      "role": "En-tête du lecteur : titre, chemin, boutons.",
+      "path": "app/js/render/code.js"
+    },
+    "renderCode": {
+      "t": "renderCode",
+      "s": "async function renderCode()",
+      "sections": [
+        "renderCode"
+      ],
+      "role": "Dessine le code : lignes numérotées, parties du bloc surlignées, lignes à relire marquées.",
+      "path": "app/js/render/code.js"
+    }
+  }
+}

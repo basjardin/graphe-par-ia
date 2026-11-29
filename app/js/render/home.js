@@ -4,6 +4,7 @@ import { esc } from '../util.js';
 const homeEl = document.getElementById('home');
 let timer = null;
 
+// [[api]]
 async function api(path, body) {
   const r = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const data = await r.json().catch(() => ({}));
@@ -11,6 +12,7 @@ async function api(path, body) {
   return data;
 }
 
+// [[card]]
 // Une carte de projet récent.
 function card(p) {
   const what = p.building ? '<span class="pstate busy">Claude construit la carte…</span>'
@@ -22,6 +24,7 @@ function card(p) {
     `<button type="button" class="ghost" data-forget="${esc(p.dir)}" aria-label="Retirer de la liste">×</button></div></li>`;
 }
 
+// [[render]]
 async function render() {
   const { recent } = await api('/api/home');
   homeEl.innerHTML = `<div class="hbox"><header><h1>Lecteur de code</h1>` +
@@ -34,6 +37,7 @@ async function render() {
     '</div>';
 }
 
+// [[open]]
 // Ouvre un projet (build : faire construire la carte par Claude) puis recharge l'app sur lui.
 async function open(dir, build) {
   try {
@@ -42,11 +46,13 @@ async function open(dir, build) {
   } catch (err) { showError(err.message); }
 }
 
+// [[showError]]
 function showError(msg) {
   const e = homeEl.querySelector('.herr');
   if (e) { e.hidden = false; e.textContent = msg; }
 }
 
+// [[showHome]]
 export async function showHome() {
   document.body.classList.add('at-home');
   homeEl.hidden = false;
@@ -74,6 +80,7 @@ homeEl.addEventListener('click', async e => {
   } catch (err) { b.disabled = false; showError(err.message); }
 });
 
+// [[goHome]]
 // Retour à l'accueil depuis un projet.
 export async function goHome() {
   await api('/api/close', {});

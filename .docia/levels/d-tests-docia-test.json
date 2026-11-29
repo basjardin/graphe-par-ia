@@ -1,0 +1,65 @@
+{
+  "title": "docia.test.mjs",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "tests/docia.test.mjs"
+    },
+    "t1": {
+      "t": "linesOf : lignes de chaque texte inséré, null si introuvable",
+      "sections": [
+        "t1"
+      ],
+      "role": "Vérifie : linesOf : lignes de chaque texte inséré, null si introuvable ou vide.",
+      "path": "tests/docia.test.mjs"
+    },
+    "t2": {
+      "t": "relPath : ignore .docia et les fichiers hors projet",
+      "sections": [
+        "t2"
+      ],
+      "role": "Vérifie : relPath : ignore .docia et les fichiers hors projet.",
+      "path": "tests/docia.test.mjs"
+    },
+    "t3": {
+      "t": "blocksFor : seulement les parties touchées, sinon le bloc ju",
+      "sections": [
+        "t3"
+      ],
+      "role": "Vérifie : blocksFor : seulement les parties touchées, sinon le bloc juste au-dessus, sinon tout le fichier.",
+      "path": "tests/docia.test.mjs"
+    },
+    "t4": {
+      "t": "setStates écrit review.json ; prepare l\\",
+      "sections": [
+        "t4"
+      ],
+      "role": "Vérifie : setStates écrit review.json ; prepare l\\.",
+      "path": "tests/docia.test.mjs"
+    },
+    "t5": {
+      "t": "serveur : POST /api/review enregistre, /api/project le renvo",
+      "sections": [
+        "t5"
+      ],
+      "role": "Vérifie : serveur : POST /api/review enregistre, /api/project le renvoie, valeur invalide refusée.",
+      "path": "tests/docia.test.mjs"
+    }
+  }
+}

@@ -2,6 +2,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
+// [[levelChains]]
 export function levelChains(projectDir) {
   // Lit les vues directement sur le disque (les JSON cassés sont ignorés ici).
   const dir = join(projectDir, '.docia', 'levels');

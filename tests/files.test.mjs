@@ -20,6 +20,7 @@ function setup() {
   }, { groups: [['Code', 'src/'], ['Projet', '']] });
 }
 
+// [[t1]]
 test('chemin exact > dossier ; vue la plus profonde gagne ; parties et externes ignorés', () => {
   setup();
   const out = attachFiles(RAW);
@@ -28,12 +29,14 @@ test('chemin exact > dossier ; vue la plus profonde gagne ; parties et externes 
   assert.equal(a.g, 'Code');
 });
 
+// [[t2]]
 test('les fichiers pris par un dossier deviennent une seule ligne avec compte et lignes', () => {
   setup();
   const util = attachFiles(RAW).find(f => f.p === 'src/util');
   assert.deepEqual({ count: util.count, n: util.n, at: util.at }, { count: 2, n: 25, at: 'app:util' });
 });
 
+// [[t3]]
 test('fichier rattaché à rien : groupe « pas encore sur la carte », placé en premier', () => {
   setup();
   const out = attachFiles(RAW);
@@ -42,6 +45,7 @@ test('fichier rattaché à rien : groupe « pas encore sur la carte », placé e
   assert.equal(out[0].at, null);
 });
 
+// [[t4]]
 test('filesOf compte aussi les fichiers des vues en dessous ; levelPath remonte à la racine', () => {
   setup();
   state.FILES = attachFiles(RAW);

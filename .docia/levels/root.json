@@ -1,0 +1,71 @@
+{
+  "title": "Vue d'ensemble",
+  "layout": "graph",
+  "nodes": {
+    "tools": {
+      "t": "Outils",
+      "s": "tools/",
+      "path": "tools/",
+      "child": "tools",
+      "role": "La commande docia : prépare un projet, fait construire sa carte, ouvre l'app, vérifie le travail."
+    },
+    "app": {
+      "t": "Lecteur",
+      "s": "app/",
+      "path": "app/",
+      "child": "app",
+      "role": "L'app web locale : un serveur Python et une page qui montrent la carte et le code, en direct."
+    },
+    "tests": {
+      "t": "Tests",
+      "s": "tests/",
+      "path": "tests/",
+      "child": "tests",
+      "role": "Vérifient que les règles, les mises en page et l'outil marchent toujours."
+    },
+    "docs": {
+      "t": "Documentation",
+      "s": "docs/",
+      "path": "docs/",
+      "role": "Explique le format des fichiers .docia, que l'app et les outils lisent."
+    },
+    "exemples": {
+      "t": "Exemple",
+      "s": "exemples/",
+      "path": "exemples/",
+      "role": "Copie figée d'un vrai projet (mod Minecraft) avec sa carte, utilisée pour les tests."
+    },
+    "depot": {
+      "t": "Réglages du dépôt",
+      "s": "package.json…",
+      "files": ["package.json", ".gitignore", ".gitattributes"],
+      "role": "Nom du paquet et commande docia, fichiers que git ignore, fins de ligne."
+    },
+    "claude": {
+      "t": "Claude Code",
+      "state": "ext",
+      "role": "L'IA qui code le projet et construit la carte ; son hook prévient l'outil à chaque fichier modifié.",
+      "sends": "Fichiers modifiés (hook)",
+      "gets": "Consignes et commande /docia-carte"
+    },
+    "navigateur": {
+      "t": "Navigateur",
+      "state": "ext",
+      "role": "Fenêtre Chrome où la page s'affiche pour l'humain qui relit.",
+      "sends": "Clics, « Marquer relu »",
+      "gets": "Page et données du projet"
+    }
+  },
+  "zones": [
+    { "label": "Préparer et lancer", "nodes": ["claude", "tools"] },
+    { "label": "Lire le projet", "nodes": ["app", "navigateur"] },
+    { "label": "Garder l'outil juste", "nodes": ["tests", "docs", "exemples", "depot"] }
+  ],
+  "links": [
+    { "from": "claude", "to": "tools", "text": "appelle", "how": "À chaque fichier modifié, le hook lance « docia hook » pour marquer les blocs à relire." },
+    { "from": "tools", "to": "app", "text": "lance", "how": "« docia open » démarre server.py sur un port libre." },
+    { "from": "app", "to": "navigateur", "text": "s'affiche dans", "how": "Le serveur local envoie la page et les données en HTTP." },
+    { "from": "tests", "to": "exemples", "text": "lit", "how": "Les tests chargent la carte de l'exemple (ou une copie temporaire)." },
+    { "from": "tests", "to": "docs", "text": "suit", "how": "Le format testé est celui décrit dans format-docia.md." }
+  ]
+}

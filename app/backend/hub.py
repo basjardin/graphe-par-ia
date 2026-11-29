@@ -19,6 +19,7 @@ print(tkinter.filedialog.askdirectory(title='Choisir le dossier du projet') or '
 """
 
 
+# [[node]]
 def node(*args, wait=True):
     """Lance l'outil docia (Node) ; wait=False : en arrière-plan, sans fenêtre."""
     exe = shutil.which("node")
@@ -30,6 +31,7 @@ def node(*args, wait=True):
     return subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=NO_WINDOW)
 
 
+# [[status]]
 def status(folder):
     """État d'un projet pour l'accueil : carte présente ? vide ? en construction ?"""
     docia = os.path.join(folder, ".docia")
@@ -45,17 +47,20 @@ def status(folder):
             "views": views, "starter": bool(cfg.get("starter")) or views == 0, "building": building}
 
 
+# [[get_home]]
 def get_home(handler, session):
     current = session.project.root.replace(os.sep, "/") if session.project else None
     handler.reply_json({"current": current, "recent": [status(i["dir"]) for i in sess.recent()]})
 
 
+# [[post_pick]]
 def post_pick(handler, session):
     """Fenêtre Windows « choisir un dossier » ; renvoie le chemin choisi (vide si annulé)."""
     r = subprocess.run([sys.executable, "-c", PICK], capture_output=True, text=True, encoding="utf-8", creationflags=NO_WINDOW)
     handler.reply_json({"dir": r.stdout.strip()})
 
 
+# [[post_open]]
 def post_open(handler, session):
     """{ dir, build } : prépare le projet si besoin, l'ouvre, et lance Claude si demandé ou si la carte est vide."""
     try:
@@ -76,11 +81,13 @@ def post_open(handler, session):
     handler.reply_json({"ok": True})
 
 
+# [[post_close]]
 def post_close(handler, session):
     session.close()
     handler.reply_json({"ok": True})
 
 
+# [[post_forget]]
 def post_forget(handler, session):
     sess.forget(os.path.realpath(handler.read_body().get("dir") or ""))
     handler.reply_json({"ok": True})

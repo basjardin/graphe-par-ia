@@ -6,11 +6,13 @@ import { ROOT } from './project.mjs';
 const SKIP = new Set(['.git', '.docia', '.claude', 'node_modules', '__pycache__', 'build', 'dist', 'out', 'target', '.gradle', '.idea', '.vscode']);
 const MARK = '## Carte du projet (.docia)';
 
+// [[dociaCommand]]
 // Commande qui lance l'outil, avec un chemin absolu : marche même sans « npm link ».
 export function dociaCommand() {
   return `node "${join(ROOT, 'tools', 'docia.mjs').replace(/\\/g, '/')}"`;
 }
 
+// [[starterLevel]]
 // Carte de départ : un bloc par dossier du haut, à compléter par l'IA.
 function starterLevel(dir) {
   const nodes = {};
@@ -22,6 +24,7 @@ function starterLevel(dir) {
   return { title: "Vue d'ensemble", layout: 'graph', nodes, links: [] };
 }
 
+// [[addHook]]
 // Ajoute le hook PostToolUse sans toucher au reste de .claude/settings.json.
 function addHook(dir, cmd) {
   const path = join(dir, '.claude', 'settings.json');
@@ -35,12 +38,14 @@ function addHook(dir, cmd) {
   return true;
 }
 
+// [[fill]]
 // Modèle de tools/templates avec la commande docia et le chemin du format remplis.
 export function fill(name, cmd) {
   return readFileSync(join(ROOT, 'tools', 'templates', name), 'utf8')
     .replaceAll('{{docia}}', cmd).replaceAll('{{format}}', join(ROOT, 'docs', 'format-docia.md').replace(/\\/g, '/'));
 }
 
+// [[addInstructions]]
 // Ajoute les consignes à la fin de CLAUDE.md (une seule fois).
 function addInstructions(dir, cmd) {
   const path = join(dir, 'CLAUDE.md');
@@ -50,6 +55,7 @@ function addInstructions(dir, cmd) {
   return true;
 }
 
+// [[addSkill]]
 // Commande /docia-carte pour Claude Code (remise à jour si l'outil a changé).
 function addSkill(dir, cmd) {
   const path = join(dir, '.claude', 'skills', 'docia-carte', 'SKILL.md');
@@ -60,6 +66,7 @@ function addSkill(dir, cmd) {
   return true;
 }
 
+// [[initProject]]
 // Renvoie la liste de ce qui a été fait, pour l'afficher.
 export function initProject(dir) {
   const done = [];

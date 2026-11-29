@@ -1,0 +1,47 @@
+{
+  "title": "layout.test.mjs",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "t1",
+    "t2",
+    "t3"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "tests/layout.test.mjs"
+    },
+    "t1": {
+      "t": "layoutLevel ne refait pas une vue déjà placée",
+      "sections": [
+        "t1"
+      ],
+      "role": "Vérifie : layoutLevel ne refait pas une vue déjà placée.",
+      "path": "tests/layout.test.mjs"
+    },
+    "t2": {
+      "t": "drakon : un « non » vers la sortie part sur le rail, sinon v",
+      "sections": [
+        "t2"
+      ],
+      "role": "Vérifie : drakon : un « non » vers la sortie part sur le rail, sinon vers un bloc à droite.",
+      "path": "tests/layout.test.mjs"
+    },
+    "t3": {
+      "t": "drakon : un « non » vers un bloc du déroulé revient dans ce ",
+      "sections": [
+        "t3"
+      ],
+      "role": "Vérifie : drakon : un « non » vers un bloc du déroulé revient dans ce bloc par un rail à droite.",
+      "path": "tests/layout.test.mjs"
+    }
+  }
+}

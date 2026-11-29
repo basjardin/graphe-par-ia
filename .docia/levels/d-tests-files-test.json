@@ -1,0 +1,56 @@
+{
+  "title": "files.test.mjs",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "tests/files.test.mjs"
+    },
+    "t1": {
+      "t": "chemin exact > dossier ; vue la plus profonde gagne ; partie",
+      "sections": [
+        "t1"
+      ],
+      "role": "Vérifie : chemin exact > dossier ; vue la plus profonde gagne ; parties et externes ignorés.",
+      "path": "tests/files.test.mjs"
+    },
+    "t2": {
+      "t": "les fichiers pris par un dossier deviennent une seule ligne ",
+      "sections": [
+        "t2"
+      ],
+      "role": "Vérifie : les fichiers pris par un dossier deviennent une seule ligne avec compte et lignes.",
+      "path": "tests/files.test.mjs"
+    },
+    "t3": {
+      "t": "fichier rattaché à rien : groupe « pas encore sur la carte »",
+      "sections": [
+        "t3"
+      ],
+      "role": "Vérifie : fichier rattaché à rien : groupe « pas encore sur la carte », placé en premier.",
+      "path": "tests/files.test.mjs"
+    },
+    "t4": {
+      "t": "filesOf compte aussi les fichiers des vues en dessous ; leve",
+      "sections": [
+        "t4"
+      ],
+      "role": "Vérifie : filesOf compte aussi les fichiers des vues en dessous ; levelPath remonte à la racine.",
+      "path": "tests/files.test.mjs"
+    }
+  }
+}

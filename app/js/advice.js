@@ -10,6 +10,7 @@ const PLACEHOLDER = /à écrire|à compléter|todo/i;
 const dirOf = p => p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '';
 const clean = p => p.replace(/\/$/, '');
 
+// [[described]]
 // Chemins décrits : path et files de chaque bloc (hors parties de fichier), avec le bloc qui les décrit.
 function described() {
   const out = new Map();
@@ -22,6 +23,7 @@ function described() {
   return out;
 }
 
+// [[coverage]]
 export function coverage(files, max = 40) {
   const out = [];
   const desc = described();
@@ -61,6 +63,7 @@ export function coverage(files, max = 40) {
   return out;
 }
 
+// [[hasDetail]]
 // Un fichier a sa vue de détail si son bloc ouvre une vue, ou s'il est lui-même dans une vue de détail.
 function hasDetail(path, d) {
   if (d.n.child && state.LEVELS[d.n.child]) return true;

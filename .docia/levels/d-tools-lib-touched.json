@@ -1,0 +1,50 @@
+{
+  "title": "touched.mjs",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "relPath",
+    "linesOf",
+    "blocksFor"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "tools/lib/touched.mjs"
+    },
+    "relPath": {
+      "t": "relPath",
+      "s": "function relPath(projectDir, file)",
+      "sections": [
+        "relPath"
+      ],
+      "role": "Chemin relatif au projet, avec des /, ou null s'il est hors projet ou dans .docia.",
+      "path": "tools/lib/touched.mjs"
+    },
+    "linesOf": {
+      "t": "linesOf",
+      "s": "function linesOf(text, inserted)",
+      "sections": [
+        "linesOf"
+      ],
+      "role": "Lignes (0-based, inclusives) où se trouve chaque texte inséré ; null = position inconnue.",
+      "path": "tools/lib/touched.mjs"
+    },
+    "blocksFor": {
+      "t": "blocksFor",
+      "s": "function blocksFor(projectDir, rel, ranges)",
+      "sections": [
+        "blocksFor"
+      ],
+      "role": "Blocs à marquer pour ce fichier ; state doit déjà contenir le projet préparé (checks.prepare).",
+      "path": "tools/lib/touched.mjs"
+    }
+  }
+}

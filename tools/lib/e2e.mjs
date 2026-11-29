@@ -10,6 +10,7 @@ import { EXAMPLE } from './project.mjs';
 const SKIP = [`${sep}build`, `${sep}.gradle`, `${sep}run`].map(s => EXAMPLE + s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+// [[liveCheck]]
 export async function liveCheck() {
   const problems = [];
   const dir = mkdtempSync(join(tmpdir(), 'docia-e2e-'));

@@ -1,0 +1,77 @@
+{
+  "title": "app : le lecteur",
+  "layout": "graph",
+  "nodes": {
+    "server": {
+      "t": "Lancement",
+      "s": "server.py",
+      "path": "app/server.py",
+      "role": "Point d'entrée : lit les options, prépare le projet ouvert et lance le serveur web.",
+      "child": "d-app-server"
+    },
+    "backend": {
+      "t": "Serveur",
+      "s": "backend/",
+      "path": "app/backend/",
+      "child": "backend",
+      "role": "Le serveur Python : web, projet, relecture, accueil, direct."
+    },
+    "index": {
+      "t": "Page HTML",
+      "s": "index.html",
+      "path": "app/index.html",
+      "role": "La page unique de l'app : zones du schéma, liste, panneau, lecteur de code, accueil.",
+      "child": "d-app-index"
+    },
+    "js": {
+      "t": "Page",
+      "s": "js/",
+      "path": "app/js/",
+      "child": "js",
+      "role": "Le code de la page : démarrage, actions, règles et dessin."
+    },
+    "css": {
+      "t": "Styles",
+      "s": "css/",
+      "path": "app/css/",
+      "child": "css",
+      "role": "L'apparence de la page : couleurs, schéma, code, accueil."
+    }
+  },
+  "zones": [
+    {
+      "label": "Côté serveur (Python)",
+      "nodes": [
+        "server",
+        "backend"
+      ]
+    },
+    {
+      "label": "Côté page (navigateur)",
+      "nodes": [
+        "index",
+        "js",
+        "css"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "server",
+      "to": "backend",
+      "text": "branche",
+      "how": "server.py crée la session et branche les routes des modules de backend/."
+    },
+    {
+      "from": "index",
+      "to": "js",
+      "text": "charge",
+      "how": "index.html charge js/main.js comme module."
+    },
+    {
+      "from": "index",
+      "to": "css",
+      "text": "charge"
+    }
+  ]
+}

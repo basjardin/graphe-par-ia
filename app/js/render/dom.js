@@ -1,4 +1,5 @@
 // Éléments de la page utilisés par l'app (voir index.html).
+// [[contenu]]
 const $ = id => document.getElementById(id);
 
 export const stage = $('stage');

@@ -7,6 +7,7 @@ import { parseSections, nodeRanges } from '../../app/js/sections.js';
 
 const overlaps = (a, b) => a.some(([x, y]) => b.some(([u, v]) => x <= v && u <= y));
 
+// [[relPath]]
 // Chemin relatif au projet, avec des /, ou null s'il est hors projet ou dans .docia.
 export function relPath(projectDir, file) {
   const rel = relative(projectDir, isAbsolute(file) ? file : join(projectDir, file)).replace(/\\/g, '/');
@@ -14,6 +15,7 @@ export function relPath(projectDir, file) {
   return rel;
 }
 
+// [[linesOf]]
 // Lignes (0-based, inclusives) où se trouve chaque texte inséré ; null = position inconnue.
 export function linesOf(text, inserted) {
   const ranges = [];
@@ -30,6 +32,7 @@ export function linesOf(text, inserted) {
   return ranges;
 }
 
+// [[blocksFor]]
 // Blocs à marquer pour ce fichier ; state doit déjà contenir le projet préparé (checks.prepare).
 export function blocksFor(projectDir, rel, ranges) {
   // 1. Blocs dont c'est le fichier (path ou files).

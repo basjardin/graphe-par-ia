@@ -1,0 +1,50 @@
+{
+  "title": "tree.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "drawTree",
+    "coverageHtml",
+    "paintTree"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "app/js/render/tree.js"
+    },
+    "drawTree": {
+      "t": "drawTree",
+      "s": "function drawTree()",
+      "sections": [
+        "drawTree"
+      ],
+      "role": "Dessine la liste, rangée par groupes.",
+      "path": "app/js/render/tree.js"
+    },
+    "coverageHtml": {
+      "t": "coverageHtml",
+      "s": "function coverageHtml()",
+      "sections": [
+        "coverageHtml"
+      ],
+      "role": "Ce qui n'est pas encore décrit (mêmes règles que « docia check »), en détail au survol.",
+      "path": "app/js/render/tree.js"
+    },
+    "paintTree": {
+      "t": "paintTree",
+      "s": "function paintTree()",
+      "sections": [
+        "paintTree"
+      ],
+      "role": "Grise ce qui est hors de la vue, surligne les fichiers du bloc sélectionné.",
+      "path": "app/js/render/tree.js"
+    }
+  }
+}

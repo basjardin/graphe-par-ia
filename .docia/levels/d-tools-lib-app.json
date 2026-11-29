@@ -1,0 +1,60 @@
+{
+  "title": "app.mjs",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "firstFreePort",
+    "appWindow",
+    "running",
+    "runApp"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "tools/lib/app.mjs"
+    },
+    "firstFreePort": {
+      "t": "firstFreePort",
+      "s": "function firstFreePort(start)",
+      "sections": [
+        "firstFreePort"
+      ],
+      "role": "Trouve un port libre.",
+      "path": "tools/lib/app.mjs"
+    },
+    "appWindow": {
+      "t": "appWindow",
+      "s": "function appWindow(url)",
+      "sections": [
+        "appWindow"
+      ],
+      "role": "Fenêtre d'app sur url ; renvoie le processus (null si Chrome absent : onglet du navigateur par défaut).",
+      "path": "tools/lib/app.mjs"
+    },
+    "running": {
+      "t": "running",
+      "s": "async function running()",
+      "sections": [
+        "running"
+      ],
+      "role": "App déjà ouverte : son serveur répond encore.",
+      "path": "tools/lib/app.mjs"
+    },
+    "runApp": {
+      "t": "runApp",
+      "s": "async function runApp(projectDir = null)",
+      "sections": [
+        "runApp"
+      ],
+      "role": "Lance le serveur sans projet (accueil) et ouvre la fenêtre.",
+      "path": "tools/lib/app.mjs"
+    }
+  }
+}

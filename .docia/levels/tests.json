@@ -1,0 +1,125 @@
+{
+  "title": "tests : les tests",
+  "layout": "graph",
+  "nodes": {
+    "advice": {
+      "t": "Test couverture",
+      "s": "advice.test.mjs",
+      "path": "tests/advice.test.mjs",
+      "role": "Vérifie les conseils « manquant ».",
+      "child": "d-tests-advice-test"
+    },
+    "docia": {
+      "t": "Test outil",
+      "s": "docia.test.mjs",
+      "path": "tests/docia.test.mjs",
+      "role": "Vérifie l'outil docia : blocs à relire, review.json, API du serveur.",
+      "child": "d-tests-docia-test"
+    },
+    "files": {
+      "t": "Test fichiers",
+      "s": "files.test.mjs",
+      "path": "tests/files.test.mjs",
+      "role": "Vérifie le rattachement des fichiers aux blocs.",
+      "child": "d-tests-files-test"
+    },
+    "graph": {
+      "t": "Test graphe",
+      "s": "graph.test.mjs",
+      "path": "tests/graph.test.mjs",
+      "role": "Vérifie la mise en page automatique « graph ».",
+      "child": "d-tests-graph-test"
+    },
+    "init": {
+      "t": "Test init",
+      "s": "init.test.mjs",
+      "path": "tests/init.test.mjs",
+      "role": "Vérifie « docia init » : carte de départ, hook, consignes.",
+      "child": "d-tests-init-test"
+    },
+    "layout": {
+      "t": "Test mises en page",
+      "s": "layout.test.mjs",
+      "path": "tests/layout.test.mjs",
+      "role": "Vérifie les mises en page sur le projet exemple et des cas construits.",
+      "child": "d-tests-layout-test"
+    },
+    "model": {
+      "t": "Test règles",
+      "s": "model.test.mjs",
+      "path": "tests/model.test.mjs",
+      "role": "Vérifie les règles de blocs : type, état, relecture.",
+      "child": "d-tests-model-test"
+    },
+    "sections": {
+      "t": "Test lecture code",
+      "s": "sections.test.mjs",
+      "path": "tests/sections.test.mjs",
+      "role": "Vérifie la lecture des parties [[id]] et la coloration.",
+      "child": "d-tests-sections-test"
+    },
+    "validate": {
+      "t": "Test validateur",
+      "s": "validate.test.mjs",
+      "path": "tests/validate.test.mjs",
+      "role": "Vérifie le validateur .docia.",
+      "child": "d-tests-validate-test"
+    },
+    "helpers": {
+      "t": "Aides de test",
+      "s": "helpers.mjs",
+      "path": "tests/helpers.mjs",
+      "role": "Petits outils communs : remplir l'état avec de petites vues.",
+      "child": "d-tests-helpers"
+    }
+  },
+  "zones": [
+    {
+      "label": "Règles de la carte",
+      "nodes": [
+        "model",
+        "files",
+        "sections",
+        "validate",
+        "advice"
+      ]
+    },
+    {
+      "label": "Mises en page",
+      "nodes": [
+        "layout",
+        "graph"
+      ]
+    },
+    {
+      "label": "Outil docia",
+      "nodes": [
+        "docia",
+        "init"
+      ]
+    },
+    {
+      "label": "Aides",
+      "nodes": [
+        "helpers"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "graph",
+      "to": "helpers",
+      "text": "utilise"
+    },
+    {
+      "from": "layout",
+      "to": "helpers",
+      "text": "utilise"
+    },
+    {
+      "from": "files",
+      "to": "helpers",
+      "text": "utilise"
+    }
+  ]
+}

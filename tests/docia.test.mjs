@@ -22,6 +22,7 @@ function tempProject() {
   return dir;
 }
 
+// [[t1]]
 test('linesOf : lignes de chaque texte inséré, null si introuvable ou vide', () => {
   assert.deepEqual(linesOf('a\nb\nc\nb', ['b']), [[1, 1], [3, 3]]);
   assert.deepEqual(linesOf('a\nb\nc', ['b\nc']), [[1, 2]]);
@@ -29,6 +30,7 @@ test('linesOf : lignes de chaque texte inséré, null si introuvable ou vide', (
   assert.equal(linesOf('a', ['']), null);
 });
 
+// [[t2]]
 test('relPath : ignore .docia et les fichiers hors projet', () => {
   assert.equal(relPath(WG, join(WG, 'src', 'A.java')), 'src/A.java');
   assert.equal(relPath(WG, join(WG, '.docia', 'levels', 'mix.json')), null);
@@ -36,6 +38,7 @@ test('relPath : ignore .docia et les fichiers hors projet', () => {
   assert.equal(findProject(join(WG, 'src', 'main')), WG);
 });
 
+// [[t3]]
 test('blocksFor : seulement les parties touchées, sinon le bloc juste au-dessus, sinon tout le fichier', () => {
   prepare(loadProject(WG));
   const text = readFileSync(join(WG, MIXIN), 'utf8').replace(/\r\n/g, '\n');
@@ -46,6 +49,7 @@ test('blocksFor : seulement les parties touchées, sinon le bloc juste au-dessus
   assert.deepEqual(blocksFor(WG, 'build.gradle', null), [], 'fichier hors carte');
 });
 
+// [[t4]]
 test('setStates écrit review.json ; prepare l\'applique aux blocs', () => {
   const dir = tempProject();
   try {
@@ -57,6 +61,7 @@ test('setStates écrit review.json ; prepare l\'applique aux blocs', () => {
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+// [[t5]]
 test('serveur : POST /api/review enregistre, /api/project le renvoie, valeur invalide refusée', async () => {
   const dir = tempProject();
   const server = await startServer(dir);

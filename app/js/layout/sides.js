@@ -2,6 +2,7 @@
 
 export const FLOW_H = 48, FLOW_GAP = 18, SIDE_GAP = 90, SIDE_PAD = 12;
 
+// [[placeSides]]
 // Noms utilisés plusieurs fois : posés en colonne, à hauteur de ce qui les utilise.
 export function placeSides(lvl, sideX, mkEdge) {
   const N = lvl.nodes;

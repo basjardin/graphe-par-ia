@@ -1,0 +1,60 @@
+{
+  "title": "session.py",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "Session",
+    "recent",
+    "remember",
+    "forget"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "app/backend/session.py"
+    },
+    "Session": {
+      "t": "Session",
+      "s": "class Session",
+      "sections": [
+        "Session"
+      ],
+      "role": "Le projet ouvert en ce moment, changeable sans redémarrer.",
+      "path": "app/backend/session.py"
+    },
+    "recent": {
+      "t": "recent",
+      "s": "def recent()",
+      "sections": [
+        "recent"
+      ],
+      "role": "Liste des projets récents.",
+      "path": "app/backend/session.py"
+    },
+    "remember": {
+      "t": "remember",
+      "s": "def remember(folder)",
+      "sections": [
+        "remember"
+      ],
+      "role": "Ajoute un projet aux récents.",
+      "path": "app/backend/session.py"
+    },
+    "forget": {
+      "t": "forget",
+      "s": "def forget(folder)",
+      "sections": [
+        "forget"
+      ],
+      "role": "Retire un projet des récents.",
+      "path": "app/backend/session.py"
+    }
+  }
+}

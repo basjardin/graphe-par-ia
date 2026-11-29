@@ -10,6 +10,7 @@ import { renderPanel } from './panel.js';
 
 const codeCache = {};
 
+// [[loadText]]
 // Texte d'un fichier du projet (gardé en cache).
 async function loadText(path) {
   if (codeCache[path]) return codeCache[path];
@@ -20,11 +21,13 @@ async function loadText(path) {
   return t;
 }
 
+// [[forgetCode]]
 // Oublie le texte gardé en cache (fichiers modifiés sur le disque).
 export function forgetCode(paths) {
   for (const p of paths) delete codeCache[p];
 }
 
+// [[openCode]]
 // Ouvre le lecteur sur le fichier du bloc n, ou sur un autre chemin (fichier rattaché).
 export async function openCode(n, path) {
   const target = path || n.path;
@@ -35,12 +38,14 @@ export async function openCode(n, path) {
   await renderCode();
 }
 
+// [[closeCode]]
 export function closeCode() {
   state.viewer = null;
   codeEl.hidden = true;
   renderPanel();
 }
 
+// [[headHtml]]
 // En-tête du lecteur : titre, chemin, boutons.
 function headHtml(node, path, from, canRead) {
   let head = `<div class="chead"><div class="ctitle"><strong>${esc(node ? node.t : baseName(path))}</strong>` +
@@ -51,6 +56,7 @@ function headHtml(node, path, from, canRead) {
   return head + '<button type="button" data-act="cclose" aria-label="Fermer">×</button></div></div>';
 }
 
+// [[renderCode]]
 export async function renderCode() {
   const { node, path, from } = state.viewer;
   const sameAsNode = node && node.path === path;

@@ -8,6 +8,7 @@ import { initProject } from '../tools/lib/init.mjs';
 import { checkProject } from '../tools/lib/checks.mjs';
 import { isStarter, isBuilding } from '../tools/lib/carte.mjs';
 
+// [[t1]]
 test('init sur un projet existant : carte valide, réglages Claude gardés, rien en double', () => {
   const dir = mkdtempSync(join(tmpdir(), 'docia-init-'));
   try {

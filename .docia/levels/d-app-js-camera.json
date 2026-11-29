@@ -1,0 +1,70 @@
+{
+  "title": "camera.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "applyView",
+    "fit",
+    "zoomAt",
+    "justDragged",
+    "initCamera"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "app/js/camera.js"
+    },
+    "applyView": {
+      "t": "applyView",
+      "s": "function applyView()",
+      "sections": [
+        "applyView"
+      ],
+      "role": "Applique state.view au SVG et à la grille de fond.",
+      "path": "app/js/camera.js"
+    },
+    "fit": {
+      "t": "fit",
+      "s": "function fit()",
+      "sections": [
+        "fit"
+      ],
+      "role": "Cadre toute la vue courante dans l'espace libre (entre la liste et le panneau).",
+      "path": "app/js/camera.js"
+    },
+    "zoomAt": {
+      "t": "zoomAt",
+      "s": "function zoomAt(mx, my, factor)",
+      "sections": [
+        "zoomAt"
+      ],
+      "role": "Zoom centré sur le point (mx, my) de l'écran.",
+      "path": "app/js/camera.js"
+    },
+    "justDragged": {
+      "t": "justDragged",
+      "s": "function justDragged() { return suppressClick; }",
+      "sections": [
+        "justDragged"
+      ],
+      "role": "Vrai juste après un glisser : le clic qui suit ne doit pas sélectionner.",
+      "path": "app/js/camera.js"
+    },
+    "initCamera": {
+      "t": "initCamera",
+      "s": "function initCamera()",
+      "sections": [
+        "initCamera"
+      ],
+      "role": "Branche glisser, molette et boutons de zoom.",
+      "path": "app/js/camera.js"
+    }
+  }
+}

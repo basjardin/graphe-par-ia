@@ -9,6 +9,7 @@ import { esc } from '../util.js';
 import { zonesG, edgesG, nodesG, count, keyEl } from './dom.js';
 import { paintTree } from './tree.js';
 
+// [[shapeOf]]
 // Forme d'un bloc : hexagone pour une condition, sinon rectangle (arrondi selon le type).
 function shapeOf(n) {
   const { x, y, w, h } = n;
@@ -20,6 +21,7 @@ function shapeOf(n) {
   return `<rect class="sh" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
 }
 
+// [[drawWide]]
 // Bloc large (vues avec mise en page) : icône + titre + code (« s », facultatif : titre centré sinon).
 function drawWide(id, n, k) {
   const pad = n.shape === 'cond' ? 18 : n.shape ? 16 : 10;
@@ -31,6 +33,7 @@ function drawWide(id, n, k) {
     (n.s ? `<text class="s mono" x="${n.x + pad + 18}" y="${n.y + 37}" data-fit="${room}">${esc(n.s)}</text>` : '') + '</g>';
 }
 
+// [[drawRow]]
 // Ligne de tableau : une cellule par colonne.
 function drawRow(id, n, lvl) {
   return `<g class="node fnode row${n.odd ? ' odd' : ''}" data-id="${id}">${shapeOf(n)}` +
@@ -40,6 +43,7 @@ function drawRow(id, n, lvl) {
     }).join('') + '</g>';
 }
 
+// [[fitTexts]]
 // Textes plus larges que leur bloc (mesurés après dessin) : resserrés pour tenir, jamais étirés.
 function fitTexts(root) {
   root.querySelectorAll('text[data-fit]').forEach(t => {
@@ -48,6 +52,7 @@ function fitTexts(root) {
   });
 }
 
+// [[drawSmall]]
 // Bloc compact (vues d'ensemble) : titre centré + fichiers rattachés.
 function drawSmall(id, n, k) {
   const icon = k === 'ext' ? '' :
@@ -62,6 +67,7 @@ function drawSmall(id, n, k) {
     `<text class="s${fsub ? ' mono' : ''}" x="${n.x + NODE_W / 2}" y="${n.y + 42}" data-fit="${room}">${esc(sub)}</text></g>`;
 }
 
+// [[tableHead]]
 function tableHead(lvl) {
   if (lvl.layout !== 'table') return '';
   const y = lvl.tableY;
@@ -69,6 +75,7 @@ function tableHead(lvl) {
     lvl.cols.map(c => `<text class="th" x="${c.x + 10}" y="${y + 19}">${esc(c.label)}</text>`).join('');
 }
 
+// [[drawKey]]
 // Légende du bas (types de blocs).
 export function drawKey() {
   keyEl.innerHTML = ['file', 'folder', 'part'].map(k =>
@@ -77,6 +84,7 @@ export function drawKey() {
     `<span class="tip">Pastille <b>i</b> sur une flèche : comment les deux communiquent</span>`;
 }
 
+// [[build]]
 // Redessine tout le SVG de la vue courante.
 export function build() {
   const lvl = current();
@@ -107,6 +115,7 @@ export function build() {
   fitTexts(nodesG);
 }
 
+// [[paintStates]]
 // Met à jour couleurs d'état et sélection sans redessiner.
 export function paintStates() {
   const lvl = current();

@@ -20,6 +20,7 @@ HUB_GET = {}
 HUB_POST = {}
 
 
+# [[make_handler]]
 def make_handler(session):
     class Handler(http.server.SimpleHTTPRequestHandler):
         def __init__(self, *args, **kwargs):
@@ -94,6 +95,7 @@ def make_handler(session):
     return Handler
 
 
+# [[Server]]
 class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
     daemon_threads = True
     allow_reuse_address = True

@@ -5,6 +5,7 @@ import { esc } from '../util.js';
 import { coverage } from '../advice.js';
 import { treeEl } from './dom.js';
 
+// [[drawTree]]
 // Dessine la liste, rangée par groupes.
 export function drawTree() {
   const FILES = state.FILES;
@@ -23,6 +24,7 @@ export function drawTree() {
     coverageHtml() + '</div>';
 }
 
+// [[coverageHtml]]
 // Ce qui n'est pas encore décrit (mêmes règles que « docia check »), en détail au survol.
 function coverageHtml() {
   const left = coverage(state.RAW_FILES, 8);
@@ -31,6 +33,7 @@ function coverageHtml() {
     : '<div class="tcover ok">Chaque fichier et dossier est décrit.</div>';
 }
 
+// [[paintTree]]
 // Grise ce qui est hors de la vue, surligne les fichiers du bloc sélectionné.
 export function paintTree() {
   const lid = currentId();

@@ -11,6 +11,7 @@ import { openCode, closeCode, renderCode } from './render/code.js';
 import { stage, crumbs, panel, codeEl, treeEl } from './render/dom.js';
 import { goHome } from './render/home.js';
 
+// [[initEvents]]
 export function initEvents() {
   // Schéma : clic = sélectionner, double clic (< 400 ms) = ouvrir.
   let lastClick = { id: null, time: 0 };

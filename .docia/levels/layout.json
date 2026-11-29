@@ -1,0 +1,108 @@
+{
+  "title": "app/js/layout : les mises en page",
+  "layout": "graph",
+  "nodes": {
+    "index": {
+      "t": "Choix",
+      "s": "index.js",
+      "path": "app/js/layout/index.js",
+      "role": "Choisit la mise en page d'une vue selon son champ « layout ».",
+      "child": "d-app-js-layout-index"
+    },
+    "graph": {
+      "t": "Graphe auto",
+      "s": "graph.js",
+      "path": "app/js/layout/graph.js",
+      "role": "Place toute seule la vue d'ensemble à partir des liens et des zones.",
+      "child": "d-app-js-layout-graph"
+    },
+    "file": {
+      "t": "Liste",
+      "s": "file.js",
+      "path": "app/js/layout/file.js",
+      "role": "Mise en page « file » : les parties d'un fichier en liste, de haut en bas.",
+      "child": "d-app-js-layout-file"
+    },
+    "drakon": {
+      "t": "Déroulé",
+      "s": "drakon.js",
+      "path": "app/js/layout/drakon.js",
+      "role": "Mise en page « drakon » : déroulé avec conditions oui / non.",
+      "child": "d-app-js-layout-drakon"
+    },
+    "table": {
+      "t": "Tableau",
+      "s": "table.js",
+      "path": "app/js/layout/table.js",
+      "role": "Mise en page « table » : une ligne par élément déclaré.",
+      "child": "d-app-js-layout-table"
+    },
+    "sides": {
+      "t": "Colonne droite",
+      "s": "sides.js",
+      "path": "app/js/layout/sides.js",
+      "role": "Place les blocs « utilisés plusieurs fois » à droite des mises en page de fichier.",
+      "child": "d-app-js-layout-sides"
+    }
+  },
+  "zones": [
+    {
+      "label": "Le choix",
+      "nodes": [
+        "index"
+      ]
+    },
+    {
+      "label": "Les mises en page",
+      "nodes": [
+        "graph",
+        "file",
+        "drakon",
+        "table"
+      ]
+    },
+    {
+      "label": "En commun",
+      "nodes": [
+        "sides"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "index",
+      "to": "graph",
+      "text": "choisit"
+    },
+    {
+      "from": "index",
+      "to": "file",
+      "text": "choisit"
+    },
+    {
+      "from": "index",
+      "to": "drakon",
+      "text": "choisit"
+    },
+    {
+      "from": "index",
+      "to": "table",
+      "text": "choisit"
+    },
+    {
+      "from": "file",
+      "to": "sides",
+      "text": "utilise"
+    },
+    {
+      "from": "drakon",
+      "to": "sides",
+      "text": "utilise"
+    },
+    {
+      "from": "table",
+      "to": "sides",
+      "text": "utilise"
+    }
+  ]
+}

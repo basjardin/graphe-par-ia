@@ -8,10 +8,12 @@ STATES = {"ok", "warn", "bad"}
 _lock = threading.Lock()
 
 
+# [[review_path]]
 def review_path(project):
     return os.path.join(project.docia, "review.json")
 
 
+# [[load]]
 def load(project):
     """Contenu de review.json ; fichier absent ou cassé -> aucun état enregistré."""
     try:
@@ -24,6 +26,7 @@ def load(project):
     return data
 
 
+# [[save]]
 def save(project, data):
     """Écriture atomique : fichier temporaire puis remplacement (jamais de JSON à moitié écrit)."""
     path = review_path(project)
@@ -34,6 +37,7 @@ def save(project, data):
     os.replace(tmp, path)
 
 
+# [[apply_changes]]
 def apply_changes(project, changes, why=None):
     """changes : { "vue:bloc": "ok|warn|bad" }. Renvoie le nouveau contenu."""
     now = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
@@ -50,6 +54,7 @@ def apply_changes(project, changes, why=None):
         return data
 
 
+# [[handle_post]]
 def handle_post(handler, project):
     """POST /api/review  corps : { "set": { "vue:bloc": "ok" }, "why": "..." }"""
     try:

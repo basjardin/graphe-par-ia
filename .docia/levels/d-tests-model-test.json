@@ -1,0 +1,47 @@
+{
+  "title": "model.test.mjs",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "t1",
+    "t2",
+    "t3"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "tests/model.test.mjs"
+    },
+    "t1": {
+      "t": "kindOf : externe, partie, dossier, fichier",
+      "sections": [
+        "t1"
+      ],
+      "role": "Vérifie : kindOf : externe, partie, dossier, fichier.",
+      "path": "tests/model.test.mjs"
+    },
+    "t2": {
+      "t": "stateOf : un groupe prend le pire état de ses enfants, sans ",
+      "sections": [
+        "t2"
+      ],
+      "role": "Vérifie : stateOf : un groupe prend le pire état de ses enfants, sans compter les externes.",
+      "path": "tests/model.test.mjs"
+    },
+    "t3": {
+      "t": "countTodo puis markRead sur un groupe : tout redevient relu",
+      "sections": [
+        "t3"
+      ],
+      "role": "Vérifie : countà relire puis markRead sur un groupe : tout redevient relu.",
+      "path": "tests/model.test.mjs"
+    }
+  }
+}

@@ -12,6 +12,7 @@ import { adviceFor } from './advice.mjs';
 
 const clone = o => JSON.parse(JSON.stringify(o));
 
+// [[prepare]]
 // Charge le projet dans l'état partagé de l'app, comme le fait main.js.
 export function prepare(data) {
   state.CONFIG = data.config || {};
@@ -28,6 +29,7 @@ export function prepare(data) {
   return layoutErrors;
 }
 
+// [[checkProject]]
 // Renvoie { errors, warnings, advice, data } ; errors vide = projet correct, advice vide = carte complète.
 export function checkProject(projectDir) {
   const data = loadProject(projectDir);

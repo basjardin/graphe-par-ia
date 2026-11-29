@@ -1,5 +1,6 @@
 // Constantes partagées : tailles, libellés et icônes.
 
+// [[contenu]]
 export const NODE_W = 130;
 export const NODE_H = 50;
 export const GRID = 24;

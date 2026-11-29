@@ -6,10 +6,12 @@ import { filesOf, fileSub, sumCount, fileLabel } from '../files.js';
 import { baseName, esc } from '../util.js';
 import { panel } from './dom.js';
 
+// [[list]]
 function list(items, cls) {
   return items.length ? `<ul class="${cls}">${items.map(i => `<li>${i}</li>`).join('')}</ul>` : '';
 }
 
+// [[noteText]]
 // « Modifié le 29/11 à 14:02 : raison » à partir de l'état enregistré dans review.json.
 function noteText(note) {
   const d = note.at ? new Date(note.at) : null;
@@ -17,6 +19,7 @@ function noteText(note) {
   return ['Signalé', when].filter(Boolean).join(' ') + (note.why ? ' : ' + note.why : '');
 }
 
+// [[edgeHtml]]
 // Flèche sélectionnée : qui parle à qui, et comment.
 function edgeHtml(lvl) {
   const e = lvl.edges[state.selectedEdge];
@@ -27,6 +30,7 @@ function edgeHtml(lvl) {
     `<h3>Comment ils communiquent</h3><p class="how">${e.how}</p>`;
 }
 
+// [[renderPanel]]
 export function renderPanel() {
   // Caché quand le lecteur de code est ouvert.
   if (state.viewer) { panel.hidden = true; return; }

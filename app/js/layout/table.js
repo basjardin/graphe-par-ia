@@ -11,6 +11,7 @@ const CLASS_INFO = {
   ButtonBlock: 'Bouton : envoie un signal redstone.', PressurePlateBlock: 'Plaque de pression : signal quand on marche dessus.',
 };
 
+// [[layoutTable]]
 export function layoutTable(lvl) {
   const N = lvl.nodes, path = N[lvl.above[0]].path;
   // Colonnes : x cumulés, largeur totale = celle du tableau.

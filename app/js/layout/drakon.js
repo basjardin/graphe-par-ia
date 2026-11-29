@@ -1,6 +1,7 @@
 // Mise en page « drakon » : algorigramme, on descend tant que c'est « oui », chaque « non » part à droite.
 import { FLOW_H, placeSides } from './sides.js';
 
+// [[layoutDrakon]]
 export function layoutDrakon(lvl) {
   const N = lvl.nodes, W = lvl.flowW, h = FLOW_H, gap = 34, E = (lvl.edges = []);
   // En-tête : blocs côte à côte au-dessus du déroulé.

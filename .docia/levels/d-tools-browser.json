@@ -1,0 +1,50 @@
+{
+  "title": "browser.mjs",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "openBrowser",
+    "waitFor",
+    "openLevel"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "tools/browser.mjs"
+    },
+    "openBrowser": {
+      "t": "openBrowser",
+      "s": "async function openBrowser({ width = 1440, height = 900 } = {})",
+      "sections": [
+        "openBrowser"
+      ],
+      "role": "Lance Chrome, ouvre un onglet et renvoie un petit client CDP.",
+      "path": "tools/browser.mjs"
+    },
+    "waitFor": {
+      "t": "waitFor",
+      "s": "async function waitFor(page, expr, timeout = 5000)",
+      "sections": [
+        "waitFor"
+      ],
+      "role": "Attend qu'une condition JS devienne vraie dans la page.",
+      "path": "tools/browser.mjs"
+    },
+    "openLevel": {
+      "t": "openLevel",
+      "s": "async function openLevel(page, chain)",
+      "sections": [
+        "openLevel"
+      ],
+      "role": "Va jusqu'à une vue en double-cliquant les blocs du chemin (marche sans accès au code interne).",
+      "path": "tools/browser.mjs"
+    }
+  }
+}

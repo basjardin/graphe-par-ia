@@ -9,6 +9,7 @@ import { initProject } from './init.mjs';
 import { isStarter, isBuilding, buildMap } from './carte.mjs';
 import { appWindow } from './app.mjs';
 
+// [[firstFreePort]]
 // Premier port libre à partir de start (5174, 5175...).
 function firstFreePort(start) {
   return new Promise(res => {
@@ -18,6 +19,7 @@ function firstFreePort(start) {
   });
 }
 
+// [[openApp]]
 // Le serveur reste au premier plan : Ctrl+C l'arrête.
 export async function openApp(projectDir, { port = 5174, browser = true, claude = true } = {}) {
   // 1. Pas encore de carte : on prépare le projet.

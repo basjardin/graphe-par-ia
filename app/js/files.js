@@ -3,6 +3,7 @@ import { UNMAPPED } from './constants.js';
 import { state } from './state.js';
 import { baseName } from './util.js';
 
+// [[linkParents]]
 // Retient pour chaque vue le bloc qui l'ouvre (vue parente + id du bloc).
 export function linkParents() {
   state.PARENT = {};
@@ -11,6 +12,7 @@ export function linkParents() {
   }
 }
 
+// [[levelPath]]
 // Chemin de vues depuis la racine jusqu'à lid.
 export function levelPath(lid) {
   const chain = [lid];
@@ -18,6 +20,7 @@ export function levelPath(lid) {
   return chain;
 }
 
+// [[attachFiles]]
 // Rattache chaque fichier au bloc le plus précis : chemin exact (path ou files), sinon dossier parent.
 export function attachFiles(raw) {
   // 1. Cibles possibles : les chemins déclarés par les blocs.
@@ -55,6 +58,7 @@ export function attachFiles(raw) {
   return out.map((f, i) => [f, i]).sort((a, b) => order(a[0].g) - order(b[0].g) || a[1] - b[1]).map(x => x[0]);
 }
 
+// [[levelsUnder]]
 // La vue lid et toutes les vues en dessous.
 export function levelsUnder(lid) {
   const out = [lid];
@@ -62,6 +66,7 @@ export function levelsUnder(lid) {
   return out;
 }
 
+// [[filesOf]]
 // Fichiers d'un bloc : les siens + ceux de toutes les vues sous lui.
 export function filesOf(lid, id) {
   const n = state.LEVELS[lid].nodes[id];
@@ -73,6 +78,7 @@ export function sumLines(fs) { return fs.reduce((a, f) => a + (f.n || 0), 0); }
 export function sumCount(fs) { return fs.reduce((a, f) => a + (f.count || 1), 0); }
 export function fileLabel(f) { return f.count ? baseName(f.p) + '/' : baseName(f.p); }
 
+// [[fileSub]]
 // Résumé court d'une liste de fichiers : nom ou nombre (s), lignes (lc).
 export function fileSub(fs) {
   if (!fs.length) return null;

@@ -5,6 +5,7 @@ import { delimiter, join } from 'node:path';
 
 const NAMES = process.platform === 'win32' ? ['claude.exe', 'claude.cmd', 'claude'] : ['claude'];
 
+// [[findClaude]]
 // Ordre : variable CLAUDE_BIN, PATH, puis les dossiers d'installation habituels.
 export function findClaude() {
   if (process.env.CLAUDE_BIN && existsSync(process.env.CLAUDE_BIN)) return process.env.CLAUDE_BIN;
@@ -20,6 +21,7 @@ export function findClaude() {
   return null;
 }
 
+// [[spawnOptions]]
 // Options de lancement : un .cmd (npm sous Windows) doit passer par le shell.
 export function spawnOptions(bin) {
   return /\.cmd$/i.test(bin) ? { shell: true } : {};

@@ -3,6 +3,7 @@ import { state } from './state.js';
 import { hasChild } from './model.js';
 import { esc } from './util.js';
 
+// [[fixMojibake]]
 // Répare un texte UTF-8 lu comme Latin-1 (« Ã© » -> « é »).
 export function fixMojibake(t) {
   return t.replace(/[Â-ô][\u0080-¿]+/g, m => {
@@ -13,6 +14,7 @@ export function fixMojibake(t) {
 }
 
 // Sections du fichier : chaque commentaire [[id]] ouvre une section jusqu'à la suivante.
+// [[parseSections]]
 export function parseSections(lines) {
   const marks = [];
   lines.forEach((l, i) => {
@@ -36,6 +38,7 @@ export function parseSections(lines) {
   return ranges;
 }
 
+// [[nodeRanges]]
 // Lignes d'un bloc : ses sections + chaque ligne qui cite son identifiant.
 export function nodeRanges(n, sections, lines) {
   const out = [];
@@ -47,6 +50,7 @@ export function nodeRanges(n, sections, lines) {
   return out;
 }
 
+// [[changedRanges]]
 // Lignes à relire dans un fichier : celles des blocs « warn » ou « bad » de ce fichier.
 export function changedRanges(path, sections, lines) {
   const out = [];
@@ -61,6 +65,7 @@ export function changedRanges(path, sections, lines) {
 
 const TOKEN = /(\/\/.*$)|("(?:[^"\\]|\\.)*")|(@\w+)|\b(package|import|public|private|protected|static|final|class|interface|extends|implements|void|new|return|if|else|null|true|false|this|super|int|boolean|String|throws|try|catch)\b|(\b\d+\b)/g;
 
+// [[highlight]]
 // Coloration simple d'une ligne Java : commentaire, texte, annotation, mot-clé, nombre.
 export function highlight(line) {
   let out = '', last = 0, m;

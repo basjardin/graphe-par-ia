@@ -15,6 +15,7 @@ import { drawTree } from './render/tree.js';
 import { errorsEl, buildingEl } from './render/dom.js';
 import { showHome } from './render/home.js';
 
+// [[loadProject]]
 // Lit /api/project, calcule les mises en page et rattache les fichiers.
 async function loadProject() {
   const r = await fetch('/api/project');
@@ -49,6 +50,7 @@ async function loadProject() {
   return true;
 }
 
+// [[reload]]
 // Rechargement en direct : la vue, la sélection, le code ouvert et la caméra sont gardés.
 async function reload(files) {
   const before = state.trail.join('/');

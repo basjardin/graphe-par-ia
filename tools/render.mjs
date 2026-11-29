@@ -5,6 +5,7 @@ import { startServer } from './lib/serve.mjs';
 import { EXAMPLE } from './lib/project.mjs';
 import { levelChains } from './lib/levels.mjs';
 
+// [[renderCheck]]
 export async function renderCheck(projectDir) {
   const problems = [];
   const server = await startServer(projectDir);

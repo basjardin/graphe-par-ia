@@ -6,6 +6,7 @@ import { crc32, deflateSync } from 'node:zlib';
 import { HOME } from './app.mjs';
 import { ROOT } from './project.mjs';
 
+// [[iconPixels]]
 // Icône 64×64 : carré bleu arrondi, trois blocs blancs reliés (une petite carte).
 function iconPixels(S = 64) {
   const px = Buffer.alloc(S * S * 4);
@@ -22,6 +23,7 @@ function iconPixels(S = 64) {
   return px;
 }
 
+// [[png]]
 // PNG minimal (RGBA, sans compression de filtre) puis ICO qui l'embarque.
 function png(px, S = 64) {
   const chunk = (type, data) => {
@@ -37,6 +39,7 @@ function png(px, S = 64) {
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
 }
 
+// [[ico]]
 function ico(pngData, S = 64) {
   const head = Buffer.alloc(22);
   head.writeUInt16LE(0, 0); head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4);
@@ -45,6 +48,7 @@ function ico(pngData, S = 64) {
   return Buffer.concat([head, pngData]);
 }
 
+// [[makeShortcuts]]
 export function makeShortcuts() {
   if (process.platform !== 'win32') throw new Error('raccourci : seulement sous Windows pour l\'instant (sinon : docia app)');
   mkdirSync(HOME, { recursive: true });

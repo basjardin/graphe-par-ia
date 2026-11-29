@@ -7,6 +7,7 @@ import { startServer } from './lib/serve.mjs';
 import { levelChains } from './lib/levels.mjs';
 import { EXAMPLE } from './lib/project.mjs';
 
+// [[contenu]]
 const [project = EXAMPLE, out = 'shots'] = process.argv.slice(2);
 
 const server = await startServer(project);

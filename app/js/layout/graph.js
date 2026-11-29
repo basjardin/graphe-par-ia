@@ -4,6 +4,7 @@ import { NODE_W, NODE_H } from '../constants.js';
 
 export const COL_W = 185, ROW_H = 70, PAD_X = 20, PAD_TOP = 40, PAD_BOTTOM = 20, ZONE_GAP = 15, WRAP = 4;
 
+// [[bands]]
 // Bandes horizontales : zones déclarées, puis une bande sans cadre pour les blocs restants.
 function bands(lvl) {
   const ids = Object.keys(lvl.nodes), taken = new Set();
@@ -17,6 +18,7 @@ function bands(lvl) {
   return out;
 }
 
+// [[columns]]
 // Colonne de chaque bloc : après ses prédécesseurs (même bande : +1, autre bande : même colonne permise).
 function columns(lvl, bandOf) {
   const col = {}, ids = Object.keys(lvl.nodes);
@@ -35,6 +37,7 @@ function columns(lvl, bandOf) {
   return col;
 }
 
+// [[rows]]
 // Lignes dans une bande : chaque bloc vise la moyenne de ses voisins déjà placés, sans chevauchement.
 function rows(band, col, links) {
   const row = {}, inBand = new Set(band.nodes);
@@ -72,11 +75,13 @@ function rows(band, col, links) {
   return row;
 }
 
+// [[grid]]
 // Bande qu'aucun lien ne touche : simple grille de WRAP blocs par ligne.
 function grid(band, col, row) {
   band.nodes.forEach((id, i) => { col[id] = i % WRAP; row[id] = Math.floor(i / WRAP); });
 }
 
+// [[clip]]
 // Segment entre les bords de deux blocs (pas entre leurs centres).
 function clip(a, b, gapEnd) {
   const ax = a.x + NODE_W / 2, ay = a.y + NODE_H / 2, bx = b.x + NODE_W / 2, by = b.y + NODE_H / 2;
@@ -86,6 +91,7 @@ function clip(a, b, gapEnd) {
   return { x1: ax + dx * ts, y1: ay + dy * ts, x2: ax + dx * te, y2: ay + dy * te };
 }
 
+// [[layoutGraph]]
 export function layoutGraph(lvl) {
   lvl.links = lvl.links || [];
   const bs = bands(lvl), bandOf = {};

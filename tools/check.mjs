@@ -13,12 +13,14 @@ import { homeCheck } from './lib/e2e-home.mjs';
 const MAX_LINES = 250;
 const CODE_DIRS = ['app', 'tools', 'tests'];
 const failures = [];
+// [[step]]
 const step = (name, problems) => {
   console.log(`${problems.length ? '✗' : '✓'} ${name}`);
   for (const p of problems) console.log('    ' + p);
   failures.push(...problems);
 };
 
+// [[walk]]
 // 1. Aucun fichier de code ne dépasse MAX_LINES lignes (garde les fichiers faciles à partager entre agents).
 function walk(dir) {
   return readdirSync(dir).flatMap(name => {
@@ -44,6 +46,10 @@ step(`Tests unitaires (${summary})`, t.status === 0 ? [] : [t.stdout.split('\n')
 const { errors, warnings } = checkProject(EXAMPLE);
 step('Format .docia (wildgenes)', errors);
 for (const w of warnings) console.log('    attention : ' + w);
+
+// 3 bis. La carte de ce projet-ci (doc ia) reste correcte et complète : elle montre à l'humain ce que l'IA change.
+const self = checkProject(ROOT);
+step('Carte .docia de doc ia complète', [...self.errors, ...self.advice]);
 
 // 4. Rendu de chaque vue dans Chrome.
 // 5. Bout-en-bout sur une copie : « Marquer relu » enregistré, rechargement en direct.

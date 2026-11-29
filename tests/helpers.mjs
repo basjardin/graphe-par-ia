@@ -2,6 +2,7 @@
 import { state } from '../app/js/state.js';
 import { linkParents } from '../app/js/files.js';
 
+// [[setLevels]]
 // Met des vues dans l'état de l'app et calcule les liens parent -> enfant.
 export function setLevels(levels, config = {}) {
   state.LEVELS = JSON.parse(JSON.stringify(levels));
@@ -12,6 +13,7 @@ export function setLevels(levels, config = {}) {
   return state.LEVELS;
 }
 
+// [[level]]
 // Vue minimale sans mise en page : blocs posés en x/y.
 export function level(title, nodes, extra = {}) {
   const out = { title, nodes: {}, edges: [], ...extra };

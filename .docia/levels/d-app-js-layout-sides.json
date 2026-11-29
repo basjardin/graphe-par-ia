@@ -1,0 +1,20 @@
+{
+  "title": "sides.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "placeSides"
+  ],
+  "nodes": {
+    "placeSides": {
+      "t": "placeSides",
+      "s": "function placeSides(lvl, sideX, mkEdge)",
+      "sections": [
+        "placeSides"
+      ],
+      "role": "Noms utilisés plusieurs fois : posés en colonne, à hauteur de ce qui les utilise.",
+      "path": "app/js/layout/sides.js"
+    }
+  }
+}

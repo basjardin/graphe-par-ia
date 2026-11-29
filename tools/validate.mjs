@@ -1,6 +1,7 @@
 // Vérifie un projet .docia : node tools/validate.mjs <dossier du projet>
 import { checkProject } from './lib/checks.mjs';
 
+// [[contenu]]
 const dir = process.argv[2] || '.';
 const { errors, warnings } = checkProject(dir);
 for (const w of warnings) console.log('attention : ' + w);

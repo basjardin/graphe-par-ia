@@ -1,0 +1,30 @@
+{
+  "title": "crumbs.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "drawCrumbs"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "app/js/render/crumbs.js"
+    },
+    "drawCrumbs": {
+      "t": "drawCrumbs",
+      "s": "function drawCrumbs()",
+      "sections": [
+        "drawCrumbs"
+      ],
+      "role": "Dessine un bouton par vue ouverte.",
+      "path": "app/js/render/crumbs.js"
+    }
+  }
+}

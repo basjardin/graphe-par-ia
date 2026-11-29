@@ -4,6 +4,7 @@ import { state } from './state.js';
 
 export const REVIEW_STATES = ['ok', 'warn', 'bad'];
 
+// [[applyReview]]
 // Applique les états enregistrés aux blocs (à faire après la mise en page : les lignes de tableau existent alors).
 export function applyReview(levels, review) {
   const nodes = (review && review.nodes) || {};
@@ -16,6 +17,7 @@ export function applyReview(levels, review) {
   }
 }
 
+// [[keyOf]]
 // Clé « vue:bloc » d'un bloc chargé (null s'il n'est sur aucune vue).
 export function keyOf(node) {
   for (const [lid, lvl] of Object.entries(state.LEVELS)) {
@@ -24,6 +26,7 @@ export function keyOf(node) {
   return null;
 }
 
+// [[readKeys]]
 // Clés à enregistrer « relu » pour un bloc : lui-même, et toutes ses feuilles si c'est un groupe.
 export function readKeys(lid, id) {
   const n = state.LEVELS[lid].nodes[id];

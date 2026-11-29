@@ -6,6 +6,7 @@ import { openBrowser, waitFor } from '../browser.mjs';
 import { startServer } from './serve.mjs';
 import { EXAMPLE } from './project.mjs';
 
+// [[homeCheck]]
 export async function homeCheck() {
   const problems = [];
   const dir = mkdtempSync(join(tmpdir(), 'docia-accueil-'));

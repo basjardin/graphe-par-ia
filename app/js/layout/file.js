@@ -1,6 +1,7 @@
 // Mise en page « file » : les parties d'un fichier en liste, de haut en bas.
 import { FLOW_H, FLOW_GAP, SIDE_GAP, placeSides } from './sides.js';
 
+// [[layoutFile]]
 export function layoutFile(lvl) {
   lvl.edges = [];
   const sideX = lvl.flowW + SIDE_GAP;

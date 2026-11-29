@@ -9,6 +9,7 @@ import { openCode, closeCode, renderCode } from './render/code.js';
 import { drawCrumbs } from './render/crumbs.js';
 import { codeEl } from './render/dom.js';
 
+// [[show]]
 // Redessine entièrement la vue courante.
 export function show() {
   build();
@@ -18,6 +19,7 @@ export function show() {
   drawCrumbs();
 }
 
+// [[refresh]]
 // Redessine après un rechargement, sans toucher à la caméra.
 export function refresh() {
   build();
@@ -26,6 +28,7 @@ export function refresh() {
   drawCrumbs();
 }
 
+// [[select]]
 // Sélectionne un bloc ; si le lecteur est ouvert, il suit le bloc.
 export function select(id) {
   state.selected = id;
@@ -40,6 +43,7 @@ export function select(id) {
   renderPanel();
 }
 
+// [[selectEdge]]
 export function selectEdge(i) {
   state.selected = null;
   state.selectedEdge = i;
@@ -48,6 +52,7 @@ export function selectEdge(i) {
   renderPanel();
 }
 
+// [[open]]
 // Double-clic : entre dans la vue du bloc, sinon ouvre son code.
 export function open(id) {
   const n = current().nodes[id];
@@ -63,6 +68,7 @@ export function open(id) {
   }
 }
 
+// [[goTo]]
 // Remonte au niveau i du fil d'Ariane.
 export function goTo(i) {
   state.trail = state.trail.slice(0, i + 1);
@@ -72,6 +78,7 @@ export function goTo(i) {
   show();
 }
 
+// [[revealFile]]
 // Va au bloc qui porte un fichier de la liste ; fichier hors carte : ouvre juste son code.
 export function revealFile(f) {
   if (!f.at) {

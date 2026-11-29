@@ -20,6 +20,7 @@ export function findChrome() {
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+// [[openBrowser]]
 // Lance Chrome, ouvre un onglet et renvoie un petit client CDP.
 export async function openBrowser({ width = 1440, height = 900 } = {}) {
   const exe = findChrome();
@@ -109,6 +110,7 @@ export async function openBrowser({ width = 1440, height = 900 } = {}) {
   };
 }
 
+// [[waitFor]]
 // Attend qu'une condition JS devienne vraie dans la page.
 export async function waitFor(page, expr, timeout = 5000) {
   const end = Date.now() + timeout;
@@ -119,6 +121,7 @@ export async function waitFor(page, expr, timeout = 5000) {
   throw new Error('délai dépassé : ' + expr);
 }
 
+// [[openLevel]]
 // Va jusqu'à une vue en double-cliquant les blocs du chemin (marche sans accès au code interne).
 export async function openLevel(page, chain) {
   for (const nodeId of chain) {

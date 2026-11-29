@@ -15,6 +15,7 @@ from backend.session import Session  # noqa: E402
 from backend import hub, live, review, web  # noqa: E402
 
 
+# [[main]]
 def main(argv):
     args = [a for a in argv[1:] if not a.startswith("--")]
     folder = args[0] if args and not args[0].isdigit() else None

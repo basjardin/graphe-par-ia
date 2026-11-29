@@ -1,0 +1,90 @@
+{
+  "title": "actions.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "show",
+    "refresh",
+    "select",
+    "selectEdge",
+    "open",
+    "goTo",
+    "revealFile"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "app/js/actions.js"
+    },
+    "show": {
+      "t": "show",
+      "s": "function show()",
+      "sections": [
+        "show"
+      ],
+      "role": "Redessine entièrement la vue courante.",
+      "path": "app/js/actions.js"
+    },
+    "refresh": {
+      "t": "refresh",
+      "s": "function refresh()",
+      "sections": [
+        "refresh"
+      ],
+      "role": "Redessine après un rechargement, sans toucher à la caméra.",
+      "path": "app/js/actions.js"
+    },
+    "select": {
+      "t": "select",
+      "s": "function select(id)",
+      "sections": [
+        "select"
+      ],
+      "role": "Sélectionne un bloc ; si le lecteur est ouvert, il suit le bloc.",
+      "path": "app/js/actions.js"
+    },
+    "selectEdge": {
+      "t": "selectEdge",
+      "s": "function selectEdge(i)",
+      "sections": [
+        "selectEdge"
+      ],
+      "role": "Sélectionne une flèche.",
+      "path": "app/js/actions.js"
+    },
+    "open": {
+      "t": "open",
+      "s": "function open(id)",
+      "sections": [
+        "open"
+      ],
+      "role": "Double-clic : entre dans la vue du bloc, sinon ouvre son code.",
+      "path": "app/js/actions.js"
+    },
+    "goTo": {
+      "t": "goTo",
+      "s": "function goTo(i)",
+      "sections": [
+        "goTo"
+      ],
+      "role": "Remonte au niveau i du fil d'Ariane.",
+      "path": "app/js/actions.js"
+    },
+    "revealFile": {
+      "t": "revealFile",
+      "s": "function revealFile(f)",
+      "sections": [
+        "revealFile"
+      ],
+      "role": "Va au bloc qui porte un fichier de la liste ; fichier hors carte : ouvre juste son code.",
+      "path": "app/js/actions.js"
+    }
+  }
+}

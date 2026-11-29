@@ -25,6 +25,7 @@ for (const [id, raw] of Object.entries(data.levels)) {
   });
 }
 
+// [[t1]]
 test('layoutLevel ne refait pas une vue déjà placée', () => {
   const lvl = { layout: 'file', flowW: 100, sideW: 80, flow: ['a'], nodes: { a: { t: 'a' } } };
   layoutLevel(lvl);
@@ -33,6 +34,7 @@ test('layoutLevel ne refait pas une vue déjà placée', () => {
   assert.equal(lvl.nodes.a.y, 999);
 });
 
+// [[t2]]
 test('drakon : un « non » vers la sortie part sur le rail, sinon vers un bloc à droite', () => {
   const lvl = {
     layout: 'drakon', flowW: 300, sideW: 100, head: [], exit: 'out', flow: ['c1', 'c2', 'end'],
@@ -47,6 +49,7 @@ test('drakon : un « non » vers la sortie part sur le rail, sinon vers un bloc 
   assert.ok(lvl.edges.some(e => e.text === 'oui'));
 });
 
+// [[t3]]
 test('drakon : un « non » vers un bloc du déroulé revient dans ce bloc par un rail à droite', () => {
   const lvl = {
     layout: 'drakon', flowW: 300, sideW: 100, head: [], exit: 'out', flow: ['c', 'a', 'b'],

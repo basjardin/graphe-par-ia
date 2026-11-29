@@ -31,6 +31,7 @@ const HELP = `docia : garder la carte .docia à jour pendant qu'on code. À lanc
 
   --project <dossier>        projet (sinon : le dossier parent le plus proche qui contient .docia/)`;
 
+// [[parse]]
 // Options : --project, --lines ; le reste = arguments.
 function parse(argv) {
   const opts = { args: [] };
@@ -45,15 +46,18 @@ function parse(argv) {
   return opts;
 }
 
+// [[projectOr]]
 function projectOr(opts, start = process.cwd()) {
   const dir = opts.project || findProject(start);
   if (!dir) throw new Error('aucun dossier .docia/ trouvé (option --project)');
   return dir;
 }
 
+// [[load]]
 // Charge le projet dans l'état partagé (mise en page + états de relecture).
 function load(dir) { prepare(loadProject(dir)); return dir; }
 
+// [[touch]]
 // Marque les blocs d'un fichier ; renvoie { keys, rel } (keys vide si le fichier n'est pas sur la carte).
 function touch(dir, file, ranges, why) {
   const rel = relPath(dir, file);
@@ -64,6 +68,7 @@ function touch(dir, file, ranges, why) {
   return { keys, rel };
 }
 
+// [[hook]]
 // Hook PostToolUse : déduit le fichier et les lignes modifiées de l'appel d'outil.
 function hook(input) {
   const ti = input.tool_input || {};
@@ -83,6 +88,7 @@ function hook(input) {
   return { hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: msg } };
 }
 
+// [[commandes]]
 const opts = parse(process.argv.slice(2));
 const [cmd, ...rest] = opts.args;
 try {

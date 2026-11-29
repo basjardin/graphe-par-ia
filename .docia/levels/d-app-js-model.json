@@ -1,0 +1,70 @@
+{
+  "title": "model.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "kindOf",
+    "stateOf",
+    "markRead",
+    "countTodo",
+    "nativePath"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "app/js/model.js"
+    },
+    "kindOf": {
+      "t": "kindOf",
+      "s": "function kindOf(n)",
+      "sections": [
+        "kindOf"
+      ],
+      "role": "Type affiché : fichier entier, dossier, partie de fichier ou externe.",
+      "path": "app/js/model.js"
+    },
+    "stateOf": {
+      "t": "stateOf",
+      "s": "function stateOf(n)",
+      "sections": [
+        "stateOf"
+      ],
+      "role": "État d'un bloc : le sien pour une feuille ; pour un groupe, le pire entre le sien et ceux de ses enfants.",
+      "path": "app/js/model.js"
+    },
+    "markRead": {
+      "t": "markRead",
+      "s": "function markRead(n)",
+      "sections": [
+        "markRead"
+      ],
+      "role": "Marque relu le bloc, ou toutes ses feuilles si c'est un groupe.",
+      "path": "app/js/model.js"
+    },
+    "countTodo": {
+      "t": "countTodo",
+      "s": "function countTodo()",
+      "sections": [
+        "countTodo"
+      ],
+      "role": "Nombre de blocs à relire dans tout le projet (état propre de chaque bloc, groupes compris).",
+      "path": "app/js/model.js"
+    },
+    "nativePath": {
+      "t": "nativePath",
+      "s": "function nativePath(path) { return (state.PROJECT_DIR + path).replace(",
+      "sections": [
+        "nativePath"
+      ],
+      "role": "Chemin Windows complet, pour « Copier le chemin ».",
+      "path": "app/js/model.js"
+    }
+  }
+}

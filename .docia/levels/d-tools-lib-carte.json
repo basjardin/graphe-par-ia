@@ -1,0 +1,80 @@
+{
+  "title": "carte.mjs",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "cfgPath",
+    "isStarter",
+    "isBuilding",
+    "describe",
+    "buildMap",
+    "runClaude"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "tools/lib/carte.mjs"
+    },
+    "cfgPath": {
+      "t": "cfgPath",
+      "s": "const cfgPath = dir => …",
+      "sections": [
+        "cfgPath"
+      ],
+      "role": "Chemin de .docia/docia.json.",
+      "path": "tools/lib/carte.mjs"
+    },
+    "isStarter": {
+      "t": "isStarter",
+      "s": "function isStarter(dir)",
+      "sections": [
+        "isStarter"
+      ],
+      "role": "Vrai si la carte n'est encore que celle posée par « docia init » (repère « starter », ou une seule vue sans aucun lien ni vue de détail : carte de départ d'une ancienne version).",
+      "path": "tools/lib/carte.mjs"
+    },
+    "isBuilding": {
+      "t": "isBuilding",
+      "s": "function isBuilding(dir)",
+      "sections": [
+        "isBuilding"
+      ],
+      "role": "Vrai si une construction tourne déjà (verrou dont le processus est vivant).",
+      "path": "tools/lib/carte.mjs"
+    },
+    "describe": {
+      "t": "describe",
+      "s": "function describe(tool)",
+      "sections": [
+        "describe"
+      ],
+      "role": "Phrase courte pour chaque action de Claude (affichée dans la console et dans l'app).",
+      "path": "tools/lib/carte.mjs"
+    },
+    "buildMap": {
+      "t": "buildMap",
+      "s": "async function buildMap(dir, onStep = () => …",
+      "sections": [
+        "buildMap"
+      ],
+      "role": "Construit la carte : Claude travaille, docia vérifie la couverture, Claude reprend ce qui manque. onStep(texte) à chaque étape. Renvoie true si la carte est correcte et complète.",
+      "path": "tools/lib/carte.mjs"
+    },
+    "runClaude": {
+      "t": "runClaude",
+      "s": "function runClaude(dir, prompt, step, log)",
+      "sections": [
+        "runClaude"
+      ],
+      "role": "Un passage de Claude Code sans fenêtre ; renvoie { ok, error }.",
+      "path": "tools/lib/carte.mjs"
+    }
+  }
+}
