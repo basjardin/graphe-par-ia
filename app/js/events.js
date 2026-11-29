@@ -1,0 +1,82 @@
+// Branche les clics et touches de la page sur les actions.
+import { state, current } from './state.js';
+import { markRead, nativePath } from './model.js';
+import { fit, zoomAt, justDragged } from './camera.js';
+import { select, selectEdge, open, goTo, revealFile } from './actions.js';
+import { paintStates } from './render/diagram.js';
+import { renderPanel } from './render/panel.js';
+import { openCode, closeCode, renderCode } from './render/code.js';
+import { stage, crumbs, panel, codeEl, treeEl } from './render/dom.js';
+
+export function initEvents() {
+  // Schéma : clic = sélectionner, double clic (< 400 ms) = ouvrir.
+  let lastClick = { id: null, time: 0 };
+  stage.addEventListener('click', e => {
+    if (justDragged()) return;
+    const edge = e.target.closest('[data-edge]');
+    if (edge && edge.closest('.einfo, .hit')) { selectEdge(+edge.dataset.edge); return; }
+    const g = e.target.closest('.node');
+    if (!g) { select(null); return; }
+    const id = g.dataset.id;
+    const now = Date.now();
+    if (lastClick.id === id && now - lastClick.time < 400) {
+      lastClick = { id: null, time: 0 };
+      open(id);
+    } else {
+      lastClick = { id, time: now };
+      select(id);
+    }
+  });
+
+  crumbs.addEventListener('click', e => {
+    const b = e.target.closest('[data-crumb]');
+    if (b) goTo(+b.dataset.crumb);
+  });
+
+  treeEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-fi]');
+    if (b) revealFile(state.FILES[+b.dataset.fi]);
+  });
+
+  // Panneau : fichier rattaché, fermer, zoomer, voir le code, marquer relu.
+  panel.addEventListener('click', e => {
+    const fb = e.target.closest('[data-file]');
+    if (fb && state.selected) { openCode(current().nodes[state.selected], fb.dataset.file); return; }
+    const act = e.target.dataset && e.target.dataset.act;
+    if (!act) return;
+    if (act === 'close') { select(null); return; }
+    const n = state.selected && current().nodes[state.selected];
+    if (!n) return;
+    if (act === 'zoom') open(state.selected);
+    else if (act === 'code') openCode(n);
+    else if (act === 'read') { markRead(n); paintStates(); renderPanel(); }
+  });
+
+  // Lecteur de code : entrée de dossier, fermer, retour, copier, marquer relu.
+  codeEl.addEventListener('click', e => {
+    const viewer = state.viewer;
+    const opened = e.target.closest('[data-open]');
+    if (opened && viewer) { openCode(viewer.node, opened.dataset.open); return; }
+    const act = e.target.dataset && e.target.dataset.act;
+    if (!act || !viewer) return;
+    if (act === 'cclose') closeCode();
+    else if (act === 'up') openCode(viewer.node, null);
+    else if (act === 'copy') {
+      navigator.clipboard.writeText(nativePath(viewer.path)).then(() => { e.target.textContent = 'Chemin copié'; });
+    } else if (act === 'read') {
+      markRead(viewer.node);
+      paintStates();
+      renderCode();
+    }
+  });
+
+  // Boutons de zoom et raccourcis clavier.
+  document.getElementById('zin').onclick = () => zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, 1.25);
+  document.getElementById('zout').onclick = () => zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, 0.8);
+  document.getElementById('zfit').onclick = fit;
+
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { state.viewer ? closeCode() : select(null); }
+    if (e.key === '0') fit();
+  });
+}

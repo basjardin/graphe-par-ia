@@ -1,0 +1,14 @@
+// Fil d'Ariane en haut : vues ouvertes, cliquables pour remonter.
+import { state } from '../state.js';
+import { crumbs } from './dom.js';
+
+export function drawCrumbs() {
+  const trail = state.trail;
+  crumbs.innerHTML = trail.map((id, i) => {
+    const title = state.LEVELS[id].title;
+    const sep = i > 0 ? '<span class="sep">›</span>' : '';
+    return sep + (i === trail.length - 1
+      ? `<span class="here">${title}</span>`
+      : `<button type="button" data-crumb="${i}">${title}</button>`);
+  }).join('');
+}

@@ -1,0 +1,115 @@
+// Dessin du schéma SVG de la vue courante : zones, flèches, blocs.
+import { NODE_W, NODE_H, ICONS, KIND_LABELS } from '../constants.js';
+import { state, current, currentId } from '../state.js';
+import { kindOf, stateOf, hasChild, countTodo } from '../model.js';
+import { filesOf, fileSub } from '../files.js';
+import { THEAD_H } from '../layout/table.js';
+import { esc } from '../util.js';
+import { zonesG, edgesG, nodesG, count, keyEl } from './dom.js';
+import { paintTree } from './tree.js';
+
+// Forme d'un bloc : hexagone pour une condition, sinon rectangle (arrondi selon le type).
+function shapeOf(n) {
+  const { x, y, w, h } = n;
+  if (n.shape === 'cond') {
+    const p = 14;
+    return `<polygon class="sh" points="${x + p},${y} ${x + w - p},${y} ${x + w},${y + h / 2} ${x + w - p},${y + h} ${x + p},${y + h} ${x},${y + h / 2}"/>`;
+  }
+  const rx = n.shape === 'start' || n.shape === 'end' ? h / 2 : n.row ? 0 : 6;
+  return `<rect class="sh" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+}
+
+// Bloc large (vues avec mise en page) : icône + titre + code.
+function drawWide(id, n, k) {
+  const pad = n.shape === 'cond' ? 18 : n.shape ? 16 : 10;
+  const icon = k === 'ext' ? '' :
+    `<svg class="ico" x="${n.x + pad}" y="${n.y + 12}" width="10" height="10" viewBox="0 0 10 10">${ICONS[k]}</svg>`;
+  return `<g class="node fnode${n.side ? ' side' : ''}" data-id="${id}">${shapeOf(n)}` + icon +
+    `<text class="t" x="${n.x + pad + 18}" y="${n.y + 20}">${esc(n.s)}</text>` +
+    `<text class="s mono" x="${n.x + pad + 18}" y="${n.y + 37}">${esc(n.t)}</text></g>`;
+}
+
+// Ligne de tableau : une cellule par colonne.
+function drawRow(id, n, lvl) {
+  return `<g class="node fnode row${n.odd ? ' odd' : ''}" data-id="${id}">${shapeOf(n)}` +
+    lvl.cols.map(c => {
+      const v = n.row[c.k];
+      return `<text class="cell${c.mono ? ' mono' : ''}${v ? '' : ' none'}" x="${n.x + c.x + 10}" y="${n.y + 18}">${esc(v || '—')}</text>`;
+    }).join('') + '</g>';
+}
+
+// Bloc compact (vues d'ensemble) : titre centré + fichiers rattachés.
+function drawSmall(id, n, k) {
+  const icon = k === 'ext' ? '' :
+    `<svg class="ico" x="${n.x + 7}" y="${n.y + 6}" width="10" height="10" viewBox="0 0 10 10">${ICONS[k]}</svg>`;
+  const fsub = k === 'ext' ? null : fileSub(filesOf(currentId(), id));
+  const sub = fsub ? fsub.s : n.s;
+  return `<g class="node" data-id="${id}"><rect class="sh" x="${n.x}" y="${n.y}" width="${NODE_W}" height="${NODE_H}" rx="6"/>` +
+    icon +
+    (fsub && fsub.lc ? `<text class="lc" x="${n.x + NODE_W - 7}" y="${n.y + 14}">${fsub.lc}</text>` : '') +
+    `<text class="t" x="${n.x + NODE_W / 2}" y="${n.y + 27}">${esc(n.t)}</text>` +
+    `<text class="s${fsub ? ' mono' : ''}" x="${n.x + NODE_W / 2}" y="${n.y + 42}">${esc(sub)}</text></g>`;
+}
+
+function tableHead(lvl) {
+  if (lvl.layout !== 'table') return '';
+  const y = lvl.tableY;
+  return `<rect class="thead" x="0" y="${y}" width="${lvl.tableW}" height="${THEAD_H}"/>` +
+    lvl.cols.map(c => `<text class="th" x="${c.x + 10}" y="${y + 19}">${esc(c.label)}</text>`).join('');
+}
+
+// Légende du bas (types de blocs).
+export function drawKey() {
+  keyEl.innerHTML = ['file', 'folder', 'part'].map(k =>
+    `<span><svg class="ico" width="12" height="12" viewBox="0 0 10 10">${ICONS[k]}</svg>${KIND_LABELS[k]}</span>`).join('') +
+    `<span><i class="dashed"></i>${KIND_LABELS.ext}</span>` +
+    `<span class="tip">Pastille <b>i</b> sur une flèche : comment les deux communiquent</span>`;
+}
+
+// Redessine tout le SVG de la vue courante.
+export function build() {
+  const lvl = current();
+  const wide = !!lvl.layout;
+  // Fond : zones, titres de colonnes, en-tête de tableau.
+  zonesG.innerHTML = (lvl.zones || []).map(z =>
+    `<rect class="zone" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="12"/>` +
+    `<text class="zl" x="${z.x + 14}" y="${z.y + 22}">${z.label}</text>`).join('') +
+    (lvl.heads || []).map(h => `<text class="zl" x="${h.x}" y="${h.y}">${esc(h.label)}</text>`).join('') +
+    tableHead(lvl);
+
+  // Flèches, avec pastille « i » cliquable quand elles ont une explication.
+  edgesG.innerHTML = lvl.edges.map((e, i) => {
+    const mx = (e.x1 + e.x2) / 2, my = (e.y1 + e.y2) / 2;
+    return `<line${e.cls ? ` class="${e.cls}"` : ''} data-edge="${i}" x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}"/>` +
+      (e.text ? `<text x="${e.lx}" y="${e.ly}"${e.left ? ' class="left"' : ''}>${e.text}</text>` : '') +
+      (e.how ? `<line class="hit" data-edge="${i}" x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}"/>` +
+        `<g class="einfo" data-edge="${i}"><circle cx="${mx}" cy="${my}" r="7.5"/><text x="${mx}" y="${my + 3.5}">i</text></g>` : '');
+  }).join('');
+
+  // Blocs.
+  nodesG.innerHTML = Object.entries(lvl.nodes).map(([id, n]) => {
+    const k = kindOf(n);
+    if (n.row) return drawRow(id, n, lvl);
+    if (wide) return drawWide(id, n, k);
+    return drawSmall(id, n, k);
+  }).join('');
+}
+
+// Met à jour couleurs d'état et sélection sans redessiner.
+export function paintStates() {
+  const lvl = current();
+  nodesG.querySelectorAll('.node').forEach(g => {
+    const id = g.dataset.id;
+    const n = lvl.nodes[id];
+    const s = stateOf(n);
+    g.classList.toggle('ext', s === 'ext');
+    g.classList.toggle('warn', s === 'warn');
+    g.classList.toggle('bad', s === 'bad');
+    g.classList.toggle('group', hasChild(n));
+    g.classList.toggle('sel', id === state.selected);
+  });
+  edgesG.querySelectorAll('.einfo').forEach(g => g.classList.toggle('sel', +g.dataset.edge === state.selectedEdge));
+  const todo = countTodo();
+  count.textContent = todo === 0 ? 'Tout est relu' : `${todo} à relire`;
+  paintTree();
+}

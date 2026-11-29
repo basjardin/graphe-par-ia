@@ -17,6 +17,10 @@ PORT = int(sys.argv[2]) if len(sys.argv) > 2 else 5173
 DOCIA = os.path.join(PROJECT, ".docia")
 ALWAYS_IGNORED = {".git", ".docia", "node_modules", "__pycache__"}
 
+# Windows peut donner un mauvais type aux .js : les modules ES refusent alors de charger.
+mimetypes.add_type("text/javascript", ".js")
+mimetypes.add_type("text/javascript", ".mjs")
+
 
 def inside_project(full):
     return full == PROJECT or full.startswith(PROJECT + os.sep)
