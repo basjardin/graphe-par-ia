@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "wildgenes:desert_oak_logs"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "wildgenes:desert_oak_planks"
+  }
+}

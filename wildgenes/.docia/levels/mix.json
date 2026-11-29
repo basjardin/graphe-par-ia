@@ -1,0 +1,326 @@
+{
+  "title": "SaplingBlockMixin.java",
+  "layout": "drakon",
+  "flowW": 380,
+  "sideW": 250,
+  "head": [
+    "imports",
+    "mixin"
+  ],
+  "flow": [
+    "recv",
+    "c1",
+    "c2",
+    "c3",
+    "find",
+    "found",
+    "place",
+    "ok",
+    "stop"
+  ],
+  "exit": "exit",
+  "nodes": {
+    "imports": {
+      "t": "import (15 lignes)",
+      "s": "Classes utilisées",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des classes dont ce fichier a besoin. Une seule vient du mod : ModConfiguredFeatures."
+    },
+    "mixin": {
+      "t": "@Mixin(SaplingBlock)",
+      "s": "Se colle sur la pousse",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
+      "sections": [
+        "mixin"
+      ],
+      "role": "Dit : ce fichier s'applique à la classe SaplingBlock de Minecraft. Il est aussi déclaré dans wildgenes.mixins.json.",
+      "uses": [
+        [
+          "@Mixin(SaplingBlock.class)",
+          "Ce fichier s'applique à la classe SaplingBlock de Minecraft (la pousse)."
+        ]
+      ]
+    },
+    "recv": {
+      "shape": "start",
+      "t": "wildgenes$mutate(world, pos, state, …)",
+      "s": "Minecraft appelle generate()",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
+      "sections": [
+        "recv"
+      ],
+      "role": "Point de départ : ce code se branche au tout début de la méthode generate() de Minecraft, qui fait pousser l'arbre.",
+      "uses": [
+        [
+          "@Inject(method = \"generate\", at = @At(\"HEAD\"))",
+          "Colle ce code au tout début de la méthode generate() de Minecraft."
+        ],
+        [
+          "cancellable = true et CallbackInfo ci",
+          "Donne un bouton « annuler » pour stopper le code normal de Minecraft."
+        ]
+      ],
+      "review": {
+        "verdict": "watch",
+        "good": [
+          "Le nom wildgenes$mutate porte le nom du mod : évite les conflits avec les autres mods"
+        ],
+        "watch": [
+          "« generate » est le nom de la méthode dans cette version de Minecraft : peut casser à une mise à jour",
+          "Se place au tout début : bloque aussi les autres mods qui veulent modifier generate()"
+        ]
+      }
+    },
+    "c1": {
+      "shape": "cond",
+      "no": "exit",
+      "t": "state.isOf(Blocks.OAK_SAPLING)",
+      "s": "Pousse de chêne ?",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
+      "sections": [
+        "c1"
+      ],
+      "role": "Vérifie que la pousse est une pousse de chêne. Le bouleau, le sapin… ne sont pas touchés.",
+      "review": {
+        "verdict": "ok",
+        "good": [
+          "Sortie rapide (return) : lecture facile"
+        ],
+        "watch": [
+          "Seul le chêne est géré, codé en dur"
+        ]
+      }
+    },
+    "c2": {
+      "shape": "cond",
+      "no": "exit",
+      "t": "state.get(SaplingBlock.STAGE) != 0",
+      "s": "Pousse prête (stade 1) ?",
+      "state": "warn",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
+      "sections": [
+        "c2"
+      ],
+      "role": "Stade 0 = la pousse vient de commencer : Minecraft la fait passer au stade 1, le mod attend le prochain essai. Dans le code, le test est écrit à l'envers : « == 0 → return ».",
+      "review": {
+        "verdict": "ok",
+        "good": [
+          "Laisse Minecraft faire avancer le stade 0 vers 1, puis agit au stade 1"
+        ],
+        "watch": [
+          "Il faut savoir que 0 veut dire « vient de commencer »"
+        ]
+      }
+    },
+    "c3": {
+      "shape": "cond",
+      "no": "exit",
+      "t": "world.getBiome(pos).matchesKey(DESERT)",
+      "s": "Dans le désert ?",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
+      "sections": [
+        "c3"
+      ],
+      "role": "Vérifie que la pousse est plantée dans un biome désert.",
+      "review": {
+        "verdict": "ok",
+        "good": [
+          "Simple et lisible"
+        ],
+        "watch": [
+          "Seul le biome « désert » exact : pas les terres arides (badlands)"
+        ]
+      }
+    },
+    "find": {
+      "t": "….get(ModConfiguredFeatures.DESERT_OAK_KEY)",
+      "s": "Cherche le plan de l'arbre",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
+      "sections": [
+        "find"
+      ],
+      "role": "Va chercher le plan du chêne du désert dans le registre de Minecraft, grâce à son étiquette.",
+      "uses": [
+        [
+          "world.getRegistryManager().get(RegistryKeys.CONFIGURED_FEATURE)",
+          "Ouvre le registre des plans d'arbres de Minecraft."
+        ],
+        [
+          ".get(ModConfiguredFeatures.DESERT_OAK_KEY)",
+          "Cherche le plan par son étiquette (définie dans ModConfiguredFeatures)."
+        ]
+      ]
+    },
+    "found": {
+      "shape": "cond",
+      "no": "exit",
+      "t": "arbre != null",
+      "s": "Plan trouvé ?",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
+      "sections": [
+        "find"
+      ],
+      "role": "Si le plan est introuvable, le mod s'efface et laisse Minecraft faire. Dans le code : « arbre == null → return ».",
+      "review": {
+        "verdict": "ok",
+        "good": [
+          "Pas de plantage si le plan manque"
+        ],
+        "watch": []
+      }
+    },
+    "place": {
+      "t": "setBlockState(pos, AIR) + arbre.generate(…)",
+      "s": "Retire la pousse, pose l'arbre",
+      "state": "warn",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
+      "sections": [
+        "place"
+      ],
+      "role": "Remplace la pousse par du vide, puis pose l'arbre à sa place.",
+      "uses": [
+        [
+          "world.setBlockState(pos, AIR, Block.NO_REDRAW)",
+          "Remplace la pousse par du vide, sans tout redessiner tout de suite."
+        ],
+        [
+          "arbre.generate(world, chunkGenerator, random, pos)",
+          "Pose l'arbre ; renvoie false si c'est impossible (pas la place…)."
+        ]
+      ]
+    },
+    "ok": {
+      "shape": "cond",
+      "no": "restore",
+      "t": "arbre.generate(…) == true",
+      "s": "Arbre posé ?",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
+      "sections": [
+        "place"
+      ],
+      "role": "generate() renvoie false si l'arbre n'a pas pu être posé."
+    },
+    "restore": {
+      "t": "setBlockState(pos, state)",
+      "s": "Remet la pousse",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
+      "sections": [
+        "place"
+      ],
+      "role": "Si l'arbre n'a pas pu pousser, remet la pousse à sa place : rien n'est perdu.",
+      "review": {
+        "verdict": "ok",
+        "good": [
+          "Rien n'est perdu en cas d'échec"
+        ],
+        "watch": []
+      }
+    },
+    "stop": {
+      "shape": "end",
+      "t": "ci.cancel()",
+      "s": "Annule l'arbre normal",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
+      "sections": [
+        "stop"
+      ],
+      "role": "Dit à Minecraft de ne pas faire son arbre habituel. Atteint dans les deux cas : arbre posé ou pousse remise.",
+      "uses": [
+        [
+          "ci.cancel()",
+          "Stoppe le code normal de generate()."
+        ]
+      ],
+      "review": {
+        "verdict": "watch",
+        "good": [],
+        "watch": [
+          "Atteint aussi quand l'arbre du désert n'a pas pu pousser : la pousse reste, sans jamais donner d'arbre normal (choix à confirmer)"
+        ]
+      }
+    },
+    "exit": {
+      "shape": "end",
+      "t": "return",
+      "s": "Minecraft fait son arbre normal",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
+      "sections": [
+        "c1",
+        "c2",
+        "c3",
+        "find"
+      ],
+      "role": "Chaque « non » sort par un return : le mod ne fait rien et Minecraft continue son code habituel (arbre normal)."
+    },
+    "world": {
+      "side": true,
+      "usedBy": [
+        "c3",
+        "find",
+        "place"
+      ],
+      "t": "ServerWorld world",
+      "s": "Le monde",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
+      "sections": [
+        "recv"
+      ],
+      "role": "Paramètre reçu de Minecraft : le monde où pousse la pousse. Sert à lire le biome, le registre et à poser les blocs."
+    },
+    "pos": {
+      "side": true,
+      "usedBy": [
+        "c3",
+        "place"
+      ],
+      "t": "BlockPos pos",
+      "s": "La position",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
+      "sections": [
+        "recv"
+      ],
+      "role": "Paramètre reçu de Minecraft : la position de la pousse. Sert aussi pour remettre la pousse."
+    },
+    "state": {
+      "side": true,
+      "usedBy": [
+        "c1",
+        "c2"
+      ],
+      "t": "BlockState state",
+      "s": "Le bloc de la pousse",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java",
+      "sections": [
+        "recv"
+      ],
+      "role": "Paramètre reçu de Minecraft : le bloc de la pousse (type, stade). Sert aussi à remettre la pousse en cas d’échec."
+    },
+    "sapling": {
+      "side": true,
+      "usedBy": [
+        "mixin"
+      ],
+      "t": "SaplingBlock",
+      "s": "Classe de Minecraft",
+      "state": "ext",
+      "role": "La classe de Minecraft qui gère les pousses. Le mod ne la modifie pas : il colle du code dedans.",
+      "sends": "Reçoit : le code de ce fichier, collé dans generate()",
+      "gets": "Renvoie : rien"
+    },
+    "key": {
+      "side": true,
+      "usedBy": [
+        "find"
+      ],
+      "t": "DESERT_OAK_KEY",
+      "s": "ModConfiguredFeatures",
+      "state": "ext",
+      "role": "L'étiquette du plan de l'arbre, définie dans ModConfiguredFeatures.java.",
+      "sends": "On lui demande : DESERT_OAK_KEY",
+      "gets": "Il renvoie : l'étiquette du plan"
+    }
+  }
+}

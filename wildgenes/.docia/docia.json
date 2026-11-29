@@ -1,0 +1,41 @@
+{
+  "name": "Wildgenes",
+  "root": "root",
+  "ignore": [
+    ".impeccable/",
+    "tools/__pycache__/",
+    "build/",
+    ".gradle/",
+    "run/"
+  ],
+  "groups": [
+    [
+      "Code du jeu",
+      "src/main/java/"
+    ],
+    [
+      "Code client",
+      "src/client/java/"
+    ],
+    [
+      "Images",
+      "src/main/resources/assets/"
+    ],
+    [
+      "Réglages",
+      "src/main/resources/"
+    ],
+    [
+      "Réglages",
+      "src/client/resources/"
+    ],
+    [
+      "Générés",
+      "src/main/generated/"
+    ],
+    [
+      "Projet",
+      ""
+    ]
+  ]
+}

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# Réglages locaux Claude / caches
+.claude/settings.local.json
+.impeccable/hook.cache.json
+**/.impeccable/hook.cache.json
+
+# Gradle (projet exemple wildgenes)
+wildgenes/build/
+wildgenes/.gradle/
+wildgenes/run/
+
+# Divers
+.DS_Store
+Thumbs.db

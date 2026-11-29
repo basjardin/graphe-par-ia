@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wild Genes · Teintes</title>
+<style>
+  :root {
+    --bg: #f4f2ee; --panel: #ffffff; --text: #23211d; --muted: #6f6a61;
+    --border: #ddd8cf; --accent: #b5832b; --accent-text: #ffffff; --checker: #e7e3dc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1b19; --panel: #262522; --text: #ece8e1; --muted: #a39d92;
+      --border: #3a3834; --accent: #d9a548; --accent-text: #1c1b19; --checker: #2f2d2a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 20px;
+           background: var(--panel); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 2; }
+  header h1 { font-size: 20px; font-weight: 600; margin: 0 8px 0 0; }
+  select, button { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--border);
+                   border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  #statut { color: var(--muted); flex: 1; min-width: 200px; }
+  main { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; padding: 20px; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+  .info { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+  .materiau { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+  .materiau h2 { font-size: 15px; margin: 0 0 10px; display: flex; align-items: center; gap: 10px; }
+  .materiau input[type=color] { width: 100%; height: 44px; border: 1px solid var(--border); border-radius: 8px; padding: 2px; background: var(--bg); cursor: pointer; }
+  .ligne { display: grid; grid-template-columns: 70px 1fr 42px; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; }
+  .ligne span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .options { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  #textures { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+  .texture { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+  .texture .nom { font-size: 12px; color: var(--muted); margin-bottom: 8px; word-break: break-all; }
+  .vue { position: relative; aspect-ratio: 1; border-radius: 6px; image-rendering: pixelated;
+         background-color: var(--checker); background-repeat: repeat; }
+  .avant { position: absolute; right: 6px; bottom: 6px; width: 25%; aspect-ratio: 1; image-rendering: pixelated;
+           border: 2px solid var(--panel); border-radius: 4px; background-size: 100%; background-color: var(--checker); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Wild Genes · Teintes</h1>
+  <select id="mutation" aria-label="Arbre"></select>
+  <span id="statut">Chargement…</span>
+  <button id="annuler" disabled>Annuler les changements</button>
+  <button id="enregistrer" class="primary" disabled>Enregistrer</button>
+</header>
+<main>
+  <section>
+    <p class="info" id="info-biome"></p>
+    <div id="controles"></div>
+  </section>
+  <section>
+    <div class="options">
+      <label><input type="checkbox" id="mosaique" checked> Voir en mosaïque (comme en jeu)</label>
+      <label><input type="checkbox" id="voir-avant" checked> Voir l'original en petit</label>
+    </div>
+    <div id="textures"></div>
+  </section>
+</main>
+<script>
+const NOMS = { bois: "Bois", ecorce: "Écorce", feuilles: "Feuilles" };
+let etat, saved, demande = 0, minuteur;
+
+const $ = id => document.getElementById(id);
+const copie = o => JSON.parse(JSON.stringify(o));
+const mutation = () => etat.mutations.find(m => m.nom === $("mutation").value);
+const reglages = () => etat.biomes[mutation().biome];
+const modifie = () => JSON.stringify(etat.biomes) !== JSON.stringify(saved);
+
+async function api(url, data) {
+  const r = await fetch(url, data ? { method: "POST", body: JSON.stringify(data) } : undefined);
+  const json = await r.json();
+  if (!r.ok) throw new Error(json.erreur || r.statusText);
+  return json;
+}
+
+function majBoutons() {
+  const m = modifie();
+  $("enregistrer").disabled = !m;
+  $("annuler").disabled = !m;
+  if (m) $("statut").textContent = "Changements non enregistrés";
+}
+
+function controles() {
+  const mut = mutation();
+  const r = reglages();
+  const autres = etat.mutations.filter(m => m.biome === mut.biome).map(m => m.nom);
+  $("info-biome").textContent = `Biome « ${mut.biome} » : ces réglages s'appliquent à ${autres.join(", ")}.`;
+
+  const box = $("controles");
+  box.innerHTML = "";
+  for (const mat of etat.arbres[mut.arbre]) {
+    r[mat] ??= { couleur: "#ffffff", force: 0, clarte: 0 };
+    const s = r[mat];
+    const div = document.createElement("div");
+    div.className = "materiau";
+    div.innerHTML = `
+      <h2>${NOMS[mat] || mat}</h2>
+      <input type="color" value="${s.couleur}" aria-label="Couleur ${mat}">
+      <label class="ligne"><span>Force</span><input type="range" min="0" max="100" step="1" value="${s.force}"><span>${s.force} %</span></label>
+      <label class="ligne"><span>Clarté</span><input type="range" min="-50" max="50" step="1" value="${s.clarte}"><span>${s.clarte > 0 ? "+" : ""}${s.clarte}</span></label>`;
+    const [couleur, force, clarte] = div.querySelectorAll("input");
+    const [, vf] = force.parentElement.querySelectorAll("span");
+    const [, vc] = clarte.parentElement.querySelectorAll("span");
+    couleur.oninput = () => { s.couleur = couleur.value; changer(); };
+    force.oninput = () => { s.force = +force.value; vf.textContent = s.force + " %"; changer(); };
+    clarte.oninput = () => { s.clarte = +clarte.value; vc.textContent = (s.clarte > 0 ? "+" : "") + s.clarte; changer(); };
+    box.appendChild(div);
+  }
+}
+
+function changer() {
+  majBoutons();
+  clearTimeout(minuteur);
+  minuteur = setTimeout(apercu, 60);
+}
+
+async function apercu() {
+  const n = ++demande;
+  try {
+    const textures = await api("/api/apercu", { nom: mutation().nom, reglages: reglages() });
+    if (n !== demande) return;
+    afficher(textures);
+  } catch (e) {
+    $("statut").textContent = "Erreur : " + e.message;
+  }
+}
+
+function afficher(textures) {
+  const mosaique = $("mosaique").checked;
+  const avant = $("voir-avant").checked;
+  const box = $("textures");
+  box.innerHTML = "";
+  for (const t of textures) {
+    const div = document.createElement("div");
+    div.className = "texture";
+    div.innerHTML = `<div class="nom">${t.cible}</div>
+      <div class="vue" style="background-image:url(${t.apres});background-size:${mosaique ? "33.34%" : "100%"};background-repeat:${mosaique ? "repeat" : "no-repeat"}">
+        ${avant ? `<div class="avant" title="Original" style="background-image:url(${t.avant})"></div>` : ""}
+      </div>`;
+    box.appendChild(div);
+  }
+}
+
+$("mutation").onchange = () => { controles(); apercu(); };
+$("mosaique").onchange = apercu;
+$("voir-avant").onchange = apercu;
+
+$("annuler").onclick = () => {
+  etat.biomes = copie(saved);
+  controles(); apercu(); majBoutons();
+  $("statut").textContent = "Changements annulés";
+};
+
+$("enregistrer").onclick = async () => {
+  $("enregistrer").disabled = true;
+  $("statut").textContent = "Enregistrement…";
+  try {
+    const biome = mutation().biome;
+    const res = await api("/api/enregistrer", { biome, reglages: etat.biomes[biome] });
+    saved[biome] = copie(etat.biomes[biome]);
+    majBoutons();
+    $("statut").textContent = `Enregistré : ${res.textures.length} textures mises à jour. Dans IntelliJ : Ctrl+F9, puis F3+T en jeu.`;
+  } catch (e) {
+    $("statut").textContent = "Erreur : " + e.message;
+    majBoutons();
+  }
+};
+
+(async () => {
+  try {
+    etat = await api("/api/etat");
+    saved = copie(etat.biomes);
+    for (const m of etat.mutations) $("mutation").add(new Option(`${m.nom}  (${m.arbre} + ${m.biome})`, m.nom));
+    controles();
+    await apercu();
+    $("statut").textContent = "Prêt";
+  } catch (e) {
+    $("statut").textContent = "Erreur : " + e.message;
+  }
+})();
+</script>
+</body>
+</html>

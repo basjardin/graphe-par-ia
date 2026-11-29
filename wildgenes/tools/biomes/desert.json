@@ -1,0 +1,17 @@
+{
+  "bois": {
+    "couleur": "#ceac7e",
+    "force": 100,
+    "clarte": 11
+  },
+  "ecorce": {
+    "couleur": "#bf8a40",
+    "force": 54,
+    "clarte": 12
+  },
+  "feuilles": {
+    "couleur": "#b3aa4d",
+    "force": 80,
+    "clarte": 2
+  }
+}

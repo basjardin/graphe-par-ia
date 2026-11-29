@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "wildgenes:block/desert_oak_logs",
+    "side": "wildgenes:block/desert_oak_logs"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "materiaux": {
+    "bois": "block/oak_planks",
+    "ecorce": "block/oak_log",
+    "feuilles": "block/oak_leaves"
+  },
+  "textures": {
+    "block/oak_planks": "block/{nom}_planks",
+    "block/oak_log": "block/{nom}_logs",
+    "block/oak_log_top": "block/{nom}_logs_top",
+    "block/stripped_oak_log": "block/stripped_{nom}_log",
+    "block/stripped_oak_log_top": "block/stripped_{nom}_log_top",
+    "block/oak_leaves": "block/{nom}_leaves",
+    "block/oak_door_top": "block/{nom}_door_top",
+    "block/oak_door_bottom": "block/{nom}_door_bottom",
+    "block/oak_trapdoor": "block/{nom}_trapdoor",
+    "item/oak_door": "item/{nom}_door"
+  }
+}

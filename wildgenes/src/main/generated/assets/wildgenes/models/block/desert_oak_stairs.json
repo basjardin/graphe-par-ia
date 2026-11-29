@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "wildgenes:block/desert_oak_planks",
+    "side": "wildgenes:block/desert_oak_planks",
+    "top": "wildgenes:block/desert_oak_planks"
+  }
+}

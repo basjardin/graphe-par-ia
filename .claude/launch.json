@@ -1,0 +1,24 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "maquette",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "maquette/server.py",
+        "5173"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "app",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "app/server.py",
+        "wildgenes",
+        "5174"
+      ],
+      "port": 5174
+    }
+  ]
+}

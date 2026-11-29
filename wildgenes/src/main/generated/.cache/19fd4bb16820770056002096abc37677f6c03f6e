@@ -1,0 +1,13 @@
+// 1.21.1	2026-10-28T19:43:51.3005029	Wild Genes/Tags for minecraft:block
+25bdd32a9645fb99fe011fbf777cc2571f8f6512 data\minecraft\tags\block\wooden_stairs.json
+b719ac331c1eb93017149d15eaa9b2017fe7ac43 data\minecraft\tags\block\wooden_trapdoors.json
+7f56b9f15564db7896fb9ea1d20a53b9a81c735b data\minecraft\tags\block\logs_that_burn.json
+9b95225bb4ff6aef2819ecbe64893298db235a8b data\minecraft\tags\block\wooden_doors.json
+7eb56ff5eee43b32796355aa2fa0dcbce7214c30 data\minecraft\tags\block\fence_gates.json
+097ec8300fa2b87ad0d5063ea99cc82c411ca638 data\minecraft\tags\block\leaves.json
+2a3a3c2583cb17ef3ceddc03646492a6d7de05dd data\minecraft\tags\block\planks.json
+33e94eb9846685742a2bd67d417d5eb10c40201b data\minecraft\tags\block\wooden_fences.json
+7eb56ff5eee43b32796355aa2fa0dcbce7214c30 data\minecraft\tags\block\mineable\axe.json
+d27150ba40bb851fa053687a1da7aacadff1937f data\minecraft\tags\block\wooden_pressure_plates.json
+c6a7776c19c63a3df589b426a5bc71b372c89d50 data\minecraft\tags\block\wooden_buttons.json
+6ef44a8f34907d1bc6a1e31618b02a73d2ecc97d data\minecraft\tags\block\wooden_slabs.json

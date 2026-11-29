@@ -1,0 +1,158 @@
+{
+  "title": "ModConfiguredFeatures.java",
+  "layout": "file",
+  "flowW": 350,
+  "sideW": 300,
+  "flow": [
+    "imports",
+    "key",
+    "recipe",
+    "trunk",
+    "leaves",
+    "size"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "import",
+      "names": [
+        "import (13 lignes)"
+      ],
+      "s": "Outils de Minecraft et du mod utilisés",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/world/ModConfiguredFeatures.java",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des classes dont ce fichier a besoin. Une seule vient du mod : ModBlocks."
+    },
+    "key": {
+      "t": "DESERT_OAK_KEY",
+      "names": [
+        "DESERT_OAK_KEY"
+      ],
+      "s": "Nom de l'arbre : wildgenes:desert_oak",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/world/ModConfiguredFeatures.java",
+      "sections": [
+        "key"
+      ],
+      "role": "L'étiquette qui permet de retrouver ce plan. Elle est lue par SaplingBlockMixin.",
+      "uses": [
+        [
+          "RegistryKey.of(RegistryKeys.CONFIGURED_FEATURE, Identifier.of(\"wildgenes\", \"desert_oak\"))",
+          "Fabrique l'étiquette wildgenes:desert_oak."
+        ]
+      ]
+    },
+    "recipe": {
+      "t": "bootstrap()",
+      "names": [
+        "bootstrap(context)",
+        "context.register(DESERT_OAK_KEY, …)"
+      ],
+      "s": "Recette de l'arbre",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/world/ModConfiguredFeatures.java",
+      "sections": [
+        "recipe"
+      ],
+      "role": "Enregistre le plan de l'arbre dans le jeu sous l'étiquette DESERT_OAK_KEY. Appelée par le générateur de données.",
+      "uses": [
+        [
+          "Feature.TREE",
+          "Dit que c'est un plan d'arbre."
+        ],
+        [
+          "TreeFeatureConfig.Builder",
+          "Assemble les morceaux de l'arbre : tronc, feuilles, place libre."
+        ]
+      ]
+    },
+    "trunk": {
+      "t": "StraightTrunkPlacer",
+      "names": [
+        "BlockStateProvider.of(DESERT_OAK_LOGS)",
+        "new StraightTrunkPlacer(2, 1, 0)"
+      ],
+      "s": "Tronc droit de 2 à 3 blocs",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/world/ModConfiguredFeatures.java",
+      "sections": [
+        "trunk"
+      ],
+      "role": "Un tronc droit en bûches de chêne du désert, 2 à 3 blocs de haut.",
+      "uses": [
+        [
+          "StraightTrunkPlacer(2, 1, 0)",
+          "Tronc droit : hauteur de base 2, plus 0 ou 1 au hasard."
+        ],
+        [
+          "BlockStateProvider.of(ModBlocks.DESERT_OAK_LOGS)",
+          "Utilise la bûche définie dans ModBlocks."
+        ]
+      ]
+    },
+    "leaves": {
+      "t": "BlobFoliagePlacer",
+      "names": [
+        "BlockStateProvider.of(DESERT_OAK_LEAVES)",
+        "new BlobFoliagePlacer(1, 0, 1)"
+      ],
+      "s": "Feuillage : petite boule de rayon 1",
+      "state": "bad",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/world/ModConfiguredFeatures.java",
+      "sections": [
+        "leaves"
+      ],
+      "role": "Une petite boule de feuilles de chêne du désert autour du haut du tronc.",
+      "uses": [
+        [
+          "BlobFoliagePlacer(rayon 1, décalage 0, hauteur 1)",
+          "Feuillage en boule autour du haut du tronc."
+        ],
+        [
+          "BlockStateProvider.of(ModBlocks.DESERT_OAK_LEAVES)",
+          "Utilise les feuilles définies dans ModBlocks."
+        ]
+      ],
+      "review": {
+        "verdict": "watch",
+        "good": [],
+        "watch": [
+          "Très petite boule de feuilles : à vérifier en jeu"
+        ]
+      }
+    },
+    "size": {
+      "t": "TwoLayersFeatureSize",
+      "names": [
+        "new TwoLayersFeatureSize(1, 0, 1)"
+      ],
+      "s": "Place libre exigée autour de l'arbre",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/world/ModConfiguredFeatures.java",
+      "sections": [
+        "size"
+      ],
+      "role": "Dit combien de place libre il faut autour pour que l'arbre pousse.",
+      "uses": [
+        [
+          "TwoLayersFeatureSize(1, 0, 1)",
+          "Règle la place libre exigée autour du tronc."
+        ]
+      ]
+    },
+    "blocks": {
+      "side": true,
+      "usedBy": [
+        "trunk",
+        "leaves"
+      ],
+      "t": "ModBlocks",
+      "names": [
+        "ModBlocks.DESERT_OAK_LOGS",
+        "ModBlocks.DESERT_OAK_LEAVES"
+      ],
+      "s": "Autre fichier du mod (externe)",
+      "state": "ext",
+      "role": "Le fichier qui crée les blocs. Ici on lui emprunte la bûche et les feuilles.",
+      "sends": "On lui demande : la bûche et les feuilles",
+      "gets": "Il renvoie : les deux blocs"
+    }
+  }
+}

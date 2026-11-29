@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "C:\\Users\\basja\\Documents\\code\\doc ia\\maquette\\style.css"
+        ],
+        "createdAt": "2026-11-28T20:35:00.267Z",
+        "reason": "dot grid sits on a real pan/zoom canvas (Figma-style, requested by user); not decorative"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "maquette/style.css"
+        ],
+        "createdAt": "2026-11-28T20:54:16.402Z",
+        "reason": "same dot grid on pan/zoom canvas already triaged as false positive; path form added because earlier ignore did not match"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "app/style.css"
+        ],
+        "createdAt": "2026-11-28T22:47:49.116Z",
+        "reason": "agent: .stage is a pan/zoom diagram canvas; dot grid follows view (applyView), canvas surface exception"
+      }
+    ]
+  }
+}

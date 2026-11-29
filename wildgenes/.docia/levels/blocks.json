@@ -1,0 +1,267 @@
+{
+  "title": "ModBlocks.java",
+  "layout": "table",
+  "above": [
+    "imports",
+    "register"
+  ],
+  "below": [
+    "init",
+    "strip",
+    "fire",
+    "tabs"
+  ],
+  "cols": [
+    {
+      "k": "name",
+      "label": "Constante",
+      "w": 215,
+      "mono": true
+    },
+    {
+      "k": "cls",
+      "label": "Classe Minecraft",
+      "w": 150,
+      "mono": true
+    },
+    {
+      "k": "copy",
+      "label": "Réglages copiés de",
+      "w": 150,
+      "mono": true
+    },
+    {
+      "k": "fire",
+      "label": "Brûle",
+      "w": 70
+    },
+    {
+      "k": "axe",
+      "label": "Hache →",
+      "w": 200,
+      "mono": true
+    },
+    {
+      "k": "tab",
+      "label": "Onglet créatif",
+      "w": 140
+    }
+  ],
+  "rows": [
+    {
+      "name": "DESERT_OAK_PLANKS",
+      "cls": "Block",
+      "copy": "OAK_PLANKS",
+      "fire": "5 / 20",
+      "tab": "Construction"
+    },
+    {
+      "name": "DESERT_OAK_LOGS",
+      "cls": "PillarBlock",
+      "copy": "OAK_LOG",
+      "fire": "5 / 5",
+      "axe": "STRIPPED_DESERT_OAK_LOG",
+      "tab": "Constr. + Nature",
+      "note": "Nom au pluriel alors que STRIPPED_DESERT_OAK_LOG est au singulier."
+    },
+    {
+      "name": "DESERT_OAK_FENCES",
+      "cls": "FenceBlock",
+      "copy": "OAK_FENCE",
+      "fire": "5 / 20",
+      "tab": "Construction",
+      "note": "Nom au pluriel (FENCES) : incohérent avec le reste."
+    },
+    {
+      "name": "DESERT_OAK_WOOD",
+      "cls": "PillarBlock",
+      "copy": "OAK_WOOD",
+      "fire": "5 / 5",
+      "axe": "STRIPPED_DESERT_OAK_WOOD",
+      "tab": "Construction"
+    },
+    {
+      "name": "STRIPPED_DESERT_OAK_LOG",
+      "cls": "PillarBlock",
+      "copy": "STRIPPED_OAK_LOG",
+      "fire": "5 / 5",
+      "tab": "Construction"
+    },
+    {
+      "name": "STRIPPED_DESERT_OAK_WOOD",
+      "cls": "PillarBlock",
+      "copy": "STRIPPED_OAK_WOOD",
+      "fire": "5 / 5",
+      "tab": "Construction"
+    },
+    {
+      "name": "DESERT_OAK_LEAVES",
+      "cls": "LeavesBlock",
+      "copy": "OAK_LEAVES",
+      "fire": "30 / 60",
+      "tab": "Nature",
+      "note": "Doit aussi être déclaré transparent dans WildgenesClient."
+    },
+    {
+      "name": "DESERT_OAK_STAIRS",
+      "cls": "StairsBlock",
+      "copy": "OAK_STAIRS",
+      "fire": "5 / 20",
+      "tab": "Construction",
+      "note": "Reçoit aussi DESERT_OAK_PLANKS : un escalier a besoin du bloc dont il est fait."
+    },
+    {
+      "name": "DESERT_OAK_SLAB",
+      "cls": "SlabBlock",
+      "copy": "OAK_SLAB",
+      "fire": "5 / 20",
+      "tab": "Construction"
+    },
+    {
+      "name": "DESERT_OAK_FENCE_GATE",
+      "cls": "FenceGateBlock",
+      "copy": "OAK_FENCE_GATE",
+      "fire": "5 / 20",
+      "tab": "Construction",
+      "note": "WoodType.OAK donne les sons du chêne."
+    },
+    {
+      "name": "DESERT_OAK_DOOR",
+      "cls": "DoorBlock",
+      "copy": "OAK_DOOR",
+      "tab": "Construction",
+      "note": "BlockSetType.OAK donne les sons du chêne. Ne brûle pas, comme la porte en chêne."
+    },
+    {
+      "name": "DESERT_OAK_TRAPDOOR",
+      "cls": "TrapdoorBlock",
+      "copy": "OAK_TRAPDOOR",
+      "tab": "Construction"
+    },
+    {
+      "name": "DESERT_OAK_BUTTON",
+      "cls": "ButtonBlock",
+      "copy": "OAK_BUTTON",
+      "tab": "Construction",
+      "note": "30 = reste enfoncé 30 ticks (1,5 seconde), comme un bouton en bois."
+    },
+    {
+      "name": "DESERT_OAK_PRESSURE_PLATE",
+      "cls": "PressurePlateBlock",
+      "copy": "OAK_PRESSURE_PLATE",
+      "tab": "Construction"
+    }
+  ],
+  "nodes": {
+    "imports": {
+      "t": "import (12 lignes)",
+      "s": "Classes utilisées",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/block/ModBlocks.java",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des classes dont ce fichier a besoin (types de blocs, registres, outils de Fabric)."
+    },
+    "register": {
+      "t": "register(String name, Block block)",
+      "s": "Appelée pour chaque ligne du tableau",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/block/ModBlocks.java",
+      "sections": [
+        "register"
+      ],
+      "role": "Petite fonction utilisée pour chacun des 14 blocs : lui donne son nom wildgenes:…, l'inscrit dans le jeu et crée l'objet qui va avec.",
+      "uses": [
+        [
+          "Identifier.of(\"wildgenes\", nom)",
+          "Crée l'adresse unique du bloc, par exemple wildgenes:desert_oak_planks."
+        ],
+        [
+          "Registry.register(Registries.BLOCK, id, block)",
+          "Inscrit le bloc dans la liste officielle du jeu."
+        ],
+        [
+          "new BlockItem(block, new Item.Settings())",
+          "Crée l'objet qu'on tient en main pour poser ce bloc."
+        ],
+        [
+          "Registry.register(Registries.ITEM, id, …)",
+          "Inscrit cet objet dans la liste officielle du jeu."
+        ]
+      ],
+      "review": {
+        "verdict": "ok",
+        "good": [
+          "Écrit une seule fois ce qu'on répète pour chaque bloc"
+        ],
+        "watch": [
+          "Le nom du mod est écrit en dur dans la fonction"
+        ]
+      }
+    },
+    "init": {
+      "t": "initialize()",
+      "s": "Appelée au lancement",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/block/ModBlocks.java",
+      "sections": [
+        "init"
+      ],
+      "role": "Fonction appelée une seule fois, par Wildgenes.java. Elle contient les trois règles à droite (hache, feu, onglets)."
+    },
+    "strip": {
+      "t": "StrippableBlockRegistry",
+      "s": "Colonne « Hache »",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/block/ModBlocks.java",
+      "sections": [
+        "strip"
+      ],
+      "role": "Clic droit avec une hache : la bûche devient bûche écorcée (idem pour le bois).",
+      "uses": [
+        [
+          "StrippableBlockRegistry.register(bûche, bûche écorcée)",
+          "Outil de Fabric : dit au jeu que la hache transforme ce bloc en celui-là."
+        ]
+      ]
+    },
+    "fire": {
+      "t": "FlammableBlockRegistry",
+      "s": "Colonne « Brûle »",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/block/ModBlocks.java",
+      "sections": [
+        "fire"
+      ],
+      "role": "Dit au feu quels blocs peuvent brûler. Mêmes valeurs que le chêne : bûches 5/5, planches 5/20, feuilles 30/60.",
+      "uses": [
+        [
+          "flammable.add(bloc, a, b)",
+          "a = facilité à prendre feu, b = vitesse à laquelle le bloc se consume."
+        ]
+      ],
+      "review": {
+        "verdict": "ok",
+        "good": [
+          "Mêmes valeurs que le chêne de Minecraft"
+        ],
+        "watch": []
+      }
+    },
+    "tabs": {
+      "t": "ItemGroupEvents",
+      "s": "Colonne « Onglet »",
+      "path": "src/main/java/fr/commandbrine/wildgenes/wildgenes/block/ModBlocks.java",
+      "sections": [
+        "tabs"
+      ],
+      "role": "Range les blocs dans les onglets Construction et Nature du mode créatif, juste après les blocs de cerisier.",
+      "uses": [
+        [
+          "ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS)",
+          "Outil de Fabric : ajoute des objets dans un onglet du mode créatif."
+        ],
+        [
+          "entries.addAfter(Items.CHERRY_BUTTON, …)",
+          "Les range juste après un objet existant."
+        ]
+      ]
+    }
+  }
+}

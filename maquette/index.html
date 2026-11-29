@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecteur de code - maquette</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stage" id="stage">
+    <svg id="diagram" role="img" aria-label="Schéma des blocs du projet">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <g id="world">
+        <g id="zones"></g>
+        <g id="edges" class="edges"></g>
+        <g id="nodes"></g>
+      </g>
+    </svg>
+  </div>
+
+  <nav class="float bar" id="crumbs" aria-label="Chemin"></nav>
+
+  <aside class="float tree" id="tree" aria-label="Tous les fichiers du projet"></aside>
+
+  <div class="float tools">
+    <span class="legend"><i class="dot ok"></i>Relu</span>
+    <span class="legend"><i class="dot warn"></i>Modifié, à relire</span>
+    <span class="legend"><i class="dot bad"></i>Problème</span>
+    <strong id="count"></strong>
+  </div>
+
+  <aside class="float panel" id="panel" hidden></aside>
+  <section class="float code" id="code" hidden></section>
+
+  <div class="float zoom">
+    <button type="button" id="zout" aria-label="Dézoomer">−</button>
+    <span id="zpct">100%</span>
+    <button type="button" id="zin" aria-label="Zoomer">+</button>
+    <button type="button" id="zfit">Ajuster</button>
+  </div>
+
+  <div class="float key" id="key"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

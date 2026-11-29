@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "wildgenes:block/desert_oak_leaves"
+  }
+}

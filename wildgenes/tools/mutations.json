@@ -1,0 +1,6 @@
+{
+  "minecraft_version": "1.21.1",
+  "mutations": [
+    { "nom": "desert_oak", "arbre": "oak", "biome": "desert" }
+  ]
+}

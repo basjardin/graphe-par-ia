@@ -1,0 +1,73 @@
+{
+  "title": "Fichiers produits",
+  "zones": [
+    {
+      "x": 0,
+      "y": 0,
+      "w": 720,
+      "h": 220,
+      "label": "src/main/generated : écrit par runDatagen, ne pas modifier à la main"
+    }
+  ],
+  "nodes": {
+    "models": {
+      "x": 20,
+      "y": 40,
+      "t": "Apparence",
+      "path": "src/main/generated/assets/wildgenes/models",
+      "role": "Comment chaque bloc et objet est dessiné : 50 modèles (models/) et 14 états (blockstates/).",
+      "files": [
+        "src/main/generated/assets/wildgenes/blockstates"
+      ]
+    },
+    "lang": {
+      "x": 205,
+      "y": 40,
+      "t": "Noms",
+      "path": "src/main/generated/assets/wildgenes/lang",
+      "role": "Les noms des blocs en français et en anglais."
+    },
+    "loot": {
+      "x": 390,
+      "y": 40,
+      "t": "Butin",
+      "path": "src/main/generated/data/wildgenes/loot_table",
+      "role": "Ce que chaque bloc donne quand on le casse : 14 tables."
+    },
+    "recipe": {
+      "x": 575,
+      "y": 40,
+      "t": "Recettes",
+      "path": "src/main/generated/data/wildgenes/recipe",
+      "role": "Les 11 recettes d'artisanat, et les 11 succès (advancement/) qui les débloquent dans le livre de recettes.",
+      "files": [
+        "src/main/generated/data/wildgenes/advancement"
+      ]
+    },
+    "tags": {
+      "x": 20,
+      "y": 140,
+      "t": "Catégories",
+      "path": "src/main/generated/data/minecraft/tags",
+      "role": "Les listes qui rangent les blocs et objets (planches, bûches, portes…) : 23 listes de Minecraft + 1 propre au mod.",
+      "files": [
+        "src/main/generated/data/wildgenes/tags"
+      ]
+    },
+    "world": {
+      "x": 205,
+      "y": 140,
+      "t": "Arbre du monde",
+      "path": "src/main/generated/data/wildgenes/worldgen",
+      "role": "Le plan de l'arbre, tel que le jeu le lit."
+    },
+    "cache": {
+      "x": 390,
+      "y": 140,
+      "t": "Cache",
+      "path": "src/main/generated/.cache",
+      "role": "Fichiers internes de Fabric pour savoir ce qui a changé entre deux runDatagen. Le jeu ne les lit pas. À ignorer."
+    }
+  },
+  "edges": []
+}
