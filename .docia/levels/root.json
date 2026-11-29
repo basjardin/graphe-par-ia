@@ -1,71 +1,171 @@
 {
-  "title": "Vue d'ensemble",
+  "title": "doc ia : extension VS Code",
   "layout": "graph",
+  "zones": [
+    {
+      "label": "① Dans VS Code",
+      "nodes": [
+        "entry",
+        "ui",
+        "webview"
+      ]
+    },
+    {
+      "label": "② Le projet ouvert",
+      "nodes": [
+        "project",
+        "core"
+      ]
+    },
+    {
+      "label": "③ L'IA",
+      "nodes": [
+        "carte",
+        "agent",
+        "cli",
+        "templates"
+      ]
+    },
+    {
+      "label": "④ Vérifier et essayer",
+      "nodes": [
+        "scripts",
+        "config",
+        "exemples",
+        "docs"
+      ]
+    }
+  ],
   "nodes": {
-    "tools": {
-      "t": "Outils",
-      "s": "tools/",
-      "path": "tools/",
-      "child": "tools",
-      "role": "La commande docia : prépare un projet, fait construire sa carte, ouvre l'app, vérifie le travail."
+    "entry": {
+      "t": "Démarrage",
+      "path": "extension/src/extension.ts",
+      "role": "Branche tout au lancement : projet, surveillance, panneau, liste « À relire », commandes."
     },
-    "app": {
-      "t": "Lecteur",
-      "s": "app/",
-      "path": "app/",
-      "child": "app",
-      "role": "L'app web locale : un serveur Python et une page qui montrent la carte et le code, en direct."
+    "ui": {
+      "t": "Écrans VS Code",
+      "path": "extension/src/ui/",
+      "role": "Panneau Schéma, pastilles dans l'explorateur, liste « À relire », ouverture du code d'un bloc."
     },
-    "tests": {
-      "t": "Tests",
-      "s": "tests/",
-      "path": "tests/",
-      "child": "tests",
-      "role": "Vérifient que les règles, les mises en page et l'outil marchent toujours."
+    "webview": {
+      "t": "Schéma",
+      "path": "extension/webview/",
+      "role": "Ce qu'on voit dans le panneau : blocs, flèches, zones placés par ELK, détail du bloc choisi."
     },
-    "docs": {
-      "t": "Documentation",
-      "s": "docs/",
-      "path": "docs/",
-      "role": "Explique le format des fichiers .docia, que l'app et les outils lisent."
+    "project": {
+      "t": "Projet ouvert",
+      "path": "extension/src/project/",
+      "role": "Lit la carte .docia sur le disque, surveille les fichiers, marque « à relire » ce qui change hors de l'éditeur."
+    },
+    "core": {
+      "t": "Règles",
+      "path": "extension/src/core/",
+      "role": "Format de la carte, validation, états de relecture, quel fichier va dans quel bloc. Sans écran, testé seul."
+    },
+    "carte": {
+      "t": "Création par IA",
+      "path": "extension/src/carte/",
+      "role": "Lance Claude Code pour écrire la carte, vérifie qu'elle couvre tout, relance si besoin (3 tours max)."
+    },
+    "agent": {
+      "t": "Agent sur un bloc",
+      "path": "extension/src/agent/",
+      "role": "« Demander à l'agent » : prépare la demande avec le contexte du bloc et ouvre Claude Code dans un terminal."
+    },
+    "cli": {
+      "t": "Vérif pour l'IA",
+      "path": "extension/src/cli/",
+      "role": "Petite commande que l'IA lance pour savoir si la carte est correcte et complète."
+    },
+    "templates": {
+      "t": "Consignes IA",
+      "path": "extension/templates/",
+      "role": "Textes donnés à Claude : format de la carte, comment la construire, règles pour un projet suivi."
+    },
+    "scripts": {
+      "t": "Outils de dév",
+      "path": "extension/scripts/",
+      "role": "Compilation, vérif complète, captures du schéma dans Chrome, scénario dans un vrai VS Code."
+    },
+    "config": {
+      "t": "Réglages",
+      "path": "extension/package.json",
+      "files": [
+        "extension/README.md",
+        "extension/tsconfig.json",
+        "extension/vitest.config.mts",
+        "extension/.oxlintrc.json",
+        "extension/.vscodeignore",
+        "extension/.gitignore",
+        "extension/.vscode/"
+      ],
+      "role": "Nom, commandes et menus de l'extension, règles TypeScript strictes, dépendances."
     },
     "exemples": {
-      "t": "Exemple",
-      "s": "exemples/",
+      "t": "Projet exemple",
+      "s": "exemples/wildgenes",
       "path": "exemples/",
-      "role": "Copie figée d'un vrai projet (mod Minecraft) avec sa carte, utilisée pour les tests."
+      "role": "Copie figée d'un mod Minecraft avec sa carte : sert aux tests et aux captures."
     },
-    "depot": {
-      "t": "Réglages du dépôt",
-      "s": "package.json…",
-      "files": ["package.json", ".gitignore", ".gitattributes"],
-      "role": "Nom du paquet et commande docia, fichiers que git ignore, fins de ligne."
-    },
-    "claude": {
-      "t": "Claude Code",
-      "state": "ext",
-      "role": "L'IA qui code le projet et construit la carte ; son hook prévient l'outil à chaque fichier modifié.",
-      "sends": "Fichiers modifiés (hook)",
-      "gets": "Consignes et commande /docia-carte"
-    },
-    "navigateur": {
-      "t": "Navigateur",
-      "state": "ext",
-      "role": "Fenêtre Chrome où la page s'affiche pour l'humain qui relit.",
-      "sends": "Clics, « Marquer relu »",
-      "gets": "Page et données du projet"
+    "docs": {
+      "t": "Maquette",
+      "s": "docs/maquette (archive)",
+      "path": "docs/",
+      "role": "Toute première maquette, gardée en archive. Ne pas modifier."
     }
   },
-  "zones": [
-    { "label": "Préparer et lancer", "nodes": ["claude", "tools"] },
-    { "label": "Lire le projet", "nodes": ["app", "navigateur"] },
-    { "label": "Garder l'outil juste", "nodes": ["tests", "docs", "exemples", "depot"] }
-  ],
   "links": [
-    { "from": "claude", "to": "tools", "text": "appelle", "how": "À chaque fichier modifié, le hook lance « docia hook » pour marquer les blocs à relire." },
-    { "from": "tools", "to": "app", "text": "lance", "how": "« docia open » démarre server.py sur un port libre." },
-    { "from": "app", "to": "navigateur", "text": "s'affiche dans", "how": "Le serveur local envoie la page et les données en HTTP." },
-    { "from": "tests", "to": "exemples", "text": "lit", "how": "Les tests chargent la carte de l'exemple (ou une copie temporaire)." },
-    { "from": "tests", "to": "docs", "text": "suit", "how": "Le format testé est celui décrit dans format-docia.md." }
+    {
+      "from": "entry",
+      "to": "ui",
+      "text": "ouvre"
+    },
+    {
+      "from": "ui",
+      "to": "webview",
+      "text": "envoie le projet",
+      "how": "Messages typés (core/messages.ts) : l'extension envoie la carte, le panneau renvoie les clics."
+    },
+    {
+      "from": "entry",
+      "to": "project",
+      "text": "surveille"
+    },
+    {
+      "from": "project",
+      "to": "core",
+      "text": "valide"
+    },
+    {
+      "from": "entry",
+      "to": "carte",
+      "text": "« Créer le schéma »"
+    },
+    {
+      "from": "entry",
+      "to": "agent",
+      "text": "« Demander à l'agent »"
+    },
+    {
+      "from": "carte",
+      "to": "templates",
+      "text": "lit"
+    },
+    {
+      "from": "carte",
+      "to": "cli",
+      "text": "fait vérifier",
+      "how": "Claude lance node dist/check.js ; l'extension revérifie après chaque tour."
+    },
+    {
+      "from": "scripts",
+      "to": "webview",
+      "text": "capture"
+    },
+    {
+      "from": "scripts",
+      "to": "exemples",
+      "text": "teste sur"
+    }
   ]
 }

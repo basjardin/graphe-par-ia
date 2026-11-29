@@ -1,7 +1,3 @@
-# Python
-__pycache__/
-*.pyc
-
 # Réglages locaux Claude / caches
 .claude/settings.local.json
 .impeccable/hook.cache.json
@@ -16,18 +12,8 @@ exemples/*/run/
 .DS_Store
 Thumbs.db
 
-# Captures de tools/shots.mjs
-shots/
-
-# États de relecture et journal de construction de la carte (changent tout le temps)
+# Relecture et demande à l'agent (changent tout le temps)
 .docia/review.json
+.docia/demande.md
 .docia/carte.log
 .docia/carte.lock
-
-# Front React : dépendances et version compilée
-web/node_modules/
-web/dist/
-
-# Front React : dépendances et version compilée
-web/node_modules/
-web/dist/

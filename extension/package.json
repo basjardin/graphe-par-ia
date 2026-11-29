@@ -1,0 +1,149 @@
+{
+  "name": "docia",
+  "displayName": "Doc IA",
+  "description": "Une IA dessine le fonctionnement du projet ; on suit et on relit ce qu'elle change.",
+  "version": "0.0.1",
+  "private": true,
+  "publisher": "docia",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "docia.openSchema",
+        "title": "Ouvrir le schéma",
+        "category": "Doc IA",
+        "icon": "$(type-hierarchy)"
+      },
+      {
+        "command": "docia.createMap",
+        "title": "Créer le schéma (IA)",
+        "category": "Doc IA"
+      },
+      {
+        "command": "docia.askAgent",
+        "title": "Demander à l'agent…",
+        "category": "Doc IA"
+      },
+      {
+        "command": "docia.markRead",
+        "title": "Marquer relu",
+        "category": "Doc IA",
+        "icon": "$(check)"
+      },
+      {
+        "command": "docia.openCode",
+        "title": "Voir le code",
+        "category": "Doc IA"
+      },
+      {
+        "command": "docia.reveal",
+        "title": "Montrer sur le schéma",
+        "category": "Doc IA"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "docia.todo",
+          "name": "À relire (Doc IA)"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "docia.todo",
+        "contents": "Rien à relire.\n[Ouvrir le schéma](command:docia.openSchema)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "docia.askAgent",
+          "when": "false"
+        },
+        {
+          "command": "docia.markRead",
+          "when": "false"
+        },
+        {
+          "command": "docia.openCode",
+          "when": "false"
+        },
+        {
+          "command": "docia.reveal",
+          "when": "false"
+        }
+      ],
+      "webview/context": [
+        {
+          "command": "docia.openCode",
+          "when": "webviewId == 'docia.schema' && webviewSection == 'block'",
+          "group": "1_docia@1"
+        },
+        {
+          "command": "docia.askAgent",
+          "when": "webviewId == 'docia.schema' && webviewSection == 'block'",
+          "group": "1_docia@2"
+        },
+        {
+          "command": "docia.markRead",
+          "when": "webviewId == 'docia.schema' && webviewSection == 'block'",
+          "group": "1_docia@3"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "docia.openSchema",
+          "when": "view == 'docia.todo'",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "docia.markRead",
+          "when": "view == 'docia.todo'",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint -c .oxlintrc.json src webview scripts",
+    "test": "vitest run",
+    "check": "node scripts/check.mjs",
+    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository --skip-license -o docia.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "oxlint": "^1.95.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.12.1",
+    "elkjs": "^0.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "4.3"
+  },
+  "activationEvents": [
+    "workspaceContains:.docia/levels"
+  ],
+  "license": "UNLICENSED"
+}

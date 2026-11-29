@@ -1,0 +1,9 @@
+**
+!package.json
+!README.md
+!LICENSE.txt
+!dist/extension.js
+!dist/check.js
+!dist/webview.js
+!dist/webview.css
+!templates/**

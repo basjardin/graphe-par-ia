@@ -1,19 +1,17 @@
 {
-  "name": "doc ia (lecteur de code)",
+  "name": "doc ia",
   "root": "root",
   "ignore": [
     "CLAUDE.md",
-    "exemples/",
-    "docs/maquette/",
-    "shots/",
-    "node_modules/",
+    ".gitignore",
+    ".gitattributes",
+    ".claude/",
     ".impeccable/",
-    "package-lock.json",
-    "web/node_modules/",
-    "web/dist/",
-    "web/package-lock.json",
-    "web/public/",
-    "web/src/components/ui/"
-  ],
-  "groups": []
+    "extension/node_modules/",
+    "extension/dist/",
+    "extension/.vscode-test/",
+    "extension/shots/",
+    "extension/package-lock.json",
+    "extension/docia.vsix"
+  ]
 }

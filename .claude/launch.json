@@ -9,16 +9,6 @@
         "5173"
       ],
       "port": 5173
-    },
-    {
-      "name": "app",
-      "runtimeExecutable": "python",
-      "runtimeArgs": [
-        "app/server.py",
-        "exemples/wildgenes",
-        "5174"
-      ],
-      "port": 5174
     }
   ]
 }
