@@ -1,9 +1,9 @@
 // Textes de « docia map » et « docia todo » : la carte et les blocs à relire, lisibles par une IA ou un humain.
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { state } from '../../app/js/state.js';
-import { stateOf, hasChild } from '../../app/js/model.js';
-import { parseSections, nodeRanges } from '../../app/js/sections.js';
+import { state } from '../../core/state.js';
+import { stateOf, hasChild } from '../../core/model.js';
+import { parseSections, nodeRanges } from '../../core/sections.js';
 
 const LABEL = { ok: '', warn: '[à relire]', bad: '[problème]', ext: '(externe)' };
 

@@ -1,0 +1,40 @@
+{
+  "title": "index.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "isWide",
+    "layoutLevel"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "core/layout/index.js"
+    },
+    "isWide": {
+      "t": "isWide",
+      "s": "function isWide(lvl) { return ['file', 'drakon', 'table'].includes(lvl",
+      "sections": [
+        "isWide"
+      ],
+      "role": "Vues « détail d'un fichier » : blocs larges, lecture de haut en bas.",
+      "path": "core/layout/index.js"
+    },
+    "layoutLevel": {
+      "t": "layoutLevel",
+      "s": "function layoutLevel(lvl)",
+      "sections": [
+        "layoutLevel"
+      ],
+      "role": "Sans « layout », la vue garde les x/y écrits dans son JSON.",
+      "path": "core/layout/index.js"
+    }
+  }
+}

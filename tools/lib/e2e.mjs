@@ -21,11 +21,11 @@ export async function liveCheck() {
   const step = async (name, fn) => { try { await fn(); } catch (err) { problems.push(`${name} : ${err.message}`); } };
   try {
     await page.goto(server.url);
-    await waitFor(page, "document.querySelector('#nodes .node')");
+    await waitFor(page, "document.querySelector('[data-node]')");
 
     // 1. « Marquer relu » sur un groupe : enregistré dans review.json pour lui et ses blocs.
     await step('Marquer relu', async () => {
-      await click('#nodes .node[data-id="tree"]');
+      await click('[data-node="tree"]');
       await click('#panel [data-act="read"]');
       for (let i = 0; i < 40 && !loadReview(dir).nodes['tree:leaves']; i++) await sleep(50);
       const r = loadReview(dir).nodes;
@@ -44,12 +44,12 @@ export async function liveCheck() {
     // 3. Bloc marqué « à relire » par l'outil (comme le hook) : il passe en orange.
     await step('Direct : à relire', async () => {
       setStates(dir, { 'root:main': 'warn' }, 'test');
-      await waitFor(page, "document.querySelector('#nodes .node[data-id=\"main\"]').classList.contains('warn')", 5000);
+      await waitFor(page, "document.querySelector('[data-node=\"main\"]').dataset.state === 'warn'", 5000);
     });
 
     // 4. Code ouvert puis modifié sur le disque : le lecteur montre la nouvelle ligne.
     await step('Direct : code', async () => {
-      await click('#nodes .node[data-id="main"]');
+      await click('[data-node="main"]');
       await click('#panel [data-act="code"]');
       await waitFor(page, "document.querySelector('#code .ln')");
       const before = await page.eval("document.querySelectorAll('#code .ln').length");
@@ -59,14 +59,12 @@ export async function liveCheck() {
 
     // 5. Vue d'un fichier : bouton « Code » = le code en grand ; « Organigramme » = retour au schéma.
     await step('Bouton Organigramme / Code', async () => {
-      await page.eval("document.querySelector('#code [data-act=\"cclose\"]')?.click()");
-      await page.eval("document.querySelector('#nodes .node[data-id=\"mix\"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))");
-      await page.eval("document.querySelector('#nodes .node[data-id=\"mix\"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))");
-      await waitFor(page, "!document.getElementById('mode').hidden");
+      await page.eval("document.querySelector('[data-node=\"mix\"]').dispatchEvent(new MouseEvent('dblclick', { bubbles: true }))");
+      await waitFor(page, "document.getElementById('mode')");
       await click('#mode [data-mode="code"]');
-      await waitFor(page, "document.querySelector('#code.full .ln') && !document.getElementById('code').hidden");
+      await waitFor(page, "document.querySelector('#code .ln')");
       await click('#mode [data-mode="chart"]');
-      await waitFor(page, "document.getElementById('code').hidden");
+      await waitFor(page, "!document.getElementById('code')");
     });
 
     for (const e of page.errors) problems.push('erreur JS : ' + e);

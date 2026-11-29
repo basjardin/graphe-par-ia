@@ -1,0 +1,30 @@
+{
+  "title": "file.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "layoutFile"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "core/layout/file.js"
+    },
+    "layoutFile": {
+      "t": "layoutFile",
+      "s": "function layoutFile(lvl)",
+      "sections": [
+        "layoutFile"
+      ],
+      "role": "Place les blocs en liste et les noms utilisés plusieurs fois à droite.",
+      "path": "core/layout/file.js"
+    }
+  }
+}

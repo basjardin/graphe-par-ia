@@ -1,7 +1,7 @@
 // Tests des règles de blocs : type, état, relecture.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { kindOf, stateOf, markRead, countTodo, hasChild } from '../app/js/model.js';
+import { kindOf, stateOf, markRead, countTodo, hasChild } from '../core/model.js';
 import { setLevels, level } from './helpers.mjs';
 
 // [[t1]]

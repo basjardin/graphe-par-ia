@@ -1,7 +1,7 @@
 // Tests des mises en page : chaque vue du projet exemple + cas construits.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { layoutLevel } from '../app/js/layout/index.js';
+import { layoutLevel } from '../core/layout/index.js';
 import { loadProject, EXAMPLE } from '../tools/lib/project.mjs';
 
 const data = loadProject(EXAMPLE);

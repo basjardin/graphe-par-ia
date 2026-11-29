@@ -1,0 +1,30 @@
+{
+  "title": "api.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "call",
+    "loadText"
+  ],
+  "nodes": {
+    "call": {
+      "t": "call",
+      "s": "async function call(path, body)",
+      "sections": [
+        "call"
+      ],
+      "role": "Envoie la requête au serveur ; sans projet ouvert, renvoie « home » ; message clair en cas d'erreur.",
+      "path": "web/src/lib/api.js"
+    },
+    "loadText": {
+      "t": "loadText",
+      "s": "export async function loadText(path)",
+      "sections": [
+        "loadText"
+      ],
+      "role": "Lit le texte d'un fichier du projet.",
+      "path": "web/src/lib/api.js"
+    }
+  }
+}

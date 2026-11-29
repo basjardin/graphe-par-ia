@@ -1,0 +1,90 @@
+{
+  "title": "web : la page React",
+  "layout": "graph",
+  "nodes": {
+    "start": {
+      "t": "Démarrage",
+      "s": "main.jsx, App.jsx…",
+      "files": [
+        "web/index.html",
+        "web/vite.config.js",
+        "web/src/main.jsx",
+        "web/src/App.jsx",
+        "web/src/"
+      ],
+      "role": "Page de départ, réglages de compilation (Vite), thème clair/sombre ; choisit entre l'accueil et l'espace de travail.",
+      "child": "web-start"
+    },
+    "lib": {
+      "t": "Données",
+      "s": "src/lib/",
+      "path": "web/src/lib/",
+      "child": "web-lib",
+      "role": "Charge le projet depuis le serveur, l'écoute en direct, et le prépare pour l'affichage."
+    },
+    "components": {
+      "t": "Écran",
+      "s": "src/components/",
+      "path": "web/src/components/",
+      "child": "web-components",
+      "role": "Les zones de l'écran façon VS Code : explorateur, onglets, détails, code, accueil."
+    },
+    "graph": {
+      "t": "Schéma",
+      "s": "src/graph/",
+      "path": "web/src/graph/",
+      "child": "web-graph",
+      "role": "Dessine l'organigramme : mise en page ELK, blocs, flèches, zoom et déplacement."
+    },
+    "core": {
+      "t": "Règles (core)",
+      "s": "core/",
+      "path": "core/",
+      "child": "core",
+      "role": "Règles pures partagées : format, mises en page, relecture."
+    }
+  },
+  "zones": [
+    {
+      "label": "Données",
+      "nodes": [
+        "lib",
+        "core"
+      ]
+    },
+    {
+      "label": "Affichage",
+      "nodes": [
+        "start",
+        "components",
+        "graph"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "start",
+      "to": "components",
+      "text": "affiche",
+      "how": "App.jsx montre l'accueil ou l'espace de travail du projet."
+    },
+    {
+      "from": "components",
+      "to": "graph",
+      "text": "contient",
+      "how": "L'onglet Organigramme de l'espace de travail montre le schéma."
+    },
+    {
+      "from": "lib",
+      "to": "components",
+      "text": "fournit",
+      "how": "useProject donne le projet prêt (blocs, états, fichiers) aux écrans."
+    },
+    {
+      "from": "lib",
+      "to": "core",
+      "text": "utilise",
+      "how": "Le projet est validé, mis en page et relu avec les règles de core/."
+    }
+  ]
+}

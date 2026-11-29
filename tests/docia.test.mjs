@@ -9,8 +9,8 @@ import { prepare } from '../tools/lib/checks.mjs';
 import { linesOf, blocksFor, relPath } from '../tools/lib/touched.mjs';
 import { setStates, loadReview, findProject } from '../tools/lib/review.mjs';
 import { startServer } from '../tools/lib/serve.mjs';
-import { state } from '../app/js/state.js';
-import { stateOf } from '../app/js/model.js';
+import { state } from '../core/state.js';
+import { stateOf } from '../core/model.js';
 
 const WG = EXAMPLE;
 const MIXIN = 'src/main/java/fr/commandbrine/wildgenes/wildgenes/mixin/SaplingBlockMixin.java';

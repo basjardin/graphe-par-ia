@@ -11,7 +11,7 @@ import { liveCheck } from './lib/e2e.mjs';
 import { homeCheck } from './lib/e2e-home.mjs';
 
 const MAX_LINES = 250;
-const CODE_DIRS = ['app', 'tools', 'tests'];
+const CODE_DIRS = ['app', 'core', 'tools', 'tests', 'web/src'];
 const failures = [];
 // [[step]]
 const step = (name, problems) => {
@@ -30,7 +30,7 @@ function walk(dir) {
   });
 }
 const tooLong = CODE_DIRS.flatMap(d => walk(join(ROOT, d)))
-  .filter(f => /\.(js|mjs|py|css|html)$/.test(f))
+  .filter(f => /\.(js|jsx|mjs|py|css|html)$/.test(f) && !f.includes('components/ui'))
   .map(f => [relative(ROOT, f).replace(/\\/g, '/'), readFileSync(f, 'utf8').split('\n').length])
   .filter(([, n]) => n > MAX_LINES)
   .map(([f, n]) => `${f} : ${n} lignes (max ${MAX_LINES}, à découper)`);
@@ -50,6 +50,10 @@ for (const w of warnings) console.log('    attention : ' + w);
 // 3 bis. La carte de ce projet-ci (doc ia) reste correcte et complète : elle montre à l'humain ce que l'IA change.
 const self = checkProject(ROOT);
 step('Carte .docia de doc ia complète', [...self.errors, ...self.advice]);
+
+// 3 ter. Le front React compile (web/dist = ce que le serveur envoie et ce que Chrome teste ci-dessous).
+const build = spawnSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', 'build'], { cwd: join(ROOT, 'web'), encoding: 'utf8', shell: process.platform === 'win32' });
+step('Compilation du front React (web/)', build.status === 0 ? [] : [(build.stdout + build.stderr).split(/\r?\n/).filter(l => /rror/.test(l)).slice(0, 10)]);
 
 // 4. Rendu de chaque vue dans Chrome.
 // 5. Bout-en-bout sur une copie : « Marquer relu » enregistré, rechargement en direct.

@@ -6,7 +6,8 @@ import os
 import socketserver
 import urllib.parse
 
-APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Front React compilé (npm run build dans web/).
+APP = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "web", "dist")
 
 # Windows peut donner un mauvais type aux .js : les modules ES refusent alors de charger.
 mimetypes.add_type("text/javascript", ".js")

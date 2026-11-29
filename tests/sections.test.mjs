@@ -1,7 +1,7 @@
 // Tests de lecture du code : sections [[id]], lignes d'un bloc, coloration.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseSections, nodeRanges, highlight, fixMojibake } from '../app/js/sections.js';
+import { parseSections, nodeRanges, highlight, fixMojibake } from '../core/sections.js';
 
 const JAVA = `package a;
 import x.Y;

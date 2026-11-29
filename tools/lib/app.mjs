@@ -5,7 +5,7 @@ import { createServer } from 'node:net';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { findChrome } from '../browser.mjs';
-import { python, ROOT } from './project.mjs';
+import { python, ROOT, ensureFront } from './project.mjs';
 
 export const HOME = process.env.DOCIA_HOME || join(homedir(), '.docia');
 const STATE = join(HOME, 'app.json');
@@ -56,6 +56,7 @@ export async function runApp(projectDir = null) {
 
   // Serveur sans projet (accueil), ou sur le projet demandé.
   const port = await firstFreePort(5174);
+  ensureFront();
   const args = [join(ROOT, 'app', 'server.py'), ...(projectDir ? [projectDir] : []), String(port)];
   const server = spawn(python(), args, { stdio: 'ignore', windowsHide: true });
   const stop = () => { try { server.kill(); } catch { /* déjà arrêté */ } };

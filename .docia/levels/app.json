@@ -16,26 +16,19 @@
       "child": "backend",
       "role": "Le serveur Python : web, projet, relecture, accueil, direct."
     },
-    "index": {
-      "t": "Page HTML",
-      "s": "index.html",
-      "path": "app/index.html",
-      "role": "La page unique de l'app : zones du schéma, liste, panneau, lecteur de code, accueil.",
-      "child": "d-app-index"
+    "web": {
+      "t": "Page (React)",
+      "s": "web/",
+      "path": "web/",
+      "child": "web",
+      "role": "Le front React : explorateur, schéma ELK et détails façon VS Code, compilé dans web/dist que le serveur envoie."
     },
-    "js": {
-      "t": "Page",
-      "s": "js/",
-      "path": "app/js/",
-      "child": "js",
-      "role": "Le code de la page : démarrage, actions, règles et dessin."
-    },
-    "css": {
-      "t": "Styles",
-      "s": "css/",
-      "path": "app/css/",
-      "child": "css",
-      "role": "L'apparence de la page : couleurs, schéma, code, accueil."
+    "core": {
+      "t": "Règles (core)",
+      "s": "core/",
+      "path": "core/",
+      "child": "core",
+      "role": "Les règles pures partagées : format, mises en page, relecture, couverture. Sans écran, donc testables."
     }
   },
   "zones": [
@@ -49,9 +42,8 @@
     {
       "label": "Côté page (navigateur)",
       "nodes": [
-        "index",
-        "js",
-        "css"
+        "web",
+        "core"
       ]
     }
   ],
@@ -63,15 +55,16 @@
       "how": "server.py crée la session et branche les routes des modules de backend/."
     },
     {
-      "from": "index",
-      "to": "js",
-      "text": "charge",
-      "how": "index.html charge js/main.js comme module."
+      "from": "backend",
+      "to": "web",
+      "text": "envoie",
+      "how": "Le serveur envoie web/dist (page compilée) et les données du projet en JSON."
     },
     {
-      "from": "index",
-      "to": "css",
-      "text": "charge"
+      "from": "web",
+      "to": "core",
+      "text": "utilise",
+      "how": "La page importe les règles de core/ (alias @core) : validation, mise en page, relecture."
     }
   ]
 }

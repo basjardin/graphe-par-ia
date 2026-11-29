@@ -1,55 +1,55 @@
 {
-  "title": "app/js/layout : les mises en page",
+  "title": "core/layout : les mises en page",
   "layout": "graph",
   "nodes": {
     "index": {
       "t": "Choix",
       "s": "index.js",
-      "path": "app/js/layout/index.js",
+      "path": "core/layout/index.js",
       "role": "Choisit la mise en page d'une vue selon son champ « layout ».",
-      "child": "d-app-js-layout-index"
+      "child": "d-core-layout-index"
     },
     "graph": {
       "t": "Graphe auto",
       "s": "graph.js",
-      "path": "app/js/layout/graph.js",
+      "path": "core/layout/graph.js",
       "role": "Place toute seule la vue d'ensemble à partir des liens et des zones.",
-      "child": "d-app-js-layout-graph"
+      "child": "d-core-layout-graph"
     },
     "file": {
       "t": "Liste",
       "s": "file.js",
-      "path": "app/js/layout/file.js",
+      "path": "core/layout/file.js",
       "role": "Mise en page « file » : les parties d'un fichier en liste, de haut en bas.",
-      "child": "d-app-js-layout-file"
+      "child": "d-core-layout-file"
     },
     "drakon": {
       "t": "Déroulé",
       "s": "drakon.js",
-      "path": "app/js/layout/drakon.js",
+      "path": "core/layout/drakon.js",
       "role": "Mise en page « drakon » : déroulé avec conditions oui / non.",
-      "child": "d-app-js-layout-drakon"
+      "child": "d-core-layout-drakon"
     },
     "table": {
       "t": "Tableau",
       "s": "table.js",
-      "path": "app/js/layout/table.js",
+      "path": "core/layout/table.js",
       "role": "Mise en page « table » : une ligne par élément déclaré.",
-      "child": "d-app-js-layout-table"
+      "child": "d-core-layout-table"
     },
     "sides": {
       "t": "Colonne droite",
       "s": "sides.js",
-      "path": "app/js/layout/sides.js",
+      "path": "core/layout/sides.js",
       "role": "Place les blocs « utilisés plusieurs fois » à droite des mises en page de fichier.",
-      "child": "d-app-js-layout-sides"
+      "child": "d-core-layout-sides"
     },
     "labels": {
       "t": "Textes de flèches",
       "s": "labels.js",
-      "path": "app/js/layout/labels.js",
+      "path": "core/layout/labels.js",
       "role": "Place les textes et pastilles des flèches hors des blocs, et écarte les flèches qui se superposent.",
-      "child": "d-app-js-layout-labels"
+      "child": "d-core-layout-labels"
     }
   },
   "zones": [

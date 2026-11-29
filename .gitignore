@@ -23,3 +23,11 @@ shots/
 .docia/review.json
 .docia/carte.log
 .docia/carte.lock
+
+# Front React : dépendances et version compilée
+web/node_modules/
+web/dist/
+
+# Front React : dépendances et version compilée
+web/node_modules/
+web/dist/

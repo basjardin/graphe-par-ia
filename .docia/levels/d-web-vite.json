@@ -1,0 +1,20 @@
+{
+  "title": "vite.config.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "config"
+  ],
+  "nodes": {
+    "config": {
+      "t": "Réglages Vite",
+      "s": "defineConfig({...})",
+      "sections": [
+        "config"
+      ],
+      "role": "Active React et Tailwind, donne les raccourcis « @ » et « @core », et renvoie les appels /api, /code, /list vers le serveur Python.",
+      "path": "web/vite.config.js"
+    }
+  }
+}

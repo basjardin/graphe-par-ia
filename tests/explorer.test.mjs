@@ -1,7 +1,7 @@
 // Tests de l'explorateur de fichiers : arbre, ordre, stats, dossiers parents.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildTree, sortedChildren, dirStats, ancestors } from '../app/js/explorer.js';
+import { buildTree, sortedChildren, dirStats, ancestors } from '../core/explorer.js';
 
 const FILES = [{ p: 'src/b.js', n: 10 }, { p: 'src/a/x.js', n: 5 }, { p: 'README.md', n: 2 }, { p: 'src/A.js', n: 1 }];
 

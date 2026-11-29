@@ -1,0 +1,30 @@
+{
+  "title": "Home.jsx",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "ProjectCard",
+    "Home"
+  ],
+  "nodes": {
+    "ProjectCard": {
+      "t": "ProjectCard",
+      "s": "function ProjectCard(...)",
+      "sections": [
+        "ProjectCard"
+      ],
+      "role": "Une ligne de projet récent : Ouvrir, Créer / Refaire la carte, Retirer.",
+      "path": "web/src/components/Home.jsx"
+    },
+    "Home": {
+      "t": "Home",
+      "s": "export function Home({ onOpened })",
+      "sections": [
+        "Home"
+      ],
+      "role": "Accueil : choisir un dossier, créer la carte, liste des projets récents mise à jour toutes les 3 secondes.",
+      "path": "web/src/components/Home.jsx"
+    }
+  }
+}

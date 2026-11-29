@@ -8,7 +8,12 @@
     "shots/",
     "node_modules/",
     ".impeccable/",
-    "package-lock.json"
+    "package-lock.json",
+    "web/node_modules/",
+    "web/dist/",
+    "web/package-lock.json",
+    "web/public/",
+    "web/src/components/ui/"
   ],
   "groups": []
 }

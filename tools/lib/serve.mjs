@@ -4,7 +4,7 @@ import { createServer } from 'node:net';
 import { join } from 'node:path';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { python, ROOT } from './project.mjs';
+import { python, ROOT, ensureFront } from './project.mjs';
 
 // [[freePort]]
 // Demande un port libre au système.
@@ -21,6 +21,7 @@ function freePort() {
 // Renvoie { url, stop() } une fois que /api/project répond.
 // projectDir null : serveur sans projet (accueil). env : variables en plus (ex. DOCIA_HOME de test).
 export async function startServer(projectDir, args = [], env = {}) {
+  ensureFront();
   const port = await freePort();
   const proc = spawn(python(), [join(ROOT, 'app', 'server.py'), ...(projectDir ? [projectDir] : []), String(port), ...args],
     { stdio: 'ignore', env: { ...process.env, DOCIA_HOME: mkdtempSync(join(tmpdir(), 'docia-home-')), ...env } });

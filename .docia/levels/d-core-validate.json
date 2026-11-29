@@ -1,0 +1,100 @@
+{
+  "title": "validate.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "validateConfig",
+    "validateNode",
+    "checkIds",
+    "validateLayout",
+    "validateGraph",
+    "validateEdgesZones",
+    "validateLevel",
+    "validateProject",
+    "findCycles"
+  ],
+  "nodes": {
+    "validateConfig": {
+      "t": "validateConfig",
+      "s": "function validateConfig(cfg)",
+      "sections": [
+        "validateConfig"
+      ],
+      "role": "Réglages du projet.",
+      "path": "core/validate.js"
+    },
+    "validateNode": {
+      "t": "validateNode",
+      "s": "function validateNode(id, n, lvl, levels, err)",
+      "sections": [
+        "validateNode"
+      ],
+      "role": "Un bloc : champs connus et liens vers d'autres blocs ou vues.",
+      "path": "core/validate.js"
+    },
+    "checkIds": {
+      "t": "checkIds",
+      "s": "function checkIds(lvl, key, err, { min = 0 } = {})",
+      "sections": [
+        "checkIds"
+      ],
+      "role": "Liste d'ids qui doivent tous exister dans la vue.",
+      "path": "core/validate.js"
+    },
+    "validateLayout": {
+      "t": "validateLayout",
+      "s": "function validateLayout(lvl, err)",
+      "sections": [
+        "validateLayout"
+      ],
+      "role": "Champs propres à chaque mise en page.",
+      "path": "core/validate.js"
+    },
+    "validateGraph": {
+      "t": "validateGraph",
+      "s": "function validateGraph(lvl, err)",
+      "sections": [
+        "validateGraph"
+      ],
+      "role": "Vue « graph » : liens entre blocs et zones listant leurs blocs (aucune coordonnée).",
+      "path": "core/validate.js"
+    },
+    "validateEdgesZones": {
+      "t": "validateEdgesZones",
+      "s": "function validateEdgesZones(lvl, err)",
+      "sections": [
+        "validateEdgesZones"
+      ],
+      "role": "Flèches et zones d'une vue sans mise en page.",
+      "path": "core/validate.js"
+    },
+    "validateLevel": {
+      "t": "validateLevel",
+      "s": "function validateLevel(id, lvl, levels)",
+      "sections": [
+        "validateLevel"
+      ],
+      "role": "Une vue entière.",
+      "path": "core/validate.js"
+    },
+    "validateProject": {
+      "t": "validateProject",
+      "s": "function validateProject(cfg, levels)",
+      "sections": [
+        "validateProject"
+      ],
+      "role": "Tout le projet : réglages, chaque vue, vue de départ, boucles entre vues.",
+      "path": "core/validate.js"
+    },
+    "findCycles": {
+      "t": "findCycles",
+      "s": "function findCycles(levels)",
+      "sections": [
+        "findCycles"
+      ],
+      "role": "Liens « child » qui referment une boucle de vues (une vue qui s'ouvre elle-même, même indirectement).",
+      "path": "core/validate.js"
+    }
+  }
+}

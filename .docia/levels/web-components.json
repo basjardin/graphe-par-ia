@@ -1,0 +1,92 @@
+{
+  "title": "web/src/components : l'écran",
+  "layout": "graph",
+  "nodes": {
+    "workspace": {
+      "t": "Espace de travail",
+      "s": "Workspace.jsx",
+      "path": "web/src/components/Workspace.jsx",
+      "child": "d-web-Workspace",
+      "role": "Assemble l'écran : explorateur, onglets, détails ; garde la vue et la sélection."
+    },
+    "topbar": {
+      "t": "Barre du haut",
+      "s": "TopBar.jsx",
+      "path": "web/src/components/TopBar.jsx",
+      "child": "d-web-TopBar",
+      "role": "Retour aux projets, fil d'Ariane, légende et compteur à relire."
+    },
+    "explorer": {
+      "t": "Explorateur",
+      "s": "Explorer.jsx",
+      "path": "web/src/components/Explorer.jsx",
+      "child": "d-web-Explorer",
+      "role": "Arbre des fichiers à gauche, façon VS Code."
+    },
+    "details": {
+      "t": "Détails",
+      "s": "Details.jsx",
+      "path": "web/src/components/Details.jsx",
+      "child": "d-web-Details",
+      "role": "Panneau de droite : infos du bloc ou de la flèche choisis."
+    },
+    "code": {
+      "t": "Lecteur de code",
+      "s": "CodeView.jsx",
+      "path": "web/src/components/CodeView.jsx",
+      "child": "d-web-CodeView",
+      "role": "Montre le code d'un fichier avec les lignes du bloc surlignées."
+    },
+    "home": {
+      "t": "Accueil",
+      "s": "Home.jsx",
+      "path": "web/src/components/Home.jsx",
+      "child": "d-web-Home",
+      "role": "Projets récents, créer la carte, ouvrir un projet."
+    }
+  },
+  "zones": [
+    {
+      "label": "Espace de travail",
+      "nodes": [
+        "workspace",
+        "topbar",
+        "explorer",
+        "details",
+        "code"
+      ]
+    },
+    {
+      "label": "Page d'accueil",
+      "nodes": [
+        "home"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "workspace",
+      "to": "topbar",
+      "text": "contient",
+      "how": "Workspace passe la liste des vues ouvertes et réagit aux clics du fil d'Ariane."
+    },
+    {
+      "from": "workspace",
+      "to": "explorer",
+      "text": "contient",
+      "how": "Workspace donne les fichiers du bloc choisi ; l'explorateur renvoie le fichier cliqué."
+    },
+    {
+      "from": "workspace",
+      "to": "details",
+      "text": "contient",
+      "how": "Workspace donne le bloc ou la flèche choisis ; Details renvoie l'action demandée."
+    },
+    {
+      "from": "workspace",
+      "to": "code",
+      "text": "contient",
+      "how": "Un onglet par fichier ouvert ; Workspace donne le chemin et le bloc concerné."
+    }
+  ]
+}

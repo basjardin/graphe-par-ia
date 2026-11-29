@@ -1,0 +1,30 @@
+{
+  "title": "Canvas.jsx",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "FlowInner",
+    "Canvas"
+  ],
+  "nodes": {
+    "FlowInner": {
+      "t": "FlowInner",
+      "s": "function FlowInner(...)",
+      "sections": [
+        "FlowInner"
+      ],
+      "role": "Calcule la mise en page à chaque rechargement, recadre à chaque changement de vue, transmet clics et double-clics.",
+      "path": "web/src/graph/Canvas.jsx"
+    },
+    "Canvas": {
+      "t": "Canvas",
+      "s": "export function Canvas(props)",
+      "sections": [
+        "Canvas"
+      ],
+      "role": "Enveloppe le schéma dans le fournisseur React Flow.",
+      "path": "web/src/graph/Canvas.jsx"
+    }
+  }
+}

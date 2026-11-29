@@ -14,21 +14,19 @@ export async function renderCheck(projectDir) {
     for (const [lid, chain] of Object.entries(levelChains(projectDir))) {
       const before = page.errors.length;
       await page.goto(server.url);
-      await waitFor(page, "document.querySelector('#nodes .node')");
+      await waitFor(page, "document.querySelector('[data-node]')");
       await openLevel(page, chain);
       // La vue affichée doit être la bonne, sans bandeau d'erreur.
       const shown = await page.eval("document.querySelector('#crumbs .here')?.textContent");
-      const banner = await page.eval("document.getElementById('errors').hidden ? '' : document.getElementById('errors').textContent");
+      const banner = await page.eval("document.getElementById('errors')?.textContent || ''");
       if (banner) problems.push(`${lid} : bandeau d'erreur « ${banner} »`);
-      const nodes = await page.eval("[...document.querySelectorAll('#nodes .node')].map(g => g.dataset.id)");
+      const nodes = await page.eval("[...document.querySelectorAll('[data-node]')].map(g => g.dataset.node)");
       if (!nodes.length) problems.push(`${lid} : aucun bloc dessiné (titre affiché : ${shown})`);
       // Clic sur chaque bloc : le panneau doit s'ouvrir sans erreur.
       for (const id of nodes) {
-        await page.eval(`document.querySelector('#nodes .node[data-id="${id}"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
-        await page.eval("document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))");
+        await page.eval(`document.querySelector('[data-node="${id}"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
       }
       for (const e of page.errors.slice(before)) problems.push(`${lid} : erreur JS : ${e}`);
-      await new Promise(r => setTimeout(r, 450)); // évite qu'un clic compte comme double-clic à la vue suivante
     }
   } finally {
     await page.close();

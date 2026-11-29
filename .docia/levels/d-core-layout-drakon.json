@@ -1,0 +1,30 @@
+{
+  "title": "drakon.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "imports",
+    "layoutDrakon"
+  ],
+  "nodes": {
+    "imports": {
+      "t": "Modules utilisés",
+      "s": "import",
+      "sections": [
+        "imports"
+      ],
+      "role": "La liste des modules dont ce fichier a besoin.",
+      "path": "core/layout/drakon.js"
+    },
+    "layoutDrakon": {
+      "t": "layoutDrakon",
+      "s": "function layoutDrakon(lvl)",
+      "sections": [
+        "layoutDrakon"
+      ],
+      "role": "Place le déroulé, les « non » à droite et les flèches.",
+      "path": "core/layout/drakon.js"
+    }
+  }
+}

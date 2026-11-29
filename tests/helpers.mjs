@@ -1,6 +1,6 @@
 // Outils communs aux tests : remplir l'état partagé avec de petites vues.
-import { state } from '../app/js/state.js';
-import { linkParents } from '../app/js/files.js';
+import { state } from '../core/state.js';
+import { linkParents } from '../core/files.js';
 
 // [[setLevels]]
 // Met des vues dans l'état de l'app et calcule les liens parent -> enfant.

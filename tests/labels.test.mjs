@@ -1,7 +1,7 @@
 // Tests du placement des textes de flèches : jamais sur un bloc, flèches parallèles écartées.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spreadParallel, placeLabels } from '../app/js/layout/labels.js';
+import { spreadParallel, placeLabels } from '../core/layout/labels.js';
 
 const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 

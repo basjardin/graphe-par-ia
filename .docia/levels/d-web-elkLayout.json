@@ -1,0 +1,30 @@
+{
+  "title": "elkLayout.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "toElk",
+    "layoutGraphElk"
+  ],
+  "nodes": {
+    "toElk": {
+      "t": "toElk",
+      "s": "function toElk(lvl)",
+      "sections": [
+        "toElk"
+      ],
+      "role": "Transforme la vue en graphe pour ELK : zones, blocs, flèches avec leur texte.",
+      "path": "web/src/graph/elkLayout.js"
+    },
+    "layoutGraphElk": {
+      "t": "layoutGraphElk",
+      "s": "export async function layoutGraphElk(lvl)",
+      "sections": [
+        "layoutGraphElk"
+      ],
+      "role": "Lance ELK et rend les positions des blocs, des zones et le trajet des flèches.",
+      "path": "web/src/graph/elkLayout.js"
+    }
+  }
+}

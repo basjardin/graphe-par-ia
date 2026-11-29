@@ -1,0 +1,20 @@
+{
+  "title": "useProject.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "useProject"
+  ],
+  "nodes": {
+    "useProject": {
+      "t": "useProject",
+      "s": "export function useProject()",
+      "sections": [
+        "useProject"
+      ],
+      "role": "Charge le projet puis le recharge en direct à chaque changement signalé par le serveur.",
+      "path": "web/src/lib/useProject.js"
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "title": "core : les règles",
+  "layout": "graph",
+  "nodes": {
+    "state": {
+      "t": "État partagé",
+      "s": "state.js",
+      "path": "core/state.js",
+      "role": "Les données du projet et ce qui est affiché ou sélectionné, partagés par tous les modules.",
+      "child": "d-core-state"
+    },
+    "model": {
+      "t": "Règles des blocs",
+      "s": "model.js",
+      "path": "core/model.js",
+      "role": "Règles sur les blocs : type, état de relecture, taille.",
+      "child": "d-core-model"
+    },
+    "files": {
+      "t": "Fichiers",
+      "s": "files.js",
+      "path": "core/files.js",
+      "role": "Rattache chaque fichier du projet au bloc le plus précis de la carte.",
+      "child": "d-core-files"
+    },
+    "review": {
+      "t": "Relecture",
+      "s": "review.js",
+      "path": "core/review.js",
+      "role": "Applique aux blocs les états enregistrés dans review.json.",
+      "child": "d-core-review"
+    },
+    "sections": {
+      "t": "Lecture du code",
+      "s": "sections.js",
+      "path": "core/sections.js",
+      "role": "Repère les parties [[id]] du code, les lignes d'un bloc, et colore le code.",
+      "child": "d-core-sections"
+    },
+    "validate": {
+      "t": "Validateur",
+      "s": "validate.js",
+      "path": "core/validate.js",
+      "role": "Vérifie le format .docia et renvoie une liste d'erreurs lisibles.",
+      "child": "d-core-validate"
+    },
+    "advice": {
+      "t": "Couverture",
+      "s": "advice.js",
+      "path": "core/advice.js",
+      "role": "Vérifie que chaque fichier et chaque dossier est décrit sur la carte.",
+      "child": "d-core-advice"
+    },
+    "constants": {
+      "t": "Constantes",
+      "s": "constants.js",
+      "path": "core/constants.js",
+      "role": "Tailles, libellés et icônes partagés par toute la page.",
+      "child": "d-core-constants"
+    },
+    "util": {
+      "t": "Petits outils",
+      "s": "util.js",
+      "path": "core/util.js",
+      "role": "Petits outils : nom d'un fichier, dossier ou non, protection du texte HTML.",
+      "child": "d-core-util"
+    },
+    "layout": {
+      "t": "Mises en page",
+      "s": "layout/",
+      "path": "core/layout/",
+      "child": "layout",
+      "role": "Place les blocs de chaque vue : graphe automatique, liste, déroulé, tableau."
+    },
+    "explorer": {
+      "t": "Explorateur",
+      "s": "explorer.js",
+      "path": "core/explorer.js",
+      "role": "Construit l'arbre des dossiers et trouve le bloc de chaque fichier, pour l'explorateur de gauche.",
+      "child": "d-core-explorer"
+    }
+  },
+  "zones": [
+    {
+      "label": "Au démarrage",
+      "nodes": [
+        "validate",
+        "files",
+        "review",
+        "layout"
+      ]
+    },
+    {
+      "label": "Règles et données partagées",
+      "nodes": [
+        "state",
+        "model",
+        "sections",
+        "advice",
+        "constants",
+        "util",
+        "explorer"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "model",
+      "to": "state",
+      "text": "lit"
+    },
+    {
+      "from": "model",
+      "to": "constants",
+      "text": "lit"
+    }
+  ]
+}

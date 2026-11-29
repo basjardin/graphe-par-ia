@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { python, ROOT } from './project.mjs';
+import { python, ROOT, ensureFront } from './project.mjs';
 import { initProject } from './init.mjs';
 import { isStarter, isBuilding, buildMap } from './carte.mjs';
 import { appWindow } from './app.mjs';
@@ -31,6 +31,7 @@ export async function openApp(projectDir, { port = 5174, browser = true, claude 
   // 2. Serveur + navigateur.
   const free = await firstFreePort(port);
   const url = `http://localhost:${free}`;
+  ensureFront();
   const proc = spawn(python(), [join(ROOT, 'app', 'server.py'), projectDir, String(free)], { stdio: 'inherit' });
   // docia arrêté (Ctrl+C, fermeture) : le serveur s'arrête avec lui.
   for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { proc.kill(); process.exit(0); });

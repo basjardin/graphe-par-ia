@@ -123,14 +123,14 @@ export async function waitFor(page, expr, timeout = 5000) {
 
 // [[openLevel]]
 // Va jusqu'à une vue en double-cliquant les blocs du chemin (marche sans accès au code interne).
+// Un bloc dessiné = élément [data-node] ; la mise en page ELK prend un instant.
 export async function openLevel(page, chain) {
   for (const nodeId of chain) {
     await page.eval(`(() => {
-      const g = document.querySelector('#nodes .node[data-id="${nodeId}"]');
+      const g = document.querySelector('[data-node="${nodeId}"]');
       if (!g) throw new Error('bloc introuvable : ${nodeId}');
-      g.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-      g.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      g.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
     })()`);
-    await sleep(150);
+    await sleep(400);
   }
 }

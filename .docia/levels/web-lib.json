@@ -1,0 +1,71 @@
+{
+  "title": "web/src/lib : les données",
+  "layout": "graph",
+  "nodes": {
+    "use": {
+      "t": "Projet en direct",
+      "s": "useProject.js",
+      "path": "web/src/lib/useProject.js",
+      "child": "d-web-useProject",
+      "role": "Charge le projet et le recharge à chaque changement."
+    },
+    "api": {
+      "t": "Appels serveur",
+      "s": "api.js",
+      "path": "web/src/lib/api.js",
+      "child": "d-web-api",
+      "role": "Toutes les requêtes vers le serveur Python."
+    },
+    "prep": {
+      "t": "Préparation",
+      "s": "project.js",
+      "path": "web/src/lib/project.js",
+      "child": "d-web-project",
+      "role": "Valide, met en page et rattache les fichiers aux blocs."
+    },
+    "view": {
+      "t": "Navigation",
+      "s": "view.js",
+      "path": "web/src/lib/view.js",
+      "child": "d-web-view",
+      "role": "Retrouve le fichier d'une vue ou le bloc d'un fichier."
+    },
+    "utils": {
+      "t": "Classes CSS",
+      "s": "utils.js",
+      "path": "web/src/lib/utils.js",
+      "role": "Petit outil pour assembler les classes de style (cn)."
+    }
+  },
+  "zones": [
+    {
+      "label": "Chargement",
+      "nodes": [
+        "use",
+        "api",
+        "prep"
+      ]
+    },
+    {
+      "label": "Aides",
+      "nodes": [
+        "view",
+        "utils"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "use",
+      "to": "api",
+      "text": "appelle",
+      "how": "Demande le projet au serveur et écoute ses changements."
+    },
+    {
+      "from": "use",
+      "to": "prep",
+      "text": "passe par",
+      "how": "Les données reçues sont préparées avant d'être données à l'écran."
+    }
+  ]
+}

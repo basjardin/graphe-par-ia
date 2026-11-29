@@ -16,7 +16,8 @@ Se met à jour en direct pendant que l'IA code.
 
 ## Développer l'outil
 
-- App sur l'exemple : `cd exemples/wildgenes` puis `docia open`
+- App sur l'exemple : `cd exemples/wildgenes` puis `docia open` (construit `web/dist` au premier lancement)
+- Front en développement : `cd web && npm run dev` (serveur Python sur 5174 : `DOCIA_API=...`) ; recompiler : `npm run build` dans `web/`
 - Vérif complète : `node tools/check.mjs` (taille des fichiers, tests, format, rendu Chrome, bout-en-bout)
 - Tests seuls : `npm test` ; format seul : `node tools/validate.mjs exemples/wildgenes`
 - Outil : `docia` (open, carte, init, check, map, todo, touched, flag, hook)
@@ -32,21 +33,12 @@ Se met à jour en direct pendant que l'IA code.
 | `app/backend/review.py` | `.docia/review.json` ; `POST /api/review` (« Marquer relu »). |
 | `app/backend/live.py` | Surveille le projet ; `/api/events` (rechargement en direct). |
 | `app/backend/session.py`, `hub.py` | Projet ouvert (changeable) + récents ; routes de l'accueil (ouvrir, choisir un dossier, créer la carte). |
-| `app/js/main.js` | Démarrage et rechargement : charge, valide, met en page, applique review.json. |
-| `app/js/state.js` | État partagé (vues, fichiers, sélection, caméra). |
-| `app/js/model.js` | Règles des blocs : type, état, relecture. |
-| `app/js/files.js` | Rattachement des fichiers aux blocs. |
-| `app/js/sections.js` | Sections `[[id]]` du code, coloration. |
-| `app/js/validate.js` | Validateur du format `.docia` (pur). |
-| `app/js/advice.js` | Couverture : chaque fichier et dossier décrit (pur, « à compléter »). |
-| `app/js/review.js` | États de review.json appliqués aux blocs, clés `vue:bloc`. |
-| `app/js/layout/*.js` | Une mise en page par fichier (`graph` auto, `file`, `drakon`, `table`). |
-| `app/js/render/*.js` | Dessin : schéma, liste, panneau, lecteur de code, fil d'Ariane. |
-| `app/js/camera.js` | Zoom et déplacement. |
-| `app/js/actions.js` | Navigation : afficher, rafraîchir, sélectionner, ouvrir. |
-| `app/js/events.js` | Clics et touches. |
-| `app/js/api.js`, `live.js` | Écriture vers le serveur ; écoute des changements. |
-| `app/css/*.css` | Styles (ordre de chargement important : base, code, diagram). |
+| `core/*.js` | Règles pures (sans écran, testées sous Node) : `state`, `model`, `files`, `sections`, `validate`, `advice`, `review`, `explorer`, `util`, `constants`. |
+| `core/layout/*.js` | Une mise en page par fichier (`graph` auto, `file`, `drakon`, `table`) ; `labels.js` place les textes des flèches. |
+| `web/` | Front React (Vite + Tailwind + shadcn/ui). `npm run build` -> `web/dist`, que `server.py` envoie. |
+| `web/src/lib/` | Chargement (`useProject`, `api`), préparation du projet (`project.js`), aides (`view.js`). |
+| `web/src/components/` | Écran façon VS Code : `Workspace` (explorateur, onglets, détails), `Explorer`, `Details`, `CodeView`, `TopBar`, `Home`. |
+| `web/src/graph/` | Schéma React Flow ; `elkLayout.js` (ELK : zones, flèches à angles droits, textes), `buildFlow.js`, `nodes.jsx`, `ElkEdge.jsx`, `Canvas.jsx`. |
 | `tools/docia.mjs` | Outil en ligne de commande pour l'IA ; logique dans `tools/lib/`. |
 | `tools/check.mjs`, `render.mjs`, `browser.mjs` | Vérif complète ; Chrome sans fenêtre. |
 | `tests/` | Tests `node --test`. |
@@ -57,7 +49,7 @@ Se met à jour en direct pendant que l'IA code.
 
 - Lancer `node tools/check.mjs` avant de rendre un travail. Tout doit être vert.
 - Aucun fichier de code de plus de 250 lignes : découper sinon.
-- Modules purs (`state`, `model`, `files`, `sections`, `validate`, `review`, `layout/*`) : pas de DOM, testables sous Node.
+- Modules purs (`core/*`) : pas de DOM, testables sous Node.
 - Une tâche = ses fichiers. Deux tâches en parallèle ne touchent jamais le même fichier.
 - Nouveau champ du format `.docia` : l'ajouter dans `validate.js`, `docs/format-docia.md` et un test.
 - Les tests qui écrivent (review.json, fichiers) travaillent sur une copie temporaire, jamais sur `exemples/wildgenes/`.

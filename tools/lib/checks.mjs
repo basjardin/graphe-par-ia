@@ -1,12 +1,12 @@
 // Vérification complète d'un projet : format, fichiers sur le disque, sections [[id]], mises en page.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { state } from '../../app/js/state.js';
-import { validateProject, findCycles } from '../../app/js/validate.js';
-import { layoutLevel } from '../../app/js/layout/index.js';
-import { linkParents, attachFiles } from '../../app/js/files.js';
-import { parseSections } from '../../app/js/sections.js';
-import { applyReview } from '../../app/js/review.js';
+import { state } from '../../core/state.js';
+import { validateProject, findCycles } from '../../core/validate.js';
+import { layoutLevel } from '../../core/layout/index.js';
+import { linkParents, attachFiles } from '../../core/files.js';
+import { parseSections } from '../../core/sections.js';
+import { applyReview } from '../../core/review.js';
 import { loadProject } from './project.mjs';
 import { adviceFor } from './advice.mjs';
 

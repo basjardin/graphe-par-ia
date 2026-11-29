@@ -16,8 +16,9 @@ try {
   mkdirSync(out, { recursive: true });
   for (const [lid, chain] of Object.entries(levelChains(project))) {
     await page.goto(server.url);
-    await waitFor(page, "document.querySelector('#nodes .node')");
+    await waitFor(page, "document.querySelector('[data-node]')");
     await openLevel(page, chain);
+    await new Promise(r => setTimeout(r, 600)); // recadrage du schéma
     writeFileSync(join(out, lid + '.png'), await page.screenshot());
     console.log('capture', join(out, lid + '.png'));
   }

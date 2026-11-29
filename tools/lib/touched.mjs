@@ -1,9 +1,9 @@
 // Fichier modifié par l'IA -> blocs de la carte à relire (utilisé par « docia touched » et le hook).
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative, isAbsolute } from 'node:path';
-import { state } from '../../app/js/state.js';
-import { hasChild } from '../../app/js/model.js';
-import { parseSections, nodeRanges } from '../../app/js/sections.js';
+import { state } from '../../core/state.js';
+import { hasChild } from '../../core/model.js';
+import { parseSections, nodeRanges } from '../../core/sections.js';
 
 const overlaps = (a, b) => a.some(([x, y]) => b.some(([u, v]) => x <= v && u <= y));
 

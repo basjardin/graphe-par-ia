@@ -1,8 +1,8 @@
 // Tests de la mise en page automatique « graph ».
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { layoutGraph, COL_W } from '../app/js/layout/graph.js';
-import { validateLevel } from '../app/js/validate.js';
+import { layoutGraph, COL_W } from '../core/layout/graph.js';
+import { validateLevel } from '../core/validate.js';
 
 const node = t => ({ t, role: 'r' });
 const graph = (nodes, links, extra = {}) => ({

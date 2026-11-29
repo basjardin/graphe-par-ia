@@ -1,7 +1,7 @@
 // Tests du validateur .docia et de la vérification complète.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateProject, validateLevel, findCycles } from '../app/js/validate.js';
+import { validateProject, validateLevel, findCycles } from '../core/validate.js';
 import { checkProject } from '../tools/lib/checks.mjs';
 import { EXAMPLE } from '../tools/lib/project.mjs';
 import { level } from './helpers.mjs';

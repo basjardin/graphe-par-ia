@@ -1,9 +1,9 @@
 // Tests du rattachement des fichiers aux blocs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { state } from '../app/js/state.js';
-import { attachFiles, filesOf, levelPath, fileSub } from '../app/js/files.js';
-import { UNMAPPED } from '../app/js/constants.js';
+import { state } from '../core/state.js';
+import { attachFiles, filesOf, levelPath, fileSub } from '../core/files.js';
+import { UNMAPPED } from '../core/constants.js';
 import { setLevels, level } from './helpers.mjs';
 
 const RAW = [

@@ -13,7 +13,7 @@ import { buildMap, isBuilding } from './lib/carte.mjs';
 import { runApp } from './lib/app.mjs';
 import { makeShortcuts } from './lib/shortcut.mjs';
 import { readFileSync, existsSync } from 'node:fs';
-import { state } from '../app/js/state.js';
+import { state } from '../core/state.js';
 
 const HELP = `docia : garder la carte .docia à jour pendant qu'on code. À lancer depuis le dossier du projet.
 

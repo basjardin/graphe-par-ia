@@ -1,0 +1,40 @@
+{
+  "title": "view.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "fileOfView",
+    "locate",
+    "nodeOf"
+  ],
+  "nodes": {
+    "fileOfView": {
+      "t": "fileOfView",
+      "s": "export function fileOfView(lid)",
+      "sections": [
+        "fileOfView"
+      ],
+      "role": "Fichier que montre une vue, pour le bouton Code.",
+      "path": "web/src/lib/view.js"
+    },
+    "locate": {
+      "t": "locate",
+      "s": "export function locate(path)",
+      "sections": [
+        "locate"
+      ],
+      "role": "Où montrer un fichier sur la carte.",
+      "path": "web/src/lib/view.js"
+    },
+    "nodeOf": {
+      "t": "nodeOf",
+      "s": "export function nodeOf(key)",
+      "sections": [
+        "nodeOf"
+      ],
+      "role": "Bloc d'une clé « vue:bloc ».",
+      "path": "web/src/lib/view.js"
+    }
+  }
+}

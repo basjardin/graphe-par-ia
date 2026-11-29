@@ -1,0 +1,50 @@
+{
+  "title": "buildFlow.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "blockData",
+    "overviewFlow",
+    "detailFlow",
+    "buildFlow"
+  ],
+  "nodes": {
+    "blockData": {
+      "t": "blockData",
+      "s": "function blockData(...)",
+      "sections": [
+        "blockData"
+      ],
+      "role": "Ce que montre un bloc : titre, sous-titre, type, état, lignes de code.",
+      "path": "web/src/graph/buildFlow.js"
+    },
+    "overviewFlow": {
+      "t": "overviewFlow",
+      "s": "async function overviewFlow(lid, lvl)",
+      "sections": [
+        "overviewFlow"
+      ],
+      "role": "Vue d'ensemble : ELK place blocs, zones et flèches.",
+      "path": "web/src/graph/buildFlow.js"
+    },
+    "detailFlow": {
+      "t": "detailFlow",
+      "s": "function detailFlow(lid, lvl)",
+      "sections": [
+        "detailFlow"
+      ],
+      "role": "Vue de détail : blocs aux positions calculées par core, traits dessinés en fond.",
+      "path": "web/src/graph/buildFlow.js"
+    },
+    "buildFlow": {
+      "t": "buildFlow",
+      "s": "export async function buildFlow(lid, lvl)",
+      "sections": [
+        "buildFlow"
+      ],
+      "role": "Choisit la bonne mise en page selon le type de vue.",
+      "path": "web/src/graph/buildFlow.js"
+    }
+  }
+}

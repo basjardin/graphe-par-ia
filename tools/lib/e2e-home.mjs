@@ -16,12 +16,12 @@ export async function homeCheck() {
   const step = async (name, fn) => { try { await fn(); } catch (err) { problems.push(`${name} : ${err.message}`); } };
   try {
     await page.goto(server.url);
-    await step('Accueil sans projet', () => waitFor(page, "!document.getElementById('home').hidden && document.querySelector('.hempty')"));
+    await step('Accueil sans projet', () => waitFor(page, "document.getElementById('home') && document.querySelector('.hempty')"));
     // Ouvrir un projet comme le ferait le bouton « Ouvrir » (la fenêtre de choix de dossier n'est pas testable).
     await step('Ouvrir un projet', async () => {
       await page.eval(`fetch('/api/open', { method: 'POST', body: JSON.stringify({ dir: ${JSON.stringify(dir)} }) }).then(r => r.ok || Promise.reject(new Error('open ' + r.status)))`);
       await page.goto(server.url);
-      await waitFor(page, "document.querySelector('#nodes .node') && document.getElementById('home').hidden");
+      await waitFor(page, "document.querySelector('[data-node]') && !document.getElementById('home')");
     });
     await step('Retour à l\'accueil', async () => {
       await page.eval("document.querySelector('#crumbs [data-home]').click()");

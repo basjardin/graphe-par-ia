@@ -1,8 +1,8 @@
 // Conseils « à compléter » de docia check : couverture de la carte + blocs de détail sans code.
 // Ils guident Claude quand il construit la carte : il les traite jusqu'à ce qu'il n'en reste aucun.
-import { state } from '../../app/js/state.js';
-import { isWide } from '../../app/js/layout/index.js';
-import { coverage } from '../../app/js/advice.js';
+import { state } from '../../core/state.js';
+import { isWide } from '../../core/layout/index.js';
+import { coverage } from '../../core/advice.js';
 
 // [[adviceFor]]
 export function adviceFor(projectDir, files) {
