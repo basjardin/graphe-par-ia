@@ -3,8 +3,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { ChevronDown, ChevronRight, File } from 'lucide-react';
 import { state } from '@core/state.js';
 import { stateOf } from '@core/model.js';
+import { fileState } from '@core/review.js';
 import { levelsUnder } from '@core/files.js';
-import { coverage, undescribedDirs } from '@core/advice.js';
+import { undescribedDirs } from '@core/advice.js';
 import { buildTree, sortedChildren, blockOf, dirStats, ancestors } from '@core/explorer.js';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
@@ -85,30 +86,21 @@ export function Explorer({ project, lid, selectedFiles, version, onFile }) {
   const info = p => {
     const at = blockOf(p);
     const n = at && state.LEVELS[at.split(':')[0]]?.nodes[at.split(':')[1]];
-    return { lost: !at, away: !at || !here.has(at.split(':')[0]), state: n ? stateOf(n) : null, on: selectedFiles.has(p) };
+    return { lost: !at, away: !at || !here.has(at.split(':')[0]), state: n ? fileState(p, n, stateOf(n)) : null, on: selectedFiles.has(p) };
   };
   const s = dirStats(tree);
-  const lost = state.RAW_FILES.filter(f => !blockOf(f.p)).length;
   const todo = useMemo(() => undescribedDirs(state.RAW_FILES), [version]); // eslint-disable-line react-hooks/exhaustive-deps
-  const left = coverage(state.RAW_FILES, 8);
 
   return (
     <div id="tree" className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
-      <div className="border-b px-3 py-2">
-        <div className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Explorateur</div>
-        <div className="truncate text-sm font-medium">{project.name}</div>
-        <div className="text-xs text-muted-foreground">{s.count} fichiers · {s.lines} lignes</div>
+      <div className="flex h-9 shrink-0 items-center px-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Explorateur</div>
+      <div className="flex items-baseline gap-2 px-3 pb-1.5">
+        <span className="truncate text-sm font-medium text-foreground">{project.name}</span>
+        <span className="shrink-0 text-[11px] text-muted-foreground">{s.count} fichiers · {s.lines} l.</span>
       </div>
       <ScrollArea className="min-h-0 flex-1">
         <ul className="p-1.5"><Rows dir={tree} depth={0} open={open} toggle={toggle} info={info} onFile={onFile} todo={todo} /></ul>
       </ScrollArea>
-      <div className="border-t px-3 py-2 text-xs text-muted-foreground">
-        {lost > 0 && <div className="font-medium text-amber-600 dark:text-amber-400">{lost} fichier(s) pas encore sur la carte (en orange).</div>}
-        {todo.size > 0 && <div className="font-medium text-amber-600 dark:text-amber-400">{todo.size} dossier(s) à décrire (en orange).</div>}
-        {left.length
-          ? <div className="tcover" title={left.join('\n')}><b className="text-amber-600 dark:text-amber-400">Carte incomplète : {left.length} point(s).</b> Survoler pour le détail.</div>
-          : <div className="tcover">Chaque fichier et dossier est décrit.</div>}
-      </div>
     </div>
   );
 }

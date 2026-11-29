@@ -64,7 +64,7 @@ function touch(dir, file, ranges, why) {
   if (!rel) return { keys: [], rel: null };
   load(dir);
   const keys = blocksFor(dir, rel, ranges);
-  if (keys.length) setStates(dir, Object.fromEntries(keys.map(k => [k, 'warn'])), why);
+  if (keys.length) setStates(dir, Object.fromEntries(keys.map(k => [k, 'warn'])), why, [rel]);
   return { keys, rel };
 }
 

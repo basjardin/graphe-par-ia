@@ -10,11 +10,11 @@
       "role": "Assemble l'écran : explorateur, onglets, détails ; garde la vue et la sélection."
     },
     "topbar": {
-      "t": "Barre du haut",
+      "t": "Fil d'Ariane",
       "s": "TopBar.jsx",
       "path": "web/src/components/TopBar.jsx",
       "child": "d-web-TopBar",
-      "role": "Retour aux projets, fil d'Ariane, légende et compteur à relire."
+      "role": "Chemin des vues sous les onglets, pour remonter d'un niveau."
     },
     "explorer": {
       "t": "Explorateur",
@@ -43,6 +43,27 @@
       "path": "web/src/components/Home.jsx",
       "child": "d-web-Home",
       "role": "Projets récents, créer la carte, ouvrir un projet."
+    },
+    "editor": {
+      "t": "Zone centrale",
+      "s": "Editor.jsx",
+      "path": "web/src/components/Editor.jsx",
+      "child": "d-web-Editor",
+      "role": "Onglets, fil d'Ariane, puis l'organigramme ou le code."
+    },
+    "activity": {
+      "t": "Barre d'icônes",
+      "s": "ActivityBar.jsx",
+      "path": "web/src/components/ActivityBar.jsx",
+      "child": "d-web-ActivityBar",
+      "role": "Colonne d'icônes à gauche : cacher ou montrer l'explorateur et les détails."
+    },
+    "status": {
+      "t": "Barre d'état",
+      "s": "StatusBar.jsx",
+      "path": "web/src/components/StatusBar.jsx",
+      "child": "d-web-StatusBar",
+      "role": "Bande du bas : à relire, construction en cours, état de la carte, légende."
     }
   },
   "zones": [
@@ -50,10 +71,13 @@
       "label": "Espace de travail",
       "nodes": [
         "workspace",
-        "topbar",
+        "activity",
         "explorer",
+        "editor",
+        "topbar",
+        "code",
         "details",
-        "code"
+        "status"
       ]
     },
     {
@@ -64,12 +88,6 @@
     }
   ],
   "links": [
-    {
-      "from": "workspace",
-      "to": "topbar",
-      "text": "contient",
-      "how": "Workspace passe la liste des vues ouvertes et réagit aux clics du fil d'Ariane."
-    },
     {
       "from": "workspace",
       "to": "explorer",
@@ -87,6 +105,30 @@
       "to": "code",
       "text": "contient",
       "how": "Un onglet par fichier ouvert ; Workspace donne le chemin et le bloc concerné."
+    },
+    {
+      "from": "workspace",
+      "to": "activity",
+      "text": "contient",
+      "how": "Workspace dit quelles barres sont visibles ; les icônes les montrent ou les cachent."
+    },
+    {
+      "from": "workspace",
+      "to": "editor",
+      "text": "contient",
+      "how": "Workspace donne les onglets ouverts, l'organigramme et le code à afficher."
+    },
+    {
+      "from": "workspace",
+      "to": "status",
+      "text": "contient",
+      "how": "Workspace donne le projet ; la barre d'état compte ce qui reste à relire."
+    },
+    {
+      "from": "editor",
+      "to": "topbar",
+      "text": "contient",
+      "how": "Le fil d'Ariane est affiché sous les onglets."
     }
   ]
 }

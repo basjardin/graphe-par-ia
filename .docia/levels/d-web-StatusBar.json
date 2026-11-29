@@ -1,0 +1,20 @@
+{
+  "title": "StatusBar.jsx",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "StatusBar"
+  ],
+  "nodes": {
+    "StatusBar": {
+      "t": "StatusBar",
+      "s": "export function StatusBar(...)",
+      "sections": [
+        "StatusBar"
+      ],
+      "role": "Barre du bas : ce qui reste à relire, la construction en cours, l'état de la carte et la légende des couleurs.",
+      "path": "web/src/components/StatusBar.jsx"
+    }
+  }
+}

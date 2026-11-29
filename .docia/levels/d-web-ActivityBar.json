@@ -1,0 +1,30 @@
+{
+  "title": "ActivityBar.jsx",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "IconButton",
+    "ActivityBar"
+  ],
+  "nodes": {
+    "IconButton": {
+      "t": "IconButton",
+      "s": "function IconButton(...)",
+      "sections": [
+        "IconButton"
+      ],
+      "role": "Un bouton icône de la barre, avec son infobulle et son trait quand il est actif.",
+      "path": "web/src/components/ActivityBar.jsx"
+    },
+    "ActivityBar": {
+      "t": "ActivityBar",
+      "s": "export function ActivityBar(...)",
+      "sections": [
+        "ActivityBar"
+      ],
+      "role": "Barre d'icônes tout à gauche : montrer ou cacher l'explorateur et les détails, revenir aux projets.",
+      "path": "web/src/components/ActivityBar.jsx"
+    }
+  }
+}

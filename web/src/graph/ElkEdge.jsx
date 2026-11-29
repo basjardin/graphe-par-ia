@@ -1,4 +1,5 @@
-// Flèche d'une vue d'ensemble : trajet à angles droits calculé par ELK, texte et pastille « i » posés par ELK.
+// Flèche d'une vue d'ensemble : trajet à angles droits calculé par ELK, texte posé par ELK ;
+// cliquer le texte montre comment les deux blocs communiquent.
 import { BaseEdge, EdgeLabelRenderer } from '@xyflow/react';
 import { cn } from '@/lib/utils';
 
@@ -19,7 +20,7 @@ function roundedPath(points, r = 6) {
 }
 
 // [[midPoint]]
-// Milieu du plus long tronçon (là où poser la pastille d'une flèche sans texte).
+// Milieu du plus long tronçon (là où poser le texte d'une flèche qu'ELK n'a pas placé).
 function midPoint(points) {
   let best = { len: -1, x: points[0].x, y: points[0].y };
   for (let i = 1; i < points.length; i++) {
@@ -33,23 +34,22 @@ function midPoint(points) {
 export function ElkEdge({ id, data, selected, markerEnd }) {
   const path = roundedPath(data.points);
   const l = data.label;
-  // Centre du texte (ELK) ou, sans texte, milieu de la flèche ; la pastille « i » suit le texte.
+  // Centre du texte donné par ELK, ou milieu de la flèche s'il n'y en a pas.
   const c = l ? { x: l.x + l.w / 2, y: l.y + l.h / 2 } : midPoint(data.points);
   return <>
-    <BaseEdge id={id} path={path} markerEnd={markerEnd}
+    <BaseEdge id={id} path={path} markerEnd={markerEnd} interactionWidth={18}
       style={{ stroke: selected ? 'var(--primary)' : 'var(--muted-foreground)', strokeWidth: selected ? 2 : 1.25 }} />
-    {(l || data.how) && (
+    {data.text && (
       <EdgeLabelRenderer>
         <div className="nodrag nopan pointer-events-auto absolute flex items-center gap-1"
           style={{ transform: `translate(-50%, -50%) translate(${c.x}px, ${c.y}px)` }}>
-          {data.text && <span className="rounded bg-background/90 px-1 text-[11px] leading-4 text-muted-foreground">{data.text}</span>}
-          {data.how && (
-            <button type="button" data-edge={data.index} title="Comment ils communiquent"
-              className={cn('flex size-4 items-center justify-center rounded-full border text-[9px] font-semibold',
-                selected ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-background text-muted-foreground hover:border-primary')}>
-              i
-            </button>
-          )}
+          {/* Le texte de la flèche est le bouton : cliquer dessus montre comment les deux blocs communiquent. */}
+          <button type="button" data-edge={data.index} disabled={!data.how} title={data.how ? 'Comment ils communiquent' : undefined}
+            className={cn('rounded bg-background/90 px-1 text-[11px] leading-4',
+              selected ? 'text-primary underline' : 'text-muted-foreground',
+              data.how && 'hover:text-primary hover:underline')}>
+            {data.text}
+          </button>
         </div>
       </EdgeLabelRenderer>
     )}

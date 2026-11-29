@@ -40,7 +40,7 @@ function toElk(lvl) {
   for (const id of Object.keys(lvl.nodes)) if (!inZone.has(id)) children.push(block(id));
   const edges = (lvl.links || []).filter(l => lvl.nodes[l.from] && lvl.nodes[l.to]).map((l, i) => ({
     id: 'e' + i, sources: [l.from], targets: [l.to],
-    labels: l.text || l.how ? [{ text: l.text || '', width: (l.text ? l.text.length * CHAR_W + 10 : 0) + (l.how ? 22 : 0), height: 18 }] : [],
+    labels: l.text ? [{ text: l.text, width: l.text.length * CHAR_W + 10, height: 18 }] : [],
   }));
   return { id: 'root', layoutOptions: OPTIONS, children, edges };
 }

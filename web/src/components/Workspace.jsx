@@ -1,30 +1,19 @@
-// Espace de travail façon VS Code : explorateur | onglets (organigramme + fichiers ouverts) | détails.
+// Espace de travail façon VS Code : barre d'icônes | explorateur | onglets et vue | détails, barre d'état en bas.
 import { useEffect, useMemo, useState } from 'react';
-import { Network, FileCode, X } from 'lucide-react';
 import { hasChild, markRead } from '@core/model.js';
 import { filesOf } from '@core/files.js';
 import { readKeys } from '@core/review.js';
-import { baseName } from '@core/util.js';
 import { api } from '@/lib/api.js';
 import { fileOfView, locate, nodeOf } from '@/lib/view.js';
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from '@/components/ui/resizable';
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Canvas } from '@/graph/Canvas.jsx';
+import { ActivityBar } from './ActivityBar.jsx';
+import { StatusBar } from './StatusBar.jsx';
 import { TopBar } from './TopBar.jsx';
 import { Explorer } from './Explorer.jsx';
 import { Details } from './Details.jsx';
 import { CodeView } from './CodeView.jsx';
-import { cn } from '@/lib/utils';
-
-// [[Tab]]
-function Tab({ active, onClick, onClose, icon: Icon, children, title }) {
-  return (
-    <div className={cn('group flex h-full max-w-56 items-center gap-1.5 border-r px-3 text-[13px]', active ? 'bg-background text-foreground' : 'text-muted-foreground hover:bg-accent/50')}>
-      <button type="button" onClick={onClick} title={title} className="flex min-w-0 items-center gap-1.5"><Icon className="size-3.5 shrink-0" /><span className="truncate">{children}</span></button>
-      {onClose && <button type="button" aria-label="Fermer" onClick={onClose} className="rounded p-0.5 opacity-60 hover:bg-accent hover:opacity-100"><X className="size-3" /></button>}
-    </div>
-  );
-}
+import { Editor } from './Editor.jsx';
 
 // [[Workspace]]
 export function Workspace({ project, changed, onHome, reload }) {
@@ -33,6 +22,8 @@ export function Workspace({ project, changed, onHome, reload }) {
   const [edgeIdx, setEdgeIdx] = useState(null);
   const [tabs, setTabs] = useState([]);           // fichiers ouverts : [{ path, key }]
   const [active, setActive] = useState('chart');  // 'chart' ou le chemin d'un onglet
+  const [side, setSide] = useState(true);         // explorateur visible
+  const [panel, setPanel] = useState(true);       // panneau de détails visible
 
   // Rechargement : la vue ouverte est gardée si elle existe encore.
   useEffect(() => {
@@ -87,49 +78,37 @@ export function Workspace({ project, changed, onHome, reload }) {
 
   return (
     <div className="flex h-full flex-col">
-      <TopBar project={project} trail={trail} onHome={onHome} onCrumb={i => goLevel(trail.slice(0, i + 1))} />
       {project.errors.length > 0 && (
         <div id="errors" role="alert" className="max-h-24 overflow-auto border-b border-destructive/40 bg-destructive/10 px-3 py-1.5 text-xs text-destructive">
           {project.errors.map(e => <div key={e}>{e}</div>)}
         </div>
       )}
-      <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1">
-        <ResizablePanel defaultSize="20" minSize="12">
-          <Explorer project={project} lid={lid} selectedFiles={selectedFiles} version={changed.n} onFile={showFile} />
-        </ResizablePanel>
-        <ResizableHandle />
-        <ResizablePanel defaultSize="58" minSize="30">
-          <div className="flex h-full flex-col">
-            {/* Onglets : l'organigramme de la vue, puis un onglet par fichier ouvert. */}
-            <div className="flex h-9 shrink-0 items-stretch border-b bg-sidebar">
-              <Tab active={active === 'chart'} onClick={() => setActive('chart')} icon={Network}>Organigramme</Tab>
-              {tabs.map(t => <Tab key={t.path} active={active === t.path} onClick={() => setActive(t.path)} onClose={() => closeTab(t.path)} icon={FileCode} title={t.path}>{baseName(t.path)}</Tab>)}
-              {viewFile && (
-                <ToggleGroup id="mode" type="single" size="sm" variant="outline" className="my-auto ml-auto mr-2"
-                  value={active === viewFile.path ? 'code' : 'chart'}
-                  onValueChange={v => v === 'code' ? openTab(viewFile.path, viewFile.key) : v === 'chart' && setActive('chart')}>
-                  <ToggleGroupItem value="chart" data-mode="chart" className="px-2.5 text-xs">Organigramme</ToggleGroupItem>
-                  <ToggleGroupItem value="code" data-mode="code" className="px-2.5 text-xs">Code</ToggleGroupItem>
-                </ToggleGroup>
-              )}
-            </div>
-            <div className="relative min-h-0 flex-1">
-              <div className={cn('absolute inset-0', active !== 'chart' && 'invisible')}>
-                {lvl && <Canvas lid={lid} lvl={lvl} version={changed.n} selected={selected} selectedEdge={edgeIdx}
-                  onSelect={select} onSelectEdge={i => { setSelected(null); setEdgeIdx(i); }} onOpen={open} />}
-              </div>
-              {tab && <div className="absolute inset-0 bg-background">
-                <CodeView path={tab.path} node={nodeOf(tab.key)} version={changed.files.includes(tab.path) ? changed.n : 0}
-                  onOpenPath={p => openTab(p)} onRead={() => markReadKey(tab.key)} />
-              </div>}
-            </div>
-          </div>
-        </ResizablePanel>
-        <ResizableHandle />
-        <ResizablePanel defaultSize="22" minSize="14">
-          <Details lid={lid} lvl={lvl} selected={selected} edge={edge} onAct={onAct} onFile={p => openTab(p)} />
-        </ResizablePanel>
-      </ResizablePanelGroup>
+      <div className="flex min-h-0 flex-1">
+        <ActivityBar side={side} panel={panel} onSide={() => setSide(v => !v)} onPanel={() => setPanel(v => !v)} onHome={onHome} />
+        <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1">
+          {side && <>
+            <ResizablePanel defaultSize="20" minSize="12">
+              <Explorer project={project} lid={lid} selectedFiles={selectedFiles} version={changed.n} onFile={showFile} />
+            </ResizablePanel>
+            <ResizableHandle />
+          </>}
+          <ResizablePanel defaultSize="58" minSize="30">
+            <Editor project={project} trail={trail} tabs={tabs} active={active} viewFile={viewFile}
+              onCrumb={i => goLevel(trail.slice(0, i + 1))} onTab={setActive} onClose={closeTab} onOpenTab={openTab}
+              chart={lvl && <Canvas lid={lid} lvl={lvl} version={changed.n} selected={selected} selectedEdge={edgeIdx}
+                onSelect={select} onSelectEdge={i => { setSelected(null); setEdgeIdx(i); }} onOpen={open} />}
+              code={tab && <CodeView path={tab.path} node={nodeOf(tab.key)} version={changed.files.includes(tab.path) ? changed.n : 0}
+                onOpenPath={p => openTab(p)} onRead={() => markReadKey(tab.key)} />} />
+          </ResizablePanel>
+          {panel && <>
+            <ResizableHandle />
+            <ResizablePanel defaultSize="22" minSize="14">
+              <Details lid={lid} lvl={lvl} selected={selected} edge={edge} onAct={onAct} onFile={p => openTab(p)} />
+            </ResizablePanel>
+          </>}
+        </ResizablePanelGroup>
+      </div>
+      <StatusBar project={project} version={changed.n} />
     </div>
   );
 }

@@ -13,7 +13,7 @@
       "sections": [
         "TopBar"
       ],
-      "role": "Barre du haut : retour aux projets, fil d'Ariane, bandeau de construction, légende et compteur « à relire ».",
+      "role": "Fil d'Ariane des vues, sous les onglets : chaque niveau est cliquable pour remonter.",
       "path": "web/src/components/TopBar.jsx"
     }
   }

@@ -8,6 +8,7 @@ import { ROOT, EXAMPLE, loadProject } from '../tools/lib/project.mjs';
 import { prepare } from '../tools/lib/checks.mjs';
 import { linesOf, blocksFor, relPath } from '../tools/lib/touched.mjs';
 import { setStates, loadReview, findProject } from '../tools/lib/review.mjs';
+import { notedFiles, fileState } from '../core/review.js';
 import { startServer } from '../tools/lib/serve.mjs';
 import { state } from '../core/state.js';
 import { stateOf } from '../core/model.js';
@@ -75,4 +76,23 @@ test('serveur : POST /api/review enregistre, /api/project le renvoie, valeur inv
     server.stop();
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+// [[t6]]
+test('review.json garde les fichiers modifiés : un groupe ne colore que ceux-là', () => {
+  const dir = tempProject();
+  try {
+    // Deux fichiers rattachés au même groupe : seul celui qui est noté reste « à relire ».
+    setStates(dir, { 'root:tree': 'warn' }, 'test', ['a.java']);
+    setStates(dir, { 'root:tree': 'warn' }, 'test', ['b.java']);
+    assert.deepEqual(loadReview(dir).nodes['root:tree'].files, ['a.java', 'b.java']);
+    prepare(loadProject(dir));
+    const n = state.LEVELS.root.nodes.tree;
+    assert.deepEqual([...notedFiles(n)], ['a.java', 'b.java']);
+    assert.equal(fileState('a.java', n, 'warn'), 'warn');
+    assert.equal(fileState('autre.java', n, 'warn'), 'ok');
+    // « Marquer relu » efface les fichiers notés.
+    setStates(dir, { 'root:tree': 'ok' });
+    assert.equal(loadReview(dir).nodes['root:tree'].files, undefined);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

@@ -1,6 +1,8 @@
 // Panneau de droite : détails du bloc ou de la flèche sélectionné, avec les actions (zoomer, code, relu).
 import { File, Folder, Rows3, Check, AlertTriangle } from 'lucide-react';
 import { kindOf, stateOf, hasChild } from '@core/model.js';
+import { notedFiles } from '@core/review.js';
+import { state } from '@core/state.js';
 import { filesOf, fileSub, sumCount, fileLabel } from '@core/files.js';
 import { baseName } from '@core/util.js';
 import { Badge } from '@/components/ui/badge';
@@ -39,6 +41,9 @@ function NodeDetails({ lid, id, lvl, onAct, onFile }) {
   const n = lvl.nodes[id], st = stateOf(n), k = kindOf(n);
   const fs = k === 'ext' ? [] : filesOf(lid, id);
   const Icon = KIND_ICON[k];
+  // Groupe « à relire » dont rien à l'intérieur ne l'est : le fichier modifié n'a pas de bloc à lui.
+  const files = st === 'warn' && hasChild(n) ? notedFiles(n) : null;
+  const inside = hasChild(n) && Object.values(state.LEVELS[n.child].nodes).some(c => ['warn', 'bad'].includes(stateOf(c)));
   const what = fs.length > 1 ? `${sumCount(fs)} fichiers` : k === 'part' ? (n.path ? `Partie du fichier ${baseName(n.path)}` : 'Partie')
     : k === 'folder' ? `Dossier ${baseName(n.path)}` : n.path ? `Fichier ${baseName(n.path)}` : '';
   return <>
@@ -48,6 +53,17 @@ function NodeDetails({ lid, id, lvl, onAct, onFile }) {
     </div>
     {k !== 'ext' && what && <div className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">{Icon && <Icon className="size-3.5" />}{what}</div>}
     {n.note && st !== 'ok' && <p className="mt-2 text-xs text-muted-foreground">{noteText(n.note)}</p>}
+    {files && files.size > 0 && (
+      <Section title="Fichiers modifiés à relire">
+        <ul className="space-y-0.5">{[...files].map(f => (
+          <li key={f}><button type="button" data-file={f} className="block w-full truncate text-left font-mono text-xs text-primary hover:underline" onClick={() => onFile(f)}>{f}</button></li>))}</ul>
+      </Section>
+    )}
+    {st === 'warn' && hasChild(n) && !inside && !(files && files.size) && (
+      <p className="mt-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-2 py-1.5 text-xs text-amber-700 dark:text-amber-300">
+        Rien à relire à l'intérieur : le fichier modifié n'avait pas encore de bloc à lui. Tu peux marquer relu.
+      </p>
+    )}
     <p className="mt-3 text-sm leading-relaxed">{n.role}</p>
 
     {(fs.length > 1 || (fs.length === 1 && fs[0].p !== n.path)) && (
@@ -92,7 +108,7 @@ export function Details({ lid, lvl, selected, edge, onAct, onFile }) {
       <div className="border-b px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Détails</div>
       <ScrollArea className="min-h-0 flex-1">
         <div className="relative p-4">
-          {empty && <p className="text-sm text-muted-foreground">Clique sur un bloc ou sur une pastille « i » pour voir ses détails.</p>}
+          {empty && <p className="text-sm text-muted-foreground">Clique sur un bloc, ou sur le texte d’une flèche, pour voir ses détails.</p>}
           {edge && <EdgeDetails lvl={lvl} edge={edge} />}
           {!edge && selected && lvl?.nodes[selected] && <NodeDetails lid={lid} id={selected} lvl={lvl} onAct={onAct} onFile={onFile} />}
         </div>

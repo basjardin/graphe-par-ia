@@ -22,10 +22,21 @@ function nowIso() {
 
 // [[setStates]]
 // Enregistre des états { "vue:bloc": "warn" } ; écriture atomique (fichier temporaire puis remplacement).
-export function setStates(projectDir, changes, why) {
+// files : fichiers à l'origine du changement, gardés pour dire à l'humain quoi relire dans un groupe.
+export function setStates(projectDir, changes, why, files) {
   const data = loadReview(projectDir);
   const at = nowIso();
-  for (const [key, st] of Object.entries(changes)) data.nodes[key] = why ? { state: st, at, why } : { state: st, at };
+  for (const [key, st] of Object.entries(changes)) {
+    const entry = { state: st, at };
+    if (why) entry.why = why;
+    // Un bloc déjà « à relire » garde les fichiers signalés plus tôt (jusqu'à « Marquer relu »).
+    if (files && files.length) {
+      const old = data.nodes[key];
+      const kept = old && old.state === st ? (old.files || []) : [];
+      entry.files = [...new Set([...kept, ...files])].slice(-20);
+    }
+    data.nodes[key] = entry;
+  }
   const path = reviewPath(projectDir), tmp = path + '.tmp';
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(tmp, JSON.stringify(data, null, 2) + '\n', 'utf8');

@@ -24,7 +24,7 @@ export async function homeCheck() {
       await waitFor(page, "document.querySelector('[data-node]') && !document.getElementById('home')");
     });
     await step('Retour à l\'accueil', async () => {
-      await page.eval("document.querySelector('#crumbs [data-home]').click()");
+      await page.eval("document.querySelector('[data-home]').click()");
       await waitFor(page, "document.querySelector('.pcard strong')?.textContent === 'Wildgenes'", 5000);
     });
     for (const e of page.errors) if (!/api\/(project|events)/.test(e)) problems.push('erreur JS : ' + e);

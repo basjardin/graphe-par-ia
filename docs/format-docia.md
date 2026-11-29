@@ -69,12 +69,14 @@ Un fichier du projet est rattaché au bloc dont `path`/`files` est exactement so
 ## review.json
 
 ```json
-{ "nodes": { "mix:c3": { "state": "warn", "at": "2026-11-29T14:23:16+01:00", "why": "modifié par l'IA (Edit)" } } }
+{ "nodes": { "mix:c3": { "state": "warn", "at": "2026-11-29T14:23:16+01:00", "why": "modifié par l'IA (Edit)",
+                        "files": ["src/Arbre.java"] } } }
 ```
 
 - Clé `vue:bloc` ; `state` : `ok` (relu), `warn` (à relire), `bad` (problème). Prime sur le `state` écrit dans la vue.
 - `warn` : écrit par le hook (`docia hook`) ou `docia touched`. `bad` : `docia flag`. `ok` : bouton « Marquer relu ».
 - Un groupe (bloc avec `child`) prend le pire état entre le sien et ceux de ses blocs.
+- `files` : fichiers modifiés qui ont valu cet état. Utile quand le bloc en couvre plusieurs (dossier, groupe) : l'app dit alors lesquels relire, au lieu de colorer tout le dossier.
 
 ## Erreurs
 
