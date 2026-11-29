@@ -1,7 +1,8 @@
 // Zone centrale façon VS Code : onglets, fil d'Ariane, puis l'organigramme ou le code du fichier ouvert.
-import { Network, FileCode, X } from 'lucide-react';
+import { Network, FileCode, PanelRight, X } from 'lucide-react';
 import { baseName } from '@core/util.js';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { TopBar } from './TopBar.jsx';
 import { cn } from '@/lib/utils';
 
@@ -19,7 +20,7 @@ function Tab({ active, onClick, onClose, icon: Icon, children, title }) {
 }
 
 // [[Editor]]
-export function Editor({ project, trail, tabs, active, viewFile, onCrumb, onTab, onClose, onOpenTab, chart, code }) {
+export function Editor({ project, trail, tabs, active, viewFile, onCrumb, onTab, onClose, onOpenTab, panel, onPanel, chart, code }) {
   return (
     <div className="flex h-full flex-col bg-background">
       {/* Onglets : l'organigramme de la vue, puis un onglet par fichier ouvert. */}
@@ -37,6 +38,17 @@ export function Editor({ project, trail, tabs, active, viewFile, onCrumb, onTab,
             <ToggleGroupItem value="code" data-mode="code" className="px-2.5 text-xs">Code</ToggleGroupItem>
           </ToggleGroup>
         )}
+        {/* Bouton des détails, collé au bord droit : du côté du panneau qu'il ouvre. */}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button type="button" id="btn-panel" aria-label="Détails" aria-pressed={panel} onClick={onPanel}
+              className={cn('my-auto mr-1.5 rounded p-1.5 hover:bg-accent', viewFile || 'ml-auto',
+                panel ? 'text-foreground' : 'text-muted-foreground hover:text-foreground')}>
+              <PanelRight className="size-4" />
+            </button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom">Détails</TooltipContent>
+        </Tooltip>
       </div>
       <TopBar project={project} trail={trail} onCrumb={onCrumb} />
       {/* L'organigramme reste monté sous le code : revenir dessus garde le zoom et la position. */}

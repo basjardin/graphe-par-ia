@@ -26,7 +26,15 @@ class Project:
         return full if self.inside(full) else None
 
     def config(self):
-        return read_json(os.path.join(self.docia, "docia.json"), {})
+        """Réglages du projet ; {} si docia.json manque ou est en cours d'écriture par l'outil."""
+        return read_json_safe(os.path.join(self.docia, "docia.json")) or {}
+
+    def config_error(self):
+        """Message à afficher si docia.json existe mais ne se lit pas (comme une vue cassée)."""
+        path = os.path.join(self.docia, "docia.json")
+        if os.path.exists(path) and read_json_safe(path) is None:
+            return "docia.json : JSON invalide ou en cours d'écriture"
+        return None
 
     def load_levels(self):
         """Toutes les vues .docia/levels/*.json ; un JSON cassé devient une erreur, pas un plantage."""
@@ -56,7 +64,8 @@ class Project:
             )
             for name in sorted(filenames):
                 rel = rel_dir + name
-                if rel in ignore:
+                # Dans un worktree git, « .git » est un fichier et non un dossier : ignoré ici aussi.
+                if name in ALWAYS_IGNORED or rel in ignore:
                     continue
                 out.append({"p": rel, "n": count_lines(os.path.join(dirpath, name))})
         return out
@@ -64,6 +73,9 @@ class Project:
     def payload(self):
         """Tout ce dont l'app a besoin, en un seul objet (réponse de /api/project)."""
         levels, errors = self.load_levels()
+        bad_config = self.config_error()
+        if bad_config:
+            errors.insert(0, bad_config)
         return {
             "config": self.config(),
             "dir": self.root.replace(os.sep, "/") + "/",

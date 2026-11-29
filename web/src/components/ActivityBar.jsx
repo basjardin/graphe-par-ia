@@ -1,5 +1,6 @@
-// Barre d'icônes tout à gauche (comme VS Code) : montre ou cache l'explorateur et les détails, retour aux projets.
-import { Files, PanelRight, LayoutGrid } from 'lucide-react';
+// Barre d'icônes tout à gauche (comme VS Code) : montre ou cache l'explorateur, retour aux projets.
+// Le bouton des détails est à droite, dans la barre d'onglets (Editor.jsx), du côté du panneau qu'il ouvre.
+import { Files, LayoutGrid } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 
@@ -20,11 +21,10 @@ function IconButton({ icon: Icon, label, active, onClick, id, ...rest }) {
 }
 
 // [[ActivityBar]]
-export function ActivityBar({ side, panel, onSide, onPanel, onHome }) {
+export function ActivityBar({ side, onSide, onHome }) {
   return (
     <nav id="activity" aria-label="Barres latérales" className="flex w-12 shrink-0 flex-col items-center border-r bg-sidebar">
       <IconButton id="btn-side" icon={Files} label="Explorateur" active={side} onClick={onSide} />
-      <IconButton id="btn-panel" icon={PanelRight} label="Détails" active={panel} onClick={onPanel} />
       <div className="flex-1" />
       <IconButton icon={LayoutGrid} label="Tous les projets" onClick={onHome} data-home="" />
     </nav>

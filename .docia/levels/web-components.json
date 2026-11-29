@@ -6,63 +6,54 @@
       "t": "Espace de travail",
       "s": "Workspace.jsx",
       "path": "web/src/components/Workspace.jsx",
-      "child": "d-web-Workspace",
       "role": "Assemble l'écran : explorateur, onglets, détails ; garde la vue et la sélection."
     },
     "topbar": {
       "t": "Fil d'Ariane",
       "s": "TopBar.jsx",
       "path": "web/src/components/TopBar.jsx",
-      "child": "d-web-TopBar",
       "role": "Chemin des vues sous les onglets, pour remonter d'un niveau."
     },
     "explorer": {
       "t": "Explorateur",
       "s": "Explorer.jsx",
       "path": "web/src/components/Explorer.jsx",
-      "child": "d-web-Explorer",
-      "role": "Arbre des fichiers à gauche, façon VS Code."
+      "role": "Arbre des fichiers à gauche, tout replié au départ ; suit l'onglet ouvert. Boutons : refaire la carte, tout replier."
     },
     "details": {
       "t": "Détails",
       "s": "Details.jsx",
       "path": "web/src/components/Details.jsx",
-      "child": "d-web-Details",
       "role": "Panneau de droite : infos du bloc ou de la flèche choisis."
     },
     "code": {
       "t": "Lecteur de code",
       "s": "CodeView.jsx",
       "path": "web/src/components/CodeView.jsx",
-      "child": "d-web-CodeView",
       "role": "Montre le code d'un fichier avec les lignes du bloc surlignées."
     },
     "home": {
       "t": "Accueil",
       "s": "Home.jsx",
       "path": "web/src/components/Home.jsx",
-      "child": "d-web-Home",
       "role": "Projets récents, créer la carte, ouvrir un projet."
     },
     "editor": {
       "t": "Zone centrale",
       "s": "Editor.jsx",
       "path": "web/src/components/Editor.jsx",
-      "child": "d-web-Editor",
-      "role": "Onglets, fil d'Ariane, puis l'organigramme ou le code."
+      "role": "Onglets, fil d'Ariane, puis l'organigramme ou le code ; bouton des détails à droite."
     },
     "activity": {
       "t": "Barre d'icônes",
       "s": "ActivityBar.jsx",
       "path": "web/src/components/ActivityBar.jsx",
-      "child": "d-web-ActivityBar",
-      "role": "Colonne d'icônes à gauche : cacher ou montrer l'explorateur et les détails."
+      "role": "Colonne d'icônes à gauche : cacher ou montrer l'explorateur, revenir aux projets."
     },
     "status": {
       "t": "Barre d'état",
       "s": "StatusBar.jsx",
       "path": "web/src/components/StatusBar.jsx",
-      "child": "d-web-StatusBar",
       "role": "Bande du bas : à relire, construction en cours, état de la carte, légende."
     }
   },
@@ -92,7 +83,7 @@
       "from": "workspace",
       "to": "explorer",
       "text": "contient",
-      "how": "Workspace donne les fichiers du bloc choisi ; l'explorateur renvoie le fichier cliqué."
+      "how": "Workspace donne les fichiers du bloc choisi et l'onglet ouvert ; l'explorateur renvoie le fichier cliqué ou demande de refaire la carte."
     },
     {
       "from": "workspace",

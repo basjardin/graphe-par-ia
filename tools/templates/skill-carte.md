@@ -19,17 +19,11 @@ Format complet : `{{format}}`. Lis-le d'abord.
    - `links` : qui appelle / lit / produit quoi. `text` = un verbe (« lance », « lit »). `how` = une phrase sur comment ils communiquent.
    - `t` (titre) : 16 caractères max, un nom parlant (« Intercepteur », pas « SaplingBlockMixin.java »). Le nom du fichier s'affiche déjà dessous.
    - `role` de chaque bloc : une phrase qui dit à quoi il sert, pas comment.
-4. Vues de détail : pour chaque fichier important (logique, décisions), un bloc avec `"child": "<id>"` et une vue `.docia/levels/<id>.json` :
-   - déroulé avec des conditions : `drakon` ; liste de parties : `file` ; liste de déclarations : `table` ;
-   - un ensemble de fichiers : une vue `graph` de plus.
-   - Parties d'un fichier : commentaire `// [[id]]` (ou `# [[id]]`) au-dessus dans le code, et `"sections": ["id"]` sur le bloc. Commentaire seulement, ne change pas le code.
-   - Dans une vue de détail, chaque bloc a `path` (son fichier) et `sections` : l'humain clique dessus pour voir ses lignes.
-   - Chaque bloc a `t` (titre lisible) et, si utile, `s` (le code court : nom de fonction, condition).
-   - `drakon` : `no` d'une condition = `exit`, un bloc posé à droite (hors `flow`), ou un bloc plus loin dans `flow`.
-   - Un dossier de code : une vue `graph` avec un bloc par fichier, et des vues de détail pour les gros fichiers.
+4. **Pas de vue par fichier.** Une liste des fonctions d'un fichier ne dit rien de plus que ses commentaires : ne la crée pas.
+   - Un dossier de code : une vue `graph` avec un bloc par fichier, et c'est tout.
+   - Parties d'un fichier : commentaire `// [[id]]` (ou `# [[id]]`) au-dessus dans le code, et `"sections": ["id"]` sur le bloc qui porte le fichier. Commentaire seulement, ne change pas le code.
 5. Tout est décrit, sans exception (« docia check » le vérifie) :
    - chaque fichier de code a son propre bloc (`path` ou `files`) avec un `role` ;
-   - chaque fichier de code de 15 lignes ou plus a sa vue de détail (organigramme) ;
    - chaque dossier qui contient des fichiers a un bloc qui le décrit (`path`, ou `files` d'un bloc qui regroupe plusieurs dossiers proches) ;
      par exemple une vue `graph` pour un dossier de fichiers générés, avec un bloc par sous-dossier ;
    - chaque fichier à la racine est décrit, ou mis dans `ignore`.

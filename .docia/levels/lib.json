@@ -6,113 +6,97 @@
       "t": "Ouvrir",
       "s": "open.mjs",
       "path": "tools/lib/open.mjs",
-      "role": "Lance le serveur pour un projet et l'ouvre dans le navigateur.",
-      "child": "d-tools-lib-open"
+      "role": "Lance le serveur pour un projet et l'ouvre dans le navigateur."
     },
     "app": {
       "t": "Fenêtre app",
       "s": "app.mjs",
       "path": "tools/lib/app.mjs",
-      "role": "Ouvre l'app dans sa propre fenêtre, sans terminal ni onglet.",
-      "child": "d-tools-lib-app"
+      "role": "Ouvre l'app dans sa propre fenêtre, sans terminal ni onglet."
     },
     "serve": {
       "t": "Serveur de test",
       "s": "serve.mjs",
       "path": "tools/lib/serve.mjs",
-      "role": "Lance server.py sur un port libre le temps d'un test.",
-      "child": "d-tools-lib-serve"
+      "role": "Lance server.py sur un port libre le temps d'un test."
     },
     "claude-bin": {
       "t": "Trouver Claude",
       "s": "claude-bin.mjs",
       "path": "tools/lib/claude-bin.mjs",
-      "role": "Trouve le programme Claude Code, même hors du PATH.",
-      "child": "d-tools-lib-claude-bin"
+      "role": "Trouve le programme Claude Code, même hors du PATH."
     },
     "shortcut": {
       "t": "Raccourci",
       "s": "shortcut.mjs",
       "path": "tools/lib/shortcut.mjs",
-      "role": "Crée l'icône « Lecteur de code » sur le bureau et dans le menu Démarrer.",
-      "child": "d-tools-lib-shortcut"
+      "role": "Crée l'icône « Lecteur de code » sur le bureau et dans le menu Démarrer."
     },
     "carte": {
       "t": "Construction",
       "s": "carte.mjs",
       "path": "tools/lib/carte.mjs",
-      "role": "Fait construire la carte par Claude Code, sans fenêtre, jusqu'à ce qu'elle soit complète.",
-      "child": "d-tools-lib-carte"
+      "role": "Fait construire la carte par Claude Code, sans fenêtre, jusqu'à ce qu'elle soit complète."
     },
     "init": {
       "t": "Préparer projet",
       "s": "init.mjs",
       "path": "tools/lib/init.mjs",
-      "role": "Prépare un projet : carte de départ, hook Claude Code, consignes dans CLAUDE.md.",
-      "child": "d-tools-lib-init"
+      "role": "Prépare un projet : carte de départ, hook Claude Code, consignes dans CLAUDE.md."
     },
     "checks": {
       "t": "Contrôles",
       "s": "checks.mjs",
       "path": "tools/lib/checks.mjs",
-      "role": "Vérifie un projet : format, fichiers sur le disque, parties [[id]], mises en page.",
-      "child": "d-tools-lib-checks"
+      "role": "Vérifie un projet : format, fichiers sur le disque, parties [[id]], mises en page."
     },
     "advice": {
       "t": "Conseils",
       "s": "advice.mjs",
       "path": "tools/lib/advice.mjs",
-      "role": "Liste ce qui manque encore sur la carte (« manquant »).",
-      "child": "d-tools-lib-advice"
+      "role": "Liste ce qui manque encore sur la carte (« manquant »)."
     },
     "project": {
       "t": "Charger projet",
       "s": "project.mjs",
       "path": "tools/lib/project.mjs",
-      "role": "Charge un projet en appelant server.py --dump (même lecture que l'app).",
-      "child": "d-tools-lib-project"
+      "role": "Charge un projet en appelant server.py --dump (même lecture que l'app)."
     },
     "levels": {
       "t": "Chemins de vues",
       "s": "levels.mjs",
       "path": "tools/lib/levels.mjs",
-      "role": "Calcule quels blocs double-cliquer pour atteindre chaque vue.",
-      "child": "d-tools-lib-levels"
+      "role": "Calcule quels blocs double-cliquer pour atteindre chaque vue."
     },
     "report": {
       "t": "Rapports",
       "s": "report.mjs",
       "path": "tools/lib/report.mjs",
-      "role": "Écrit la carte en texte (map) et la liste à relire (à relire).",
-      "child": "d-tools-lib-report"
+      "role": "Écrit la carte en texte (map) et la liste à relire (à relire)."
     },
     "review": {
       "t": "Relecture (outil)",
       "s": "review.mjs",
       "path": "tools/lib/review.mjs",
-      "role": "Lit et écrit review.json côté outils.",
-      "child": "d-tools-lib-review"
+      "role": "Lit et écrit review.json côté outils."
     },
     "touched": {
       "t": "Fichier touché",
       "s": "touched.mjs",
       "path": "tools/lib/touched.mjs",
-      "role": "Fichier modifié par l'IA -> blocs de la carte à relire.",
-      "child": "d-tools-lib-touched"
+      "role": "Fichier modifié par l'IA -> blocs de la carte à relire."
     },
     "e2e": {
       "t": "Test direct",
       "s": "e2e.mjs",
       "path": "tools/lib/e2e.mjs",
-      "role": "Test de bout en bout : relecture enregistrée et rechargement en direct.",
-      "child": "d-tools-lib-e2e"
+      "role": "Test de bout en bout : relecture enregistrée et rechargement en direct."
     },
     "e2e-home": {
       "t": "Test accueil",
       "s": "e2e-home.mjs",
       "path": "tools/lib/e2e-home.mjs",
-      "role": "Test de bout en bout de l'accueil : ouvrir, revenir, récents.",
-      "child": "d-tools-lib-e2e-home"
+      "role": "Test de bout en bout de l'accueil : ouvrir, revenir, récents."
     }
   },
   "zones": [

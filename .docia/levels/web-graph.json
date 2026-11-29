@@ -6,35 +6,30 @@
       "t": "Schéma",
       "s": "Canvas.jsx",
       "path": "web/src/graph/Canvas.jsx",
-      "child": "d-web-Canvas",
       "role": "Zone de dessin : zoom, déplacement, clics sur les blocs."
     },
     "flow": {
       "t": "Préparation",
       "s": "buildFlow.js",
       "path": "web/src/graph/buildFlow.js",
-      "child": "d-web-buildFlow",
       "role": "Transforme une vue .docia en blocs et flèches à dessiner."
     },
     "elk": {
       "t": "Mise en page",
       "s": "elkLayout.js",
       "path": "web/src/graph/elkLayout.js",
-      "child": "d-web-elkLayout",
       "role": "Demande à ELK de placer blocs, zones et flèches."
     },
     "nodes": {
       "t": "Formes des blocs",
       "s": "nodes.jsx",
       "path": "web/src/graph/nodes.jsx",
-      "child": "d-web-nodes",
       "role": "Dessin de chaque sorte de bloc."
     },
     "edge": {
       "t": "Flèches",
       "s": "ElkEdge.jsx",
       "path": "web/src/graph/ElkEdge.jsx",
-      "child": "d-web-ElkEdge",
       "role": "Dessin d'une flèche avec son texte et sa pastille « i »."
     }
   },

@@ -11,9 +11,11 @@ export function useProject() {
   const [error, setError] = useState(null);
   const [changed, setChanged] = useState({ files: [], n: 0 });
   const busy = useRef(false);
+  const queued = useRef(null);
 
   const reload = useCallback(async (files = []) => {
-    if (busy.current) return;
+    // Un changement qui arrive pendant un chargement est mis de côté, jamais perdu.
+    if (busy.current) { queued.current = [...(queued.current || []), ...files]; return; }
     busy.current = true;
     try {
       const data = await api.project();
@@ -21,7 +23,12 @@ export function useProject() {
       else { setHome(false); setProject(prepare(data)); setChanged(c => ({ files, n: c.n + 1 })); }
       setError(null);
     } catch (err) { setError(err.message); }
-    finally { busy.current = false; }
+    finally {
+      busy.current = false;
+      const next = queued.current;
+      queued.current = null;
+      if (next) setTimeout(() => reload(next), 0);
+    }
   }, []);
 
   useEffect(() => { reload(); }, [reload]);

@@ -47,7 +47,18 @@ export async function liveCheck() {
       await waitFor(page, "document.querySelector('[data-node=\"main\"]').dataset.state === 'warn'", 5000);
     });
 
-    // 4. Code ouvert puis modifié sur le disque : le lecteur montre la nouvelle ligne.
+    // 4. docia.json illisible un instant (l'outil l'écrit) : la surveillance survit, le direct marche encore.
+    await step('Direct : survit à un docia.json cassé', async () => {
+      const p = join(dir, '.docia', 'docia.json');
+      const saved = readFileSync(p, 'utf8');
+      writeFileSync(p, '{ "name": ');   // JSON tronqué, comme pendant une écriture
+      await sleep(900);                 // deux tours de surveillance (POLL = 0,4 s)
+      writeFileSync(p, saved);
+      setStates(dir, { 'root:main': 'bad' }, 'test');
+      await waitFor(page, "document.querySelector('[data-node=\"main\"]').dataset.state === 'bad'", 5000);
+    });
+
+    // 5. Code ouvert puis modifié sur le disque : le lecteur montre la nouvelle ligne.
     await step('Direct : code', async () => {
       await click('[data-node="main"]');
       await click('#panel [data-act="code"]');
@@ -57,7 +68,7 @@ export async function liveCheck() {
       await waitFor(page, `document.querySelectorAll('#code .ln').length === ${before + 1}`, 5000);
     });
 
-    // 5. Vue d'un fichier : bouton « Code » = le code en grand ; « Organigramme » = retour au schéma.
+    // 6. Vue d'un fichier : bouton « Code » = le code en grand ; « Organigramme » = retour au schéma.
     await step('Bouton Organigramme / Code', async () => {
       await page.eval("document.querySelector('[data-node=\"mix\"]').dispatchEvent(new MouseEvent('dblclick', { bubbles: true }))");
       await waitFor(page, "document.getElementById('mode')");

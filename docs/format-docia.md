@@ -84,10 +84,9 @@ L'app affiche les erreurs dans un bandeau rouge sans planter. Une boucle de vues
 
 ## Carte complète (« docia check » : lignes « à compléter »)
 
-Règles de couverture, dans `app/js/advice.js` (aussi affichées en bas de la liste de fichiers de l'app) :
+Règles de couverture, dans `core/advice.js` (aussi affichées en bas de la liste de fichiers de l'app) :
 
 - chaque fichier de code a son propre bloc (`path` ou `files`) avec un `role` non vide ;
-- chaque fichier de code de 15 lignes ou plus a sa vue de détail (`child` du bloc, ou bloc dans une vue de détail) ;
 - chaque dossier qui contient des fichiers est le `path` ou dans les `files` d'un bloc (ou tous ses fichiers sont décrits) ;
 - chaque fichier à la racine est décrit, ou dans `ignore` ;
 - dans une vue de détail, chaque bloc a `path` et `sections`.

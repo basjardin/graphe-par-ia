@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { checkProject } from '../tools/lib/checks.mjs';
 
 // [[t1]]
-test('gros fichier sans vue de détail, bloc de détail sans path : signalés ; petit fichier : non', () => {
+test('aucune vue de détail exigée par taille ; bloc de vue de détail sans path : signalé', () => {
   const dir = mkdtempSync(join(tmpdir(), 'docia-advice-'));
   try {
     mkdirSync(join(dir, '.docia', 'levels'), { recursive: true });
@@ -20,8 +20,9 @@ test('gros fichier sans vue de détail, bloc de détail sans path : signalés ; 
       flow: ['a'], nodes: { a: { t: 'A', role: 'r' } } }));
     const { errors, advice } = checkProject(dir);
     assert.deepEqual(errors, []);
-    assert.equal(advice.length, 2);
-    assert.match(advice.join('\n'), /sans vue de détail .*gros\.py \(80 l\., bloc root:gros\)/);
+    // La carte n'a plus d'étage par fichier : la taille d'un fichier ne réclame plus de vue.
+    assert.doesNotMatch(advice.join('\n'), /vue de détail/);
+    assert.equal(advice.length, 1);
     assert.match(advice.join('\n'), /d:a « A » : pas de « path »/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

@@ -9,7 +9,6 @@ import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from '@/componen
 import { Canvas } from '@/graph/Canvas.jsx';
 import { ActivityBar } from './ActivityBar.jsx';
 import { StatusBar } from './StatusBar.jsx';
-import { TopBar } from './TopBar.jsx';
 import { Explorer } from './Explorer.jsx';
 import { Details } from './Details.jsx';
 import { CodeView } from './CodeView.jsx';
@@ -24,6 +23,7 @@ export function Workspace({ project, changed, onHome, reload }) {
   const [active, setActive] = useState('chart');  // 'chart' ou le chemin d'un onglet
   const [side, setSide] = useState(true);         // explorateur visible
   const [panel, setPanel] = useState(true);       // panneau de détails visible
+  const [asking, setAsking] = useState(false);    // demande « refaire la carte » en cours
 
   // Rechargement : la vue ouverte est gardée si elle existe encore.
   useEffect(() => {
@@ -36,6 +36,7 @@ export function Workspace({ project, changed, onHome, reload }) {
   const viewFile = useMemo(() => fileOfView(lid), [lid, project]);
   const edge = edgeIdx !== null && lvl?.edges?.[edgeIdx]?.how ? lvl.edges[edgeIdx] : null;
   const selectedFiles = useMemo(() => new Set(selected && lvl?.nodes[selected] ? filesOf(lid, selected).filter(f => !f.count).map(f => f.p) : []), [selected, lid, project]);
+  const activePath = active === 'chart' ? null : active;
 
   // Ouvre (ou montre) l'onglet d'un fichier.
   const openTab = (path, key = null) => {
@@ -68,6 +69,13 @@ export function Workspace({ project, changed, onHome, reload }) {
     api.review(readKeys(l, i), 'ok').catch(() => {});
     markRead(n); reload();
   };
+  // Refait la carte : Claude repart du projet ouvert, le bandeau d'avancement prend la suite.
+  const rebuild = async () => {
+    setAsking(true);
+    try { await api.open(project.dir, true); } catch { /* erreur montrée par le bandeau rouge */ }
+    setAsking(false);
+    reload();
+  };
   const onAct = act => {
     const n = lvl.nodes[selected];
     if (act === 'zoom') open(selected);
@@ -84,16 +92,18 @@ export function Workspace({ project, changed, onHome, reload }) {
         </div>
       )}
       <div className="flex min-h-0 flex-1">
-        <ActivityBar side={side} panel={panel} onSide={() => setSide(v => !v)} onPanel={() => setPanel(v => !v)} onHome={onHome} />
+        <ActivityBar side={side} onSide={() => setSide(v => !v)} onHome={onHome} />
         <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1">
           {side && <>
             <ResizablePanel defaultSize="20" minSize="12">
-              <Explorer project={project} lid={lid} selectedFiles={selectedFiles} version={changed.n} onFile={showFile} />
+              <Explorer key={project.dir} project={project} lid={lid} selectedFiles={selectedFiles} activePath={activePath}
+                version={changed.n} onFile={showFile} onRebuild={rebuild} building={asking || !!project.building} />
             </ResizablePanel>
             <ResizableHandle />
           </>}
           <ResizablePanel defaultSize="58" minSize="30">
             <Editor project={project} trail={trail} tabs={tabs} active={active} viewFile={viewFile}
+              panel={panel} onPanel={() => setPanel(v => !v)}
               onCrumb={i => goLevel(trail.slice(0, i + 1))} onTab={setActive} onClose={closeTab} onOpenTab={openTab}
               chart={lvl && <Canvas lid={lid} lvl={lvl} version={changed.n} selected={selected} selectedEdge={edgeIdx}
                 onSelect={select} onSelectEdge={i => { setSelected(null); setEdgeIdx(i); }} onOpen={open} />}

@@ -82,7 +82,8 @@ La carte se met à jour en direct. Garde-la juste : c'est ce qu'il lit à la pla
 ### Vues
 
 - Vue d'ensemble : `"layout": "graph"`, des `links` (`from`, `to`, `text`, `how`) et des `zones` (`label`, `nodes`). Aucune coordonnée.
-- Détail d'un fichier : `file` (liste), `drakon` (déroulé avec conditions oui/non) ou `table` (déclarations).
+- Pas de vue par fichier : une liste des fonctions d'un fichier ne dit rien de plus que ses commentaires.
+  Un dossier de code = une vue `graph` avec un bloc par fichier.
 - Format complet : `C:/Users/basja/Documents/code/doc ia/docs/format-docia.md`.
 
 ### Avant de rendre

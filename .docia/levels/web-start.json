@@ -12,14 +12,12 @@
       "t": "Application",
       "s": "App.jsx",
       "path": "web/src/App.jsx",
-      "child": "d-web-App",
       "role": "Choisit entre l'accueil et l'espace de travail."
     },
     "vite": {
       "t": "Compilation",
       "s": "vite.config.js",
       "path": "web/vite.config.js",
-      "child": "d-web-vite",
       "role": "Réglages de Vite : React, Tailwind, raccourcis, relais vers le serveur."
     }
   },

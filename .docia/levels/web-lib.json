@@ -6,28 +6,24 @@
       "t": "Projet en direct",
       "s": "useProject.js",
       "path": "web/src/lib/useProject.js",
-      "child": "d-web-useProject",
       "role": "Charge le projet et le recharge à chaque changement."
     },
     "api": {
       "t": "Appels serveur",
       "s": "api.js",
       "path": "web/src/lib/api.js",
-      "child": "d-web-api",
       "role": "Toutes les requêtes vers le serveur Python."
     },
     "prep": {
       "t": "Préparation",
       "s": "project.js",
       "path": "web/src/lib/project.js",
-      "child": "d-web-project",
       "role": "Valide, met en page et rattache les fichiers aux blocs."
     },
     "view": {
       "t": "Navigation",
       "s": "view.js",
       "path": "web/src/lib/view.js",
-      "child": "d-web-view",
       "role": "Retrouve le fichier d'une vue ou le bloc d'un fichier."
     },
     "utils": {

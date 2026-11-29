@@ -4,7 +4,7 @@ import os
 import threading
 import time
 
-from .project import ALWAYS_IGNORED
+from .project import ALWAYS_IGNORED, read_json_safe
 
 POLL = 0.4      # secondes entre deux tours de surveillance
 PING = 15       # secondes entre deux messages « toujours là » (garde la connexion ouverte)
@@ -23,7 +23,9 @@ class Watcher:
     def scan(self):
         """{ chemin relatif : (date de modif, taille) } pour .docia/ et les fichiers non ignorés."""
         root = self.project.root
-        ignore = {p.rstrip("/") for p in self.project.config().get("ignore", [])}
+        # Lecture tolérante : docia.json peut être en cours d'écriture par l'outil.
+        cfg = read_json_safe(os.path.join(self.project.docia, "docia.json")) or {}
+        ignore = {p.rstrip("/") for p in cfg.get("ignore", [])}
         out = {}
         for dirpath, dirnames, filenames in os.walk(root):
             rel_dir = os.path.relpath(dirpath, root).replace(os.sep, "/")
@@ -52,8 +54,8 @@ class Watcher:
             time.sleep(POLL)
             try:
                 snap = self.scan()
-            except OSError:
-                continue
+            except Exception:  # noqa: BLE001
+                continue  # un tour raté ne doit jamais tuer la surveillance
             # Fichiers ajoutés, supprimés ou modifiés depuis le dernier tour.
             diff = sorted(k for k in set(snap) | set(self.snapshot) if snap.get(k) != self.snapshot.get(k))
             self.snapshot = snap

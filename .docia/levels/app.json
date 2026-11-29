@@ -6,8 +6,7 @@
       "t": "Lancement",
       "s": "server.py",
       "path": "app/server.py",
-      "role": "Point d'entrée : lit les options, prépare le projet ouvert et lance le serveur web.",
-      "child": "d-app-server"
+      "role": "Point d'entrée : lit les options, prépare le projet ouvert et lance le serveur web."
     },
     "backend": {
       "t": "Serveur",
