@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 import { appendFileSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fill, dociaCommand } from './init.mjs';
+import { findClaude, spawnOptions } from './claude-bin.mjs';
 
 const lockPath = dir => join(dir, '.docia', 'carte.lock');
 const cfgPath = dir => join(dir, '.docia', 'docia.json');
@@ -56,7 +57,9 @@ export function buildMap(dir, onStep = () => {}) {
     const args = ['-p', '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits',
       '--allowedTools', 'Read', 'Glob', 'Grep', 'Edit', 'Write', 'Bash(node:*)'];
     let proc;
-    try { proc = spawn('claude', args, { cwd: dir, stdio: ['pipe', 'pipe', 'pipe'] }); } catch (err) { return finish(false, err.message); }
+    const bin = findClaude();
+    if (!bin) return finish(false, 'Claude Code introuvable : installe-le, ou donne son chemin dans la variable CLAUDE_BIN');
+    try { proc = spawn(bin.includes(' ') && /\.cmd$/i.test(bin) ? `"${bin}"` : bin, args, { cwd: dir, stdio: ['pipe', 'pipe', 'pipe'], ...spawnOptions(bin) }); } catch (err) { return finish(false, err.message); }
     process.on('exit', () => proc.kill()); // docia arrêté : Claude aussi
     proc.on('error', err => finish(false, err.code === 'ENOENT' ? 'Claude Code introuvable (commande « claude »)' : err.message));
     proc.stdin.end(prompt);
