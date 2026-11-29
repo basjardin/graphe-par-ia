@@ -18,3 +18,8 @@ Thumbs.db
 
 # Captures de tools/shots.mjs
 shots/
+
+# États de relecture et journal de construction de la carte (changent tout le temps)
+.docia/review.json
+.docia/carte.log
+.docia/carte.lock

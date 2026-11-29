@@ -1,4 +1,4 @@
-// Petits outils sans état : chemins et échappement HTML.
+// Petits outils sans état : nom et type d'un chemin, échappement HTML.
 
 // [[contenu]]
 export function baseName(p) { return p.split('/').filter(Boolean).pop(); }
