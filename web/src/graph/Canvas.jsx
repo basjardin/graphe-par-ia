@@ -1,6 +1,6 @@
 // Schéma de la vue courante (React Flow) : zoom, déplacement, clic = sélectionner, double-clic = ouvrir.
 import { useEffect, useMemo, useState } from 'react';
-import { ReactFlow, Background, Controls, MiniMap, ReactFlowProvider, useReactFlow } from '@xyflow/react';
+import { ReactFlow, Background, Controls, ReactFlowProvider, useReactFlow } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { nodeTypes } from './nodes.jsx';
 import { edgeTypes } from './ElkEdge.jsx';
@@ -44,7 +44,6 @@ function FlowInner({ lid, lvl, version, selected, selectedEdge, onSelect, onSele
         proOptions={{ hideAttribution: true }} colorMode="system">
         <Background gap={24} size={1} />
         <Controls showInteractive={false} position="bottom-left" />
-        <MiniMap pannable zoomable position="bottom-right" className="!bg-card" />
       </ReactFlow>
     </div>
   );

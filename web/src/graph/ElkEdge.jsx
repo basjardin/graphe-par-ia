@@ -18,17 +18,30 @@ function roundedPath(points, r = 6) {
   return d + ` L ${last.x} ${last.y}`;
 }
 
+// [[midPoint]]
+// Milieu du plus long tronçon (là où poser la pastille d'une flèche sans texte).
+function midPoint(points) {
+  let best = { len: -1, x: points[0].x, y: points[0].y };
+  for (let i = 1; i < points.length; i++) {
+    const p = points[i - 1], c = points[i], len = Math.hypot(c.x - p.x, c.y - p.y);
+    if (len > best.len) best = { len, x: (p.x + c.x) / 2, y: (p.y + c.y) / 2 };
+  }
+  return best;
+}
+
 // [[ElkEdge]]
 export function ElkEdge({ id, data, selected, markerEnd }) {
   const path = roundedPath(data.points);
   const l = data.label;
+  // Centre du texte (ELK) ou, sans texte, milieu de la flèche ; la pastille « i » suit le texte.
+  const c = l ? { x: l.x + l.w / 2, y: l.y + l.h / 2 } : midPoint(data.points);
   return <>
     <BaseEdge id={id} path={path} markerEnd={markerEnd}
       style={{ stroke: selected ? 'var(--primary)' : 'var(--muted-foreground)', strokeWidth: selected ? 2 : 1.25 }} />
     {(l || data.how) && (
       <EdgeLabelRenderer>
         <div className="nodrag nopan pointer-events-auto absolute flex items-center gap-1"
-          style={{ transform: `translate(${l ? l.x : data.points[0].x}px, ${l ? l.y : data.points[0].y}px)` }}>
+          style={{ transform: `translate(-50%, -50%) translate(${c.x}px, ${c.y}px)` }}>
           {data.text && <span className="rounded bg-background/90 px-1 text-[11px] leading-4 text-muted-foreground">{data.text}</span>}
           {data.how && (
             <button type="button" data-edge={data.index} title="Comment ils communiquent"

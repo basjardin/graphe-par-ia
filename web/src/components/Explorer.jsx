@@ -4,7 +4,7 @@ import { ChevronDown, ChevronRight, File } from 'lucide-react';
 import { state } from '@core/state.js';
 import { stateOf } from '@core/model.js';
 import { levelsUnder } from '@core/files.js';
-import { coverage } from '@core/advice.js';
+import { coverage, undescribedDirs } from '@core/advice.js';
 import { buildTree, sortedChildren, blockOf, dirStats, ancestors } from '@core/explorer.js';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
@@ -26,7 +26,7 @@ function useOpenDirs(dir, tree) {
 
 // [[Row]]
 // Une ligne : dossier (repliable, dossiers à un seul sous-dossier regroupés) ou fichier (couleur selon son bloc).
-function Rows({ dir, depth, open, toggle, info, onFile }) {
+function Rows({ dir, depth, open, toggle, info, onFile, todo }) {
   const { dirs, files } = sortedChildren(dir);
   const pad = { paddingLeft: 6 + depth * 12 };
   return <>
@@ -39,10 +39,11 @@ function Rows({ dir, depth, open, toggle, info, onFile }) {
           <button type="button" data-dir={d.path} style={pad} title={d.path} aria-expanded={isOpen} onClick={() => toggle(d.path)}
             className="flex w-full items-center gap-1 rounded px-1 py-[3px] text-left text-[13px] hover:bg-accent">
             {isOpen ? <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" /> : <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" />}
-            <span className="min-w-0 flex-1 truncate">{name}</span>
+            <span className={cn('min-w-0 flex-1 truncate', todo.has(d.path) && 'italic text-amber-600 dark:text-amber-400')}
+              title={todo.has(d.path) ? 'Dossier pas encore décrit sur la carte' : d.path}>{todo.has(d.path) && '? '}{name}</span>
             <span className="text-[10px] tabular-nums text-muted-foreground">{dirStats(d).count}</span>
           </button>
-          {isOpen && <ul><Rows dir={d} depth={depth + 1} open={open} toggle={toggle} info={info} onFile={onFile} /></ul>}
+          {isOpen && <ul><Rows dir={d} depth={depth + 1} open={open} toggle={toggle} info={info} onFile={onFile} todo={todo} /></ul>}
         </li>
       );
     })}
@@ -88,6 +89,7 @@ export function Explorer({ project, lid, selectedFiles, version, onFile }) {
   };
   const s = dirStats(tree);
   const lost = state.RAW_FILES.filter(f => !blockOf(f.p)).length;
+  const todo = useMemo(() => undescribedDirs(state.RAW_FILES), [version]); // eslint-disable-line react-hooks/exhaustive-deps
   const left = coverage(state.RAW_FILES, 8);
 
   return (
@@ -98,10 +100,11 @@ export function Explorer({ project, lid, selectedFiles, version, onFile }) {
         <div className="text-xs text-muted-foreground">{s.count} fichiers · {s.lines} lignes</div>
       </div>
       <ScrollArea className="min-h-0 flex-1">
-        <ul className="p-1.5"><Rows dir={tree} depth={0} open={open} toggle={toggle} info={info} onFile={onFile} /></ul>
+        <ul className="p-1.5"><Rows dir={tree} depth={0} open={open} toggle={toggle} info={info} onFile={onFile} todo={todo} /></ul>
       </ScrollArea>
       <div className="border-t px-3 py-2 text-xs text-muted-foreground">
-        {lost > 0 && <div className="font-medium text-amber-600 dark:text-amber-400">{lost} fichier(s) pas encore sur la carte.</div>}
+        {lost > 0 && <div className="font-medium text-amber-600 dark:text-amber-400">{lost} fichier(s) pas encore sur la carte (en orange).</div>}
+        {todo.size > 0 && <div className="font-medium text-amber-600 dark:text-amber-400">{todo.size} dossier(s) à décrire (en orange).</div>}
         {left.length
           ? <div className="tcover" title={left.join('\n')}><b className="text-amber-600 dark:text-amber-400">Carte incomplète : {left.length} point(s).</b> Survoler pour le détail.</div>
           : <div className="tcover">Chaque fichier et dossier est décrit.</div>}

@@ -69,3 +69,14 @@ function hasDetail(path, d) {
   if (d.n.child && state.LEVELS[d.n.child]) return true;
   return Object.values(state.LEVELS).some(lvl => isWide(lvl) && Object.values(lvl.nodes).some(n => n.path === path));
 }
+
+// [[undescribedDirs]]
+// Dossiers que la carte doit encore décrire (mêmes règles que « coverage ») : sert à les repérer dans l'explorateur.
+export function undescribedDirs(files) {
+  const desc = described();
+  const byDir = new Map();
+  for (const f of files) (byDir.get(dirOf(f.p)) || byDir.set(dirOf(f.p), []).get(dirOf(f.p))).push(f.p);
+  const out = new Set();
+  for (const [dir, ps] of byDir) if (dir !== '' && !ps.every(p => desc.has(p)) && !desc.has(dir)) out.add(dir);
+  return out;
+}
