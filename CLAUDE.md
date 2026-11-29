@@ -4,12 +4,18 @@ App web locale : affiche la carte d'un projet (`.docia/`), les blocs à relire, 
 Se met à jour en direct pendant que l'IA code. Projet exemple : `wildgenes/` (mod Minecraft).
 `maquette/` = ancienne maquette, référence seulement, ne pas modifier.
 
-## Lancer
+## Utiliser sur un projet
 
-- App : `python app/server.py wildgenes 5174` puis http://localhost:5174
+- Une fois : `npm link` dans ce dossier -> commande `docia` partout.
+- Dans le dossier du projet : `docia init` (carte de départ, hook, consignes CLAUDE.md), puis `docia open`.
+- Seul `.docia/` va dans le projet ; l'app reste ici.
+
+## Développer l'outil
+
+- App sur l'exemple : `cd wildgenes` puis `docia open` (ou `python app/server.py wildgenes 5174` depuis ici)
 - Vérif complète : `node tools/check.mjs` (taille des fichiers, tests, format, rendu Chrome, bout-en-bout)
 - Tests seuls : `npm test` ; format seul : `node tools/validate.mjs wildgenes`
-- Outil pour l'IA : `node tools/docia.mjs` (check, map, todo, touched, flag, hook)
+- Outil : `docia` (init, open, check, map, todo, touched, flag, hook)
 - Captures des vues : `node tools/shots.mjs wildgenes shots`
 
 ## Carte des fichiers
@@ -39,7 +45,7 @@ Se met à jour en direct pendant que l'IA code. Projet exemple : `wildgenes/` (m
 | `tools/check.mjs`, `render.mjs`, `browser.mjs` | Vérif complète ; Chrome sans fenêtre. |
 | `tests/` | Tests `node --test`. |
 | `docs/format-docia.md` | Format des fichiers `.docia`. |
-| `docs/consignes-ia.md` | Consignes à copier dans le CLAUDE.md d'un projet documenté. |
+| `tools/templates/claude-section.md` | Consignes ajoutées au CLAUDE.md d'un projet par `docia init`. |
 
 ## Règles
 

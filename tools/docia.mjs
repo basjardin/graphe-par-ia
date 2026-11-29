@@ -1,16 +1,21 @@
+#!/usr/bin/env node
 // Outil en ligne de commande pour une IA (ou un humain) qui code dans un projet documenté par .docia/.
-// Usage : node tools/docia.mjs <commande> [options]   (voir HELP)
+// Usage : docia <commande> [options]   (après « npm link » dans le dossier de l'outil ; voir HELP)
 import { dirname } from 'node:path';
 import { checkProject, prepare } from './lib/checks.mjs';
 import { loadProject } from './lib/project.mjs';
 import { mapText, todoText } from './lib/report.mjs';
 import { setStates, findProject } from './lib/review.mjs';
 import { relPath, linesOf, blocksFor } from './lib/touched.mjs';
+import { openApp } from './lib/open.mjs';
+import { initProject } from './lib/init.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { state } from '../app/js/state.js';
 
-const HELP = `docia : garder la carte .docia à jour pendant qu'on code.
+const HELP = `docia : garder la carte .docia à jour pendant qu'on code. À lancer depuis le dossier du projet.
 
+  init                       prépare le projet : .docia/ (carte de départ), hook Claude Code, consignes dans CLAUDE.md
+  open [--port 5174]         lance le lecteur de code et l'ouvre dans le navigateur
   check                      vérifie le format, les chemins et les sections [[id]]
   map                        affiche la carte : vues, blocs (vue:bloc), fichiers, états
   todo                       liste les blocs à relire ou à problème, avec leurs lignes
@@ -26,6 +31,8 @@ function parse(argv) {
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--project') opts.project = argv[++i];
     else if (argv[i] === '--lines') opts.lines = argv[++i];
+    else if (argv[i] === '--port') opts.port = +argv[++i];
+    else if (argv[i] === '--no-browser') opts.noBrowser = true;
     else opts.args.push(argv[i]);
   }
   return opts;
@@ -65,14 +72,20 @@ function hook(input) {
   // Message renvoyé à l'IA : quoi relire, ou fichier à ajouter à la carte.
   const msg = keys.length
     ? `docia : ${rel} modifié, blocs marqués à relire : ${keys.join(', ')}. Mets à jour leur « role » dans .docia/levels/ si le sens a changé.`
-    : `docia : ${rel} n'est sur aucun bloc de la carte .docia. Ajoute-le (path ou files d'un bloc), puis lance « node tools/docia.mjs check ».`;
+    : `docia : ${rel} n'est sur aucun bloc de la carte .docia. Ajoute-le (path ou files d'un bloc), puis vérifie avec « docia check » (commande dans CLAUDE.md).`;
   return { hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: msg } };
 }
 
 const opts = parse(process.argv.slice(2));
 const [cmd, ...rest] = opts.args;
 try {
-  if (cmd === 'check') {
+  if (cmd === 'init') {
+    const dir = opts.project || process.cwd();
+    for (const line of initProject(dir)) console.log('- ' + line);
+    console.log('Ensuite : « docia open » pour voir la carte, et demander à l’IA de la compléter (voir CLAUDE.md).');
+  } else if (cmd === 'open') {
+    await openApp(projectOr(opts), { port: opts.port || 5174, browser: !opts.noBrowser });
+  } else if (cmd === 'check') {
     const { errors, warnings } = checkProject(projectOr(opts));
     for (const w of warnings) console.log('attention : ' + w);
     for (const e of errors) console.log('ERREUR : ' + e);
