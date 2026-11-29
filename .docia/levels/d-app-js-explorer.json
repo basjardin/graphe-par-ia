@@ -1,0 +1,60 @@
+{
+  "title": "explorer.js",
+  "layout": "file",
+  "flowW": 460,
+  "sideW": 250,
+  "flow": [
+    "buildTree",
+    "sortedChildren",
+    "blockOf",
+    "dirStats",
+    "ancestors"
+  ],
+  "nodes": {
+    "buildTree": {
+      "t": "Arbre des dossiers",
+      "s": "buildTree(files)",
+      "path": "app/js/explorer.js",
+      "sections": [
+        "buildTree"
+      ],
+      "role": "Range la liste plate des fichiers en dossiers et sous-dossiers."
+    },
+    "sortedChildren": {
+      "t": "Ordre d'affichage",
+      "s": "sortedChildren(dir)",
+      "path": "app/js/explorer.js",
+      "sections": [
+        "sortedChildren"
+      ],
+      "role": "Dossiers d'abord, puis fichiers, par ordre alphabétique."
+    },
+    "blockOf": {
+      "t": "Bloc d'un fichier",
+      "s": "blockOf(path)",
+      "path": "app/js/explorer.js",
+      "sections": [
+        "blockOf"
+      ],
+      "role": "Trouve le bloc de la carte qui porte ce fichier (lui-même ou son dossier)."
+    },
+    "dirStats": {
+      "t": "Taille d'un dossier",
+      "s": "dirStats(dir)",
+      "path": "app/js/explorer.js",
+      "sections": [
+        "dirStats"
+      ],
+      "role": "Compte les fichiers et les lignes sous un dossier."
+    },
+    "ancestors": {
+      "t": "Dossiers parents",
+      "s": "ancestors(path)",
+      "path": "app/js/explorer.js",
+      "sections": [
+        "ancestors"
+      ],
+      "role": "Liste les dossiers qui contiennent un fichier, pour les ouvrir."
+    }
+  }
+}

@@ -120,6 +120,13 @@
       "path": "app/js/render/",
       "child": "render",
       "role": "Dessine le schéma, la liste, le panneau, le code et l'accueil."
+    },
+    "explorer": {
+      "t": "Explorateur",
+      "s": "explorer.js",
+      "path": "app/js/explorer.js",
+      "role": "Construit l'arbre des dossiers et trouve le bloc de chaque fichier, pour l'explorateur de gauche.",
+      "child": "d-app-js-explorer"
     }
   },
   "zones": [
@@ -152,7 +159,8 @@
         "sections",
         "advice",
         "constants",
-        "util"
+        "util",
+        "explorer"
       ]
     }
   ],

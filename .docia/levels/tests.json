@@ -78,6 +78,13 @@
       "path": "tests/labels.test.mjs",
       "role": "Vérifie que les textes de flèches évitent les blocs et que les flèches parallèles sont écartées.",
       "child": "d-tests-labels-test"
+    },
+    "explorer": {
+      "t": "Test explorateur",
+      "s": "explorer.test.mjs",
+      "path": "tests/explorer.test.mjs",
+      "role": "Vérifie l'arbre des dossiers de l'explorateur : ordre, tailles, dossiers parents.",
+      "child": "d-tests-explorer-test"
     }
   },
   "zones": [
@@ -88,7 +95,8 @@
         "files",
         "sections",
         "validate",
-        "advice"
+        "advice",
+        "explorer"
       ]
     },
     {

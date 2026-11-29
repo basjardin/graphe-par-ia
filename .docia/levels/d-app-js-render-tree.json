@@ -5,46 +5,76 @@
   "sideW": 250,
   "flow": [
     "imports",
+    "loadOpen",
+    "rowsHtml",
     "drawTree",
     "coverageHtml",
+    "toggleDir",
     "paintTree"
   ],
   "nodes": {
     "imports": {
-      "t": "Modules utilisés",
-      "s": "import",
+      "t": "Outils utilisés",
+      "s": "import …",
+      "path": "app/js/render/tree.js",
       "sections": [
         "imports"
       ],
-      "role": "La liste des modules dont ce fichier a besoin.",
-      "path": "app/js/render/tree.js"
+      "role": "Ce que l'explorateur utilise : état, rattachement des fichiers, arbre des dossiers."
+    },
+    "loadOpen": {
+      "t": "Dossiers ouverts gardés",
+      "s": "loadOpen(tree)",
+      "path": "app/js/render/tree.js",
+      "sections": [
+        "loadOpen"
+      ],
+      "role": "Retrouve les dossiers ouverts à la dernière visite ; sinon ouvre le premier niveau."
+    },
+    "rowsHtml": {
+      "t": "Lignes de l'arbre",
+      "s": "rowsHtml(dir, depth)",
+      "path": "app/js/render/tree.js",
+      "sections": [
+        "rowsHtml"
+      ],
+      "role": "Dessine dossiers puis fichiers ; regroupe les dossiers à un seul sous-dossier sur une ligne."
     },
     "drawTree": {
-      "t": "drawTree",
-      "s": "function drawTree()",
+      "t": "Dessiner l'explorateur",
+      "s": "drawTree()",
+      "path": "app/js/render/tree.js",
       "sections": [
         "drawTree"
       ],
-      "role": "Dessine la liste, rangée par groupes.",
-      "path": "app/js/render/tree.js"
+      "role": "Dessine l'explorateur avec le nom du projet, les tailles et ce qui manque à la carte."
     },
     "coverageHtml": {
-      "t": "coverageHtml",
-      "s": "function coverageHtml()",
+      "t": "Carte incomplète ?",
+      "s": "coverageHtml()",
+      "path": "app/js/render/tree.js",
       "sections": [
         "coverageHtml"
       ],
-      "role": "Ce qui n'est pas encore décrit (mêmes règles que « docia check »), en détail au survol.",
-      "path": "app/js/render/tree.js"
+      "role": "Bas de l'explorateur : ce qui n'est pas encore décrit, détail au survol."
+    },
+    "toggleDir": {
+      "t": "Ouvrir / fermer un dossier",
+      "s": "toggleDir(path)",
+      "path": "app/js/render/tree.js",
+      "sections": [
+        "toggleDir"
+      ],
+      "role": "Ouvre ou ferme un dossier et s'en souvient."
     },
     "paintTree": {
-      "t": "paintTree",
-      "s": "function paintTree()",
+      "t": "Couleurs des fichiers",
+      "s": "paintTree()",
+      "path": "app/js/render/tree.js",
       "sections": [
         "paintTree"
       ],
-      "role": "Grise ce qui est hors de la vue, surligne les fichiers du bloc sélectionné.",
-      "path": "app/js/render/tree.js"
+      "role": "Grise ce qui est hors de la vue, colore les fichiers à relire, surligne ceux du bloc choisi."
     }
   }
 }

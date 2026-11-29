@@ -57,6 +57,18 @@ export async function liveCheck() {
       await waitFor(page, `document.querySelectorAll('#code .ln').length === ${before + 1}`, 5000);
     });
 
+    // 5. Vue d'un fichier : bouton « Code » = le code en grand ; « Organigramme » = retour au schéma.
+    await step('Bouton Organigramme / Code', async () => {
+      await page.eval("document.querySelector('#code [data-act=\"cclose\"]')?.click()");
+      await page.eval("document.querySelector('#nodes .node[data-id=\"mix\"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))");
+      await page.eval("document.querySelector('#nodes .node[data-id=\"mix\"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))");
+      await waitFor(page, "!document.getElementById('mode').hidden");
+      await click('#mode [data-mode="code"]');
+      await waitFor(page, "document.querySelector('#code.full .ln') && !document.getElementById('code').hidden");
+      await click('#mode [data-mode="chart"]');
+      await waitFor(page, "document.getElementById('code').hidden");
+    });
+
     for (const e of page.errors) problems.push('erreur JS : ' + e);
   } finally {
     await page.close();

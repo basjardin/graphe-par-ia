@@ -40,18 +40,25 @@
 .node:not(.fnode) text.s.mono { font: 9.5px/1 ui-monospace, "Cascadia Code", Consolas, monospace; }
 .node text.lc { font-size: 9px; fill: var(--muted); text-anchor: end; font-variant-numeric: tabular-nums; }
 
-.tree { top: 72px; left: 16px; bottom: 72px; width: 250px; overflow: auto; padding: 12px 8px 12px 12px; font-size: 12px; }
+.tree { top: 72px; left: 16px; bottom: 72px; width: 280px; overflow: auto; padding: 12px 8px 12px 12px; font-size: 12px; }
 .tree .thead { display: flex; flex-direction: column; gap: 2px; padding: 0 4px 8px; border-bottom: 0.5px solid var(--border); }
 .tree .thead strong { font-size: 13px; font-weight: 600; }
 .tree .thead span { color: var(--text2); }
-.tree .tgroup { margin: 10px 4px 2px; font-size: 11px; font-weight: 600; color: var(--muted); }
 .tree ul { list-style: none; margin: 0; padding: 0; }
-.tree button { width: 100%; display: flex; justify-content: space-between; gap: 8px; border: none; background: none; padding: 3px 4px; border-radius: 4px; color: var(--text); font: 11.5px/1.4 ui-monospace, "Cascadia Code", Consolas, monospace; text-align: left; cursor: pointer; }
+.tree .troot { margin-top: 6px; }
+.tree button { width: 100%; display: flex; align-items: center; gap: 5px; border: none; background: none; padding: 2px 4px; border-radius: 4px; color: var(--text); font: 12px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; text-align: left; cursor: pointer; }
+.tree .chev { flex: none; width: 10px; color: var(--muted); font-size: 11px; }
+.tree .tdir .fn { font-weight: 500; }
+.tree .tfile .ico { flex: none; }
+.tree .fn { flex: 1; min-width: 0; }
+.tree button.warn .fn { color: var(--warn-text); }
+.tree button.warn .fn::after, .tree button.bad .fn::after { content: ' ●'; font-size: 9px; }
+.tree button.bad .fn { color: var(--bad-text); }
 .tree button:hover { background: var(--neutral); }
 .tree button.away { color: var(--muted); }
 .tree button.on { background: var(--accent); color: var(--surface); }
 .tree .fn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tree .fl { flex: none; font-variant-numeric: tabular-nums; opacity: 0.75; }
+.tree .fl { flex: none; font-size: 10.5px; font-variant-numeric: tabular-nums; opacity: 0.6; }
 .tree .tcover { margin-top: 6px; }
 .tree .tcover b { color: var(--warn-text); }
 .tree .tfoot { margin: 12px 4px 0; padding-top: 8px; border-top: 0.5px solid var(--border); color: var(--muted); }

@@ -8,6 +8,7 @@ import { renderPanel } from './render/panel.js';
 import { openCode, closeCode, renderCode } from './render/code.js';
 import { drawCrumbs } from './render/crumbs.js';
 import { codeEl } from './render/dom.js';
+import { renderMode } from './render/mode.js';
 
 // [[show]]
 // Redessine entièrement la vue courante.
@@ -17,6 +18,7 @@ export function show() {
   paintStates();
   renderPanel();
   drawCrumbs();
+  renderMode();
 }
 
 // [[refresh]]
@@ -26,6 +28,7 @@ export function refresh() {
   paintStates();
   renderPanel();
   drawCrumbs();
+  renderMode();
 }
 
 // [[select]]

@@ -10,6 +10,9 @@ import { renderPanel } from './render/panel.js';
 import { openCode, closeCode, renderCode } from './render/code.js';
 import { stage, crumbs, panel, codeEl, treeEl } from './render/dom.js';
 import { goHome } from './render/home.js';
+import { toggleDir } from './render/tree.js';
+import { setMode } from './render/mode.js';
+import { blockOf } from './explorer.js';
 
 // [[initEvents]]
 export function initEvents() {
@@ -38,9 +41,18 @@ export function initEvents() {
     if (b) goTo(+b.dataset.crumb);
   });
 
+  // Bouton « Organigramme | Code ».
+  document.getElementById('mode').addEventListener('click', e => {
+    const b = e.target.closest('[data-mode]');
+    if (b) setMode(b.dataset.mode);
+  });
+
+  // Explorateur : dossier = ouvrir/fermer ; fichier = aller à son bloc (ou voir son code s'il n'est pas sur la carte).
   treeEl.addEventListener('click', e => {
-    const b = e.target.closest('[data-fi]');
-    if (b) revealFile(state.FILES[+b.dataset.fi]);
+    const d = e.target.closest('[data-dir]');
+    if (d) { toggleDir(d.dataset.dir); return; }
+    const f = e.target.closest('[data-file]');
+    if (f) revealFile({ p: f.dataset.file, at: blockOf(f.dataset.file) });
   });
 
   // Panneau : fichier rattaché, fermer, zoomer, voir le code, marquer relu.

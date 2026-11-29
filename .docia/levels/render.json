@@ -10,10 +10,10 @@
       "child": "d-app-js-render-diagram"
     },
     "tree": {
-      "t": "Liste fichiers",
+      "t": "Explorateur",
       "s": "tree.js",
       "path": "app/js/render/tree.js",
-      "role": "Liste de gauche : tous les fichiers du projet, rangés par groupes.",
+      "role": "Explorateur de fichiers à gauche, comme VS Code : dossiers repliables, fichiers reliés à leur bloc, fichiers à relire en couleur.",
       "child": "d-app-js-render-tree"
     },
     "panel": {
@@ -50,6 +50,13 @@
       "path": "app/js/render/dom.js",
       "role": "Retrouve et garde les éléments de la page (voir index.html).",
       "child": "d-app-js-render-dom"
+    },
+    "mode": {
+      "t": "Organigramme ou code",
+      "s": "mode.js",
+      "path": "app/js/render/mode.js",
+      "role": "Bouton en haut à droite : sur la vue d'un fichier, montre son organigramme ou son code en grand.",
+      "child": "d-app-js-render-mode"
     }
   },
   "zones": [
@@ -65,7 +72,8 @@
       "label": "Le détail",
       "nodes": [
         "panel",
-        "code"
+        "code",
+        "mode"
       ]
     },
     {
@@ -108,6 +116,11 @@
       "from": "tree",
       "to": "dom",
       "text": "écrit dans"
+    },
+    {
+      "from": "mode",
+      "to": "code",
+      "text": "ouvre"
     }
   ]
 }

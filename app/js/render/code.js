@@ -7,6 +7,7 @@ import { fixMojibake, parseSections, nodeRanges, changedRanges, highlight, inRan
 import { baseName, isDir, esc } from '../util.js';
 import { codeEl } from './dom.js';
 import { renderPanel } from './panel.js';
+import { renderMode } from './mode.js';
 
 const codeCache = {};
 
@@ -33,6 +34,7 @@ export async function openCode(n, path) {
   const target = path || n.path;
   state.viewer = { node: n, key: keyOf(n), path: target, from: path ? n.path : null };
   state.selectedEdge = null;
+  codeEl.classList.remove('full');
   codeEl.hidden = false;
   renderPanel();
   await renderCode();
@@ -40,9 +42,13 @@ export async function openCode(n, path) {
 
 // [[closeCode]]
 export function closeCode() {
+  const wasFull = state.viewer && state.viewer.full;
   state.viewer = null;
+  codeEl.classList.remove('full');
   codeEl.hidden = true;
   renderPanel();
+  // Code en grand fermé avec × : retour au mode « Organigramme ».
+  if (wasFull) { state.mode = 'chart'; renderMode(); }
 }
 
 // [[headHtml]]

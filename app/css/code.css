@@ -24,6 +24,16 @@
 .panel .actions { margin-top: 14px; }
 
 .code { top: 72px; right: 16px; bottom: 16px; width: min(780px, calc(100vw - 32px)); z-index: 7; display: flex; flex-direction: column; overflow: hidden; }
+/* Mode « Code » : le code du fichier prend la place du schéma (à droite de l'explorateur). */
+.code.full { left: 312px; width: auto; }
+@media (max-width: 1000px) { .code.full { left: 16px; } }
+
+/* Bouton à deux choix « Organigramme | Code ». */
+.seg { display: inline-flex; border: 0.5px solid var(--border-strong); border-radius: var(--radius); overflow: hidden; }
+.seg button { border: none; border-radius: 0; padding: 4px 10px; font-size: 12px; background: var(--surface); color: var(--text2); }
+.seg button + button { border-left: 0.5px solid var(--border-strong); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+
 .chead { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 0.5px solid var(--border); }
 .ctitle { display: flex; flex-direction: column; min-width: 0; }
 .ctitle strong { font-weight: 500; }
