@@ -36,7 +36,7 @@ function addHook(dir, cmd) {
 }
 
 // Modèle de tools/templates avec la commande docia et le chemin du format remplis.
-function fill(name, cmd) {
+export function fill(name, cmd) {
   return readFileSync(join(ROOT, 'tools', 'templates', name), 'utf8')
     .replaceAll('{{docia}}', cmd).replaceAll('{{format}}', join(ROOT, 'docs', 'format-docia.md').replace(/\\/g, '/'));
 }
@@ -66,7 +66,8 @@ export function initProject(dir) {
   const cmd = dociaCommand();
   if (!existsSync(join(dir, '.docia'))) {
     mkdirSync(join(dir, '.docia', 'levels'), { recursive: true });
-    const cfg = { name: basename(dir), root: 'root', ignore: ['CLAUDE.md'], groups: [] };
+    // « starter » : carte de départ, que « docia open » fera construire par Claude.
+    const cfg = { name: basename(dir), root: 'root', ignore: ['CLAUDE.md'], groups: [], starter: true };
     writeFileSync(join(dir, '.docia', 'docia.json'), JSON.stringify(cfg, null, 2) + '\n', 'utf8');
     writeFileSync(join(dir, '.docia', 'levels', 'root.json'), JSON.stringify(starterLevel(dir), null, 2) + '\n', 'utf8');
     done.push('.docia/ créé (carte de départ : un bloc par dossier)');

@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { initProject } from '../tools/lib/init.mjs';
 import { checkProject } from '../tools/lib/checks.mjs';
+import { isStarter, isBuilding } from '../tools/lib/carte.mjs';
 
 test('init sur un projet existant : carte valide, réglages Claude gardés, rien en double', () => {
   const dir = mkdtempSync(join(tmpdir(), 'docia-init-'));
@@ -20,6 +21,8 @@ test('init sur un projet existant : carte valide, réglages Claude gardés, rien
     initProject(dir);
 
     assert.deepEqual(checkProject(dir).errors, []);
+    assert.ok(isStarter(dir), 'carte de départ : docia open la fera construire');
+    assert.ok(!isBuilding(dir));
     const settings = JSON.parse(readFileSync(join(dir, '.claude', 'settings.json'), 'utf8'));
     assert.equal(settings.model, 'x', 'réglages existants gardés');
     assert.equal(settings.hooks.PostToolUse.length, 1, 'hook ajouté une seule fois');

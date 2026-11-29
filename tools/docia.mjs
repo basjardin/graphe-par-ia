@@ -9,13 +9,15 @@ import { setStates, findProject } from './lib/review.mjs';
 import { relPath, linesOf, blocksFor } from './lib/touched.mjs';
 import { openApp } from './lib/open.mjs';
 import { initProject } from './lib/init.mjs';
+import { buildMap, isBuilding } from './lib/carte.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { state } from '../app/js/state.js';
 
 const HELP = `docia : garder la carte .docia à jour pendant qu'on code. À lancer depuis le dossier du projet.
 
-  init                       prépare le projet : .docia/ (carte de départ), hook Claude Code, consignes dans CLAUDE.md
-  open [--port 5174]         lance le lecteur de code et l'ouvre dans le navigateur
+  open [--port 5174]         ouvre le lecteur de code ; dossier sans carte : la prépare et la fait construire par Claude
+  carte                      fait (re)construire la carte par Claude Code, sans fenêtre
+  init                       prépare seulement : .docia/ de départ, hook Claude Code, consignes CLAUDE.md, /docia-carte
   check                      vérifie le format, les chemins et les sections [[id]]
   map                        affiche la carte : vues, blocs (vue:bloc), fichiers, états
   todo                       liste les blocs à relire ou à problème, avec leurs lignes
@@ -33,6 +35,7 @@ function parse(argv) {
     else if (argv[i] === '--lines') opts.lines = argv[++i];
     else if (argv[i] === '--port') opts.port = +argv[++i];
     else if (argv[i] === '--no-browser') opts.noBrowser = true;
+    else if (argv[i] === '--no-claude') opts.noClaude = true;
     else opts.args.push(argv[i]);
   }
   return opts;
@@ -82,9 +85,16 @@ try {
   if (cmd === 'init') {
     const dir = opts.project || process.cwd();
     for (const line of initProject(dir)) console.log('- ' + line);
-    console.log('Ensuite : ouvre Claude Code dans ce dossier, tape /docia-carte pour qu’il construise la carte, puis « docia open ».');
+    console.log('Ensuite : « docia open » (Claude construira la carte tout seul).');
   } else if (cmd === 'open') {
-    await openApp(projectOr(opts), { port: opts.port || 5174, browser: !opts.noBrowser });
+    // Dossier sans carte : c'est lui le projet (open le prépare).
+    const dir = opts.project || findProject(process.cwd()) || process.cwd();
+    await openApp(dir, { port: opts.port || 5174, browser: !opts.noBrowser, claude: !opts.noClaude });
+  } else if (cmd === 'carte') {
+    const dir = projectOr(opts);
+    if (isBuilding(dir)) throw new Error('Claude construit déjà la carte de ce projet');
+    console.log('Claude construit la carte :');
+    process.exitCode = (await buildMap(dir, s => console.log('  ' + s))) ? 0 : 1;
   } else if (cmd === 'check') {
     const { errors, warnings } = checkProject(projectOr(opts));
     for (const w of warnings) console.log('attention : ' + w);

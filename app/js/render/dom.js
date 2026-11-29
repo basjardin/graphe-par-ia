@@ -14,3 +14,4 @@ export const zpct = $('zpct');
 export const treeEl = $('tree');
 export const keyEl = $('key');
 export const errorsEl = $('errors');
+export const buildingEl = $('building');

@@ -30,7 +30,7 @@ class Watcher:
             dirnames[:] = [d for d in dirnames if (d == ".docia" and not rel_dir) or
                            (d not in ALWAYS_IGNORED and (rel_dir + d) not in ignore)]
             for name in filenames:
-                if name.endswith(".tmp"):
+                if name.endswith(".tmp") or name == "carte.log":
                     continue
                 try:
                     st = os.stat(os.path.join(dirpath, name))

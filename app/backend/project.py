@@ -70,6 +70,7 @@ class Project:
             "errors": errors,
             "files": self.list_files(),
             "review": review.load(self),
+            "building": read_json_safe(os.path.join(self.docia, "carte.lock")),
         }
 
 
@@ -79,6 +80,14 @@ def read_json(path, default=None):
             return json.load(f)
     except FileNotFoundError:
         return default
+
+
+def read_json_safe(path):
+    """JSON du fichier, ou None s'il manque ou est en cours d'écriture."""
+    try:
+        return read_json(path)
+    except (json.JSONDecodeError, OSError):
+        return None
 
 
 def count_lines(full):

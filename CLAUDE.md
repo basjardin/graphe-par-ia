@@ -8,7 +8,9 @@ Se met à jour en direct pendant que l'IA code.
 ## Utiliser sur un projet
 
 - Une fois : `npm link` dans ce dossier -> commande `docia` partout.
-- Dans le dossier du projet : `docia init` (carte de départ, hook, consignes CLAUDE.md), puis `docia open`.
+- Dans le dossier du projet : `docia open`. Sans carte : prépare le projet (hook, consignes CLAUDE.md) et lance
+  Claude Code sans fenêtre (`claude -p`) qui construit la carte ; l'app se remplit en direct (bandeau d'avancement).
+- `docia carte` : refaire la carte ; `docia init` : préparer seulement.
 - Seul `.docia/` va dans le projet ; l'app reste ici.
 
 ## Développer l'outil
@@ -16,7 +18,7 @@ Se met à jour en direct pendant que l'IA code.
 - App sur l'exemple : `cd exemples/wildgenes` puis `docia open`
 - Vérif complète : `node tools/check.mjs` (taille des fichiers, tests, format, rendu Chrome, bout-en-bout)
 - Tests seuls : `npm test` ; format seul : `node tools/validate.mjs exemples/wildgenes`
-- Outil : `docia` (init, open, check, map, todo, touched, flag, hook)
+- Outil : `docia` (open, carte, init, check, map, todo, touched, flag, hook)
 - Captures des vues : `node tools/shots.mjs` (exemple par défaut, dans `shots/`)
 
 ## Carte des fichiers

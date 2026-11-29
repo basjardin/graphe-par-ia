@@ -17,6 +17,7 @@ Format complet : `{{format}}`. Lis-le d'abord.
    - `"layout": "graph"`, 5 à 12 blocs. Un bloc = un fichier, un dossier ou un acteur externe (`"state": "ext"`).
    - `zones` : regroupe par moment ou par rôle (ex. « Au démarrage », « Pendant l'utilisation », « Préparé à l'avance »).
    - `links` : qui appelle / lit / produit quoi. `text` = un verbe (« lance », « lit »). `how` = une phrase sur comment ils communiquent.
+   - `t` (titre) : 16 caractères max, un nom parlant (« Intercepteur », pas « SaplingBlockMixin.java »). Le nom du fichier s'affiche déjà dessous.
    - `role` de chaque bloc : une phrase qui dit à quoi il sert, pas comment.
 4. Vues de détail : pour chaque fichier important (logique, décisions), un bloc avec `"child": "<id>"` et une vue `.docia/levels/<id>.json` :
    - déroulé avec des conditions : `drakon` ; liste de parties : `file` ; liste de déclarations : `table` ;

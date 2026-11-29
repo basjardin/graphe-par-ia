@@ -12,7 +12,7 @@ import { initLive } from './live.js';
 import { renderCode, forgetCode } from './render/code.js';
 import { drawKey } from './render/diagram.js';
 import { drawTree } from './render/tree.js';
-import { errorsEl } from './render/dom.js';
+import { errorsEl, buildingEl } from './render/dom.js';
 
 // Lit /api/project, calcule les mises en page et rattache les fichiers.
 async function loadProject() {
@@ -38,6 +38,9 @@ async function loadProject() {
   const root = state.CONFIG.root || 'root';
   state.trail = state.trail.filter(id => state.LEVELS[id]);
   if (!state.trail.length && state.LEVELS[root]) state.trail = [root];
+  // Claude construit la carte : bandeau avec l'étape en cours.
+  buildingEl.hidden = !data.building;
+  if (data.building) buildingEl.textContent = `Claude construit la carte… ${data.building.step || ''}`;
   errorsEl.hidden = !state.LOAD_ERRORS.length;
   errorsEl.innerHTML = state.LOAD_ERRORS.map(e => `<div>${esc(e)}</div>`).join('');
 }

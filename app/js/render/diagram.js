@@ -39,6 +39,12 @@ function drawRow(id, n, lvl) {
     }).join('') + '</g>';
 }
 
+// Texte trop long pour le bloc : resserré pour tenir dans la largeur (charW = largeur moyenne d'une lettre).
+function fit(text, charW) {
+  const max = NODE_W - 14;
+  return String(text).length * charW > max ? ` textLength="${max}" lengthAdjust="spacingAndGlyphs"` : '';
+}
+
 // Bloc compact (vues d'ensemble) : titre centré + fichiers rattachés.
 function drawSmall(id, n, k) {
   const icon = k === 'ext' ? '' :
@@ -48,8 +54,8 @@ function drawSmall(id, n, k) {
   return `<g class="node" data-id="${id}"><rect class="sh" x="${n.x}" y="${n.y}" width="${NODE_W}" height="${NODE_H}" rx="6"/>` +
     icon +
     (fsub && fsub.lc ? `<text class="lc" x="${n.x + NODE_W - 7}" y="${n.y + 14}">${fsub.lc}</text>` : '') +
-    `<text class="t" x="${n.x + NODE_W / 2}" y="${n.y + 27}">${esc(n.t)}</text>` +
-    `<text class="s${fsub ? ' mono' : ''}" x="${n.x + NODE_W / 2}" y="${n.y + 42}">${esc(sub)}</text></g>`;
+    `<text class="t" x="${n.x + NODE_W / 2}" y="${n.y + 27}"${fit(n.t, 7.4)}>${esc(n.t)}</text>` +
+    `<text class="s${fsub ? ' mono' : ''}" x="${n.x + NODE_W / 2}" y="${n.y + 42}"${fit(sub, fsub ? 5.8 : 6)}>${esc(sub)}</text></g>`;
 }
 
 function tableHead(lvl) {
