@@ -2,7 +2,7 @@
   "name": "docia",
   "displayName": "Doc IA",
   "description": "Une IA dessine le fonctionnement du projet ; on suit et on relit ce qu'elle change.",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "private": true,
   "publisher": "docia",
   "engines": {
@@ -221,5 +221,9 @@
   "activationEvents": [
     "onStartupFinished"
   ],
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/basjardin/graphe-par-ia.git"
+  }
 }
