@@ -2,7 +2,7 @@
   "name": "docia",
   "displayName": "Doc IA",
   "description": "Une IA dessine le fonctionnement du projet ; on suit et on relit ce qu'elle change.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "publisher": "docia",
   "engines": {

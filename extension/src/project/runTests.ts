@@ -14,12 +14,14 @@ export function runCommand(dir: string, cmd: string, timeoutMs = TEST_TIMEOUT_MS
   return new Promise(resolve => {
     let out = '';
     let why: string | null = null;
-    const proc = spawn(cmd, { cwd: dir, shell: true, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+    const proc = spawn(cmd, { cwd: dir, shell: true, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true,
+      detached: process.platform !== 'win32' }); // Linux / Mac : groupe à part, pour tout arrêter d'un coup
     const stop = (reason: string): void => {
       why ??= reason;
-      // Windows : tuer aussi les programmes lancés par le shell.
-      if (process.platform === 'win32' && proc.pid) spawnSync('taskkill', ['/pid', String(proc.pid), '/t', '/f'], { windowsHide: true });
-      else proc.kill('SIGKILL');
+      // Tuer aussi les programmes lancés par le shell : arbre de processus sous Windows, groupe ailleurs.
+      if (!proc.pid) return;
+      if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(proc.pid), '/t', '/f'], { windowsHide: true });
+      else try { process.kill(-proc.pid, 'SIGKILL'); } catch { proc.kill('SIGKILL'); }
     };
     const timer = setTimeout(() => stop(`Trop long : arrêté après ${Math.round(timeoutMs / 1000)} s.`), timeoutMs);
     signal?.addEventListener('abort', () => stop('Annulé.'));
