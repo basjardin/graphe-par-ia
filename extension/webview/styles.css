@@ -63,17 +63,18 @@ button { font: inherit; cursor: pointer; }
 .handle { opacity: 0; pointer-events: none; }
 
 .zone { width: 100%; height: 100%; border: 1px dashed var(--border); border-radius: 10px; background: rgba(128, 128, 128, 0.05); }
-.zone-label { padding: 10px 16px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; font-weight: 600; color: var(--line); }
+.zone-label { height: 100%; padding: 3px 8px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: 12px; font-weight: 600; color: var(--line);
+  background: linear-gradient(rgba(128, 128, 128, 0.05), rgba(128, 128, 128, 0.05)), var(--vscode-editor-background); }
+.react-flow__node-zoneLabel { pointer-events: none; }
 
 /* Flèches. */
 .edge { stroke: var(--line) !important; stroke-width: 1.25; }
 .edge.selected { stroke: var(--vscode-focusBorder) !important; stroke-width: 2; }
-.edge-label { position: absolute; pointer-events: all; display: flex; align-items: center; gap: 3px; padding: 0 4px; border: 0;
-  border-radius: 3px; font-size: 11px; line-height: 16px; color: var(--line); background: var(--vscode-editor-background); }
+.edge-label { position: absolute; pointer-events: all; white-space: nowrap; padding: 0 5px; height: 18px; font-family: inherit; border: 0;
+  border-radius: 3px; font-size: 11px; line-height: 18px; color: var(--line); background: var(--vscode-editor-background); }
 .edge-label:disabled { cursor: default; }
 .edge-label.has-how:hover, .edge-label.selected { color: var(--vscode-textLink-foreground); text-decoration: underline; }
-.info { display: inline-grid; place-items: center; width: 12px; height: 12px; border-radius: 50%; font-size: 9px; font-style: italic;
-  border: 1px solid currentColor; }
 
 /* Détail à droite. */
 .details { width: 320px; flex-shrink: 0; overflow-y: auto; padding: 12px 14px; border-left: 1px solid var(--border); background: var(--panel); }

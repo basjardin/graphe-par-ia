@@ -1,5 +1,5 @@
 // Construit la carte : Claude travaille, l'extension vérifie (format + couverture), Claude reprend ce qui manque.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { checkAll } from '../project/checkAll';
 import { runClaude, type RunOptions } from './run';
@@ -23,8 +23,13 @@ export interface BuildResult { ok: boolean; message: string; left: string[] }
 export async function buildMap(extPath: string, o: RunOptions): Promise<BuildResult> {
   prepare(o.dir, extPath);
   const base = fill(extPath, 'carte.md');
-  let prompt = base;
-  let left: string[] = [];
+  const todo = (items: string[]): string => `La carte .docia n'est pas finie. Il reste :\n${items.map(l => `- ${l}`).join('\n')}\n\n`
+    + `Complète-la en suivant ces consignes :\n\n${base}`;
+  // Carte déjà là : Claude reçoit tout de suite ce qu'il faut corriger.
+  const hasViews = readdirSync(join(o.dir, '.docia', 'levels')).some(f => f.endsWith('.json'));
+  const before = checkAll(o.dir);
+  let left: string[] = hasViews ? [...before.errors.map(e => `ERREUR ${e}`), ...before.advice] : [];
+  let prompt = left.length ? todo(left) : base;
   for (let round = 1; round <= ROUNDS; round++) {
     o.onStep(round === 1 ? 'L’IA lit le projet…' : `Tour ${round} : ${left.length} point(s) à compléter`);
     const r = await runClaude(prompt, o);
@@ -33,8 +38,7 @@ export async function buildMap(extPath: string, o: RunOptions): Promise<BuildRes
     const rep = checkAll(o.dir);
     left = [...rep.errors.map(e => `ERREUR ${e}`), ...rep.advice];
     if (!left.length) return { ok: true, message: 'Schéma terminé.', left };
-    prompt = `La carte .docia n'est pas finie. Il reste :\n${left.map(l => `- ${l}`).join('\n')}\n\n`
-      + `Complète-la en suivant ces consignes :\n\n${base}`;
+    prompt = todo(left);
   }
   return { ok: false, message: `Schéma incomplet après ${ROUNDS} tours : ${left.length} point(s) restent.`, left };
 }

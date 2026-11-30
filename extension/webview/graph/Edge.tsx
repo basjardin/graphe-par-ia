@@ -1,4 +1,4 @@
-// Flèche : trajet à angles droits d'ELK, texte cliquable s'il y a une explication (« how »).
+// Flèche : trajet à angles droits d'ELK ; texte posé sur la flèche (labels.ts), cliquable s'il a une explication.
 import { BaseEdge, EdgeLabelRenderer, type EdgeProps } from '@xyflow/react';
 import type { FlowEdge } from './flow';
 import type { Point } from './layout';
@@ -19,32 +19,19 @@ export function roundedPath(points: Point[], r = 6): string {
   return `${d} L ${last.x} ${last.y}`;
 }
 
-// Milieu du plus long tronçon (texte qu'ELK n'a pas placé).
-function midPoint(points: Point[]): Point {
-  let best = { len: -1, x: points[0]?.x ?? 0, y: points[0]?.y ?? 0 };
-  for (let i = 1; i < points.length; i++) {
-    const p = points[i - 1], c = points[i];
-    if (!p || !c) continue;
-    const len = Math.hypot(c.x - p.x, c.y - p.y);
-    if (len > best.len) best = { len, x: (p.x + c.x) / 2, y: (p.y + c.y) / 2 };
-  }
-  return best;
-}
-
 export function ElkEdge({ id, data, selected, markerEnd }: EdgeProps<FlowEdge>) {
   if (!data) return null;
-  const l = data.label;
-  const c = l ? { x: l.x + l.w / 2, y: l.y + l.h / 2 } : midPoint(data.points);
   const how = !!data.link.how;
+  const c = data.label;
   return <>
     <BaseEdge id={id} path={roundedPath(data.points)} {...(markerEnd ? { markerEnd } : {})} interactionWidth={18}
       className={selected ? 'edge selected' : 'edge'} />
-    {data.link.text && (
+    {data.link.text && c && (
       <EdgeLabelRenderer>
-        <button type="button" data-edge={data.index} disabled={!how} title={how ? 'Comment ils communiquent' : undefined}
+        <button type="button" data-edge={data.index} disabled={!how} title={how ? data.link.how : undefined}
           className={`edge-label nodrag nopan${selected ? ' selected' : ''}${how ? ' has-how' : ''}`}
-          style={{ transform: `translate(-50%, -50%) translate(${c.x}px, ${c.y}px)` }}>
-          {data.link.text}{how && <span className="info">i</span>}
+          style={{ width: data.labelW, transform: `translate(-50%, -50%) translate(${c.x}px, ${c.y}px)` }}>
+          {data.link.text}
         </button>
       </EdgeLabelRenderer>
     )}

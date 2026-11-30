@@ -21,7 +21,7 @@ export function BlockNode({ data, selected }: NodeProps<BlockNodeT>) {
     <div className={cls.filter(Boolean).join(' ')} data-node={data.id} data-state={data.state} data-vscode-context={ctx}>
       <Handles />
       <div className="block-top">
-        <span>{KIND_LABEL[data.kind]}{data.group ? ' · ouvrir ›' : ''}</span>
+        <span>{data.group && data.kind === 'part' ? 'groupe' : KIND_LABEL[data.kind]}{data.group ? ' · ouvrir ›' : ''}</span>
         {STATE_LABEL[data.state] && <span className="badge">{STATE_LABEL[data.state]}</span>}
       </div>
       <div className="block-title" title={data.title}>{data.title}</div>
@@ -30,8 +30,13 @@ export function BlockNode({ data, selected }: NodeProps<BlockNodeT>) {
   );
 }
 
-export function ZoneNode({ data }: NodeProps<ZoneNodeT>) {
-  return <div className="zone"><div className="zone-label">{data.label}</div></div>;
+export function ZoneNode() {
+  return <div className="zone" />;
 }
 
-export const nodeTypes = { block: BlockNode, zone: ZoneNode };
+// Titre d'une zone, fond opaque : posé au-dessus des flèches.
+export function ZoneLabelNode({ data }: NodeProps<ZoneNodeT>) {
+  return <div className="zone-label">{data.label}</div>;
+}
+
+export const nodeTypes = { block: BlockNode, zone: ZoneNode, zoneLabel: ZoneLabelNode };

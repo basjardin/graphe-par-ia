@@ -9,7 +9,8 @@ Tout le code est dans `extension/` (TypeScript strict).
 
 - `npm run check` : types, lint, tests, compilation, capture du schéma (Chrome), scénario dans un vrai VS Code, taille des fichiers. Tout doit être vert avant de rendre.
 - `npm test` : tests seuls (vitest).
-- `node scripts/shot.mjs [projet]` : captures du schéma dans `shots/` + contrôle des chevauchements.
+- `node scripts/shot.mjs [projet]` : captures du schéma dans `shots/<projet>/` + contrôles (chevauchements bloquants, flèches tordues en avertissement).
+- `node scripts/carte.mjs <projet>` : construit la carte d'un projet avec le vrai Claude Code (sans VS Code).
 - `npm run watch` puis F5 : VS Code de test avec l'extension.
 - `npm run package` : `docia.vsix`.
 
@@ -24,7 +25,7 @@ Tout le code est dans `extension/` (TypeScript strict).
 | `src/agent/` | « Demander à l'agent » : consigne du bloc, Claude Code dans un terminal. |
 | `src/cli/check.ts` | `node dist/check.js` : vérif de la carte pour l'IA. |
 | `src/ui/` | Panneau webview, pastilles de l'explorateur, liste « À relire », ouvrir le code. |
-| `webview/` | Schéma React + React Flow + ELK (`graph/layout.ts` place blocs, zones, flèches). |
+| `webview/` | Schéma React + React Flow + ELK : `graph/layout.ts` (zones = partitions ELK), `labels.ts` (textes des flèches), `spread.ts` (écart entre zones). |
 | `templates/` | Consignes données à Claude (format, carte, demande, section CLAUDE.md). |
 | `scripts/` | Compilation, vérif, captures Chrome, tests dans VS Code (`integration/`). |
 

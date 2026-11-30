@@ -11,7 +11,7 @@ export interface ZoneData extends Record<string, unknown> { label: string }
 export type EdgeData = EdgeShape & Record<string, unknown>;
 
 export type BlockNode = Node<BlockData, 'block'>;
-export type ZoneNode = Node<ZoneData, 'zone'>;
+export type ZoneNode = Node<ZoneData, 'zone' | 'zoneLabel'>;
 export type FlowEdge = Edge<EdgeData, 'elk'>;
 
 // Sous-titre : celui écrit, sinon le nom du fichier ou dossier.
@@ -29,6 +29,11 @@ export async function buildFlow(p: Project, view: string): Promise<{ nodes: (Blo
     id: z.id, type: 'zone', position: { x: z.x, y: z.y }, data: { label: z.label },
     width: z.w, height: z.h, selectable: false, draggable: false, zIndex: -1,
   }));
+  // Titre de zone à part, au-dessus des flèches : une flèche ne le barre jamais.
+  for (const z of zones) {
+    nodes.push({ id: `${z.id}-titre`, type: 'zoneLabel', position: { x: z.title.x, y: z.title.y }, data: { label: z.label },
+      width: z.title.w, height: z.title.h, selectable: false, draggable: false, zIndex: 1 });
+  }
   for (const b of blocks) {
     const n = v.nodes[b.id];
     if (!n) continue;
