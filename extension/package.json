@@ -24,7 +24,14 @@
       {
         "command": "docia.createMap",
         "title": "Créer le schéma (IA)",
-        "category": "Doc IA"
+        "category": "Doc IA",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "docia.fixMap",
+        "title": "Corriger ou refaire le schéma (IA)…",
+        "category": "Doc IA",
+        "icon": "$(tools)"
       },
       {
         "command": "docia.askAgent",
@@ -46,6 +53,33 @@
         "command": "docia.reveal",
         "title": "Montrer sur le schéma",
         "category": "Doc IA"
+      },
+      {
+        "command": "docia.acceptFile",
+        "title": "Accepter les modifications du fichier",
+        "category": "Doc IA"
+      },
+      {
+        "command": "docia.acceptHunk",
+        "title": "Accepter ce morceau",
+        "category": "Doc IA"
+      },
+      {
+        "command": "docia.showDiff",
+        "title": "Avant / après l'IA",
+        "category": "Doc IA"
+      },
+      {
+        "command": "docia.runTests",
+        "title": "Lancer les tests",
+        "category": "Doc IA",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "docia.createTests",
+        "title": "Créer des tests (IA)",
+        "category": "Doc IA",
+        "icon": "$(beaker)"
       }
     ],
     "views": {
@@ -59,7 +93,13 @@
     "viewsWelcome": [
       {
         "view": "docia.todo",
-        "contents": "Rien à relire.\n[Ouvrir le schéma](command:docia.openSchema)"
+        "when": "!docia.hasMap",
+        "contents": "Pas encore de schéma.\n[Créer le schéma](command:docia.createMap)"
+      },
+      {
+        "view": "docia.todo",
+        "when": "docia.hasMap",
+        "contents": "Rien à relire.\n[Ouvrir le schéma](command:docia.openSchema)\n[Corriger le schéma](command:docia.fixMap)"
       }
     ],
     "menus": {
@@ -79,6 +119,26 @@
         {
           "command": "docia.reveal",
           "when": "false"
+        },
+        {
+          "command": "docia.acceptFile",
+          "when": "false"
+        },
+        {
+          "command": "docia.acceptHunk",
+          "when": "false"
+        },
+        {
+          "command": "docia.showDiff",
+          "when": "false"
+        },
+        {
+          "command": "docia.runTests",
+          "when": "docia.hasMap"
+        },
+        {
+          "command": "docia.createTests",
+          "when": "docia.hasMap"
         }
       ],
       "webview/context": [
@@ -96,13 +156,28 @@
           "command": "docia.markRead",
           "when": "webviewId == 'docia.schema' && webviewSection == 'block'",
           "group": "1_docia@3"
+        },
+        {
+          "command": "docia.createTests",
+          "when": "webviewId == 'docia.schema' && webviewSection == 'block'",
+          "group": "1_docia@4"
         }
       ],
       "view/title": [
         {
+          "command": "docia.createMap",
+          "when": "view == 'docia.todo' && !docia.hasMap",
+          "group": "navigation@1"
+        },
+        {
+          "command": "docia.fixMap",
+          "when": "view == 'docia.todo' && docia.hasMap",
+          "group": "navigation@1"
+        },
+        {
           "command": "docia.openSchema",
           "when": "view == 'docia.todo'",
-          "group": "navigation"
+          "group": "navigation@2"
         }
       ],
       "view/item/context": [
@@ -121,6 +196,7 @@
     "lint": "oxlint -c .oxlintrc.json src webview scripts",
     "test": "vitest run",
     "check": "node scripts/check.mjs",
+    "essai": "npm run build && node scripts/essai.mjs",
     "package": "npm run build && vsce package --no-dependencies --allow-missing-repository --skip-license -o docia.vsix"
   },
   "devDependencies": {
@@ -143,7 +219,7 @@
     "zod": "4.3"
   },
   "activationEvents": [
-    "workspaceContains:.docia/levels"
+    "onStartupFinished"
   ],
   "license": "UNLICENSED"
 }

@@ -1,6 +1,8 @@
 // Valide un projet .docia brut (JSON lu sur disque) et renvoie le projet propre + erreurs lisibles.
 // Pur : aucun accès au disque ni à VS Code.
 import { z } from 'zod';
+import { describe } from './describe';
+import { checkTests } from './testsCheck';
 import { configSchema, reviewSchema, viewSchema, type Config, type Project, type Review, type View } from './format';
 
 // Messages zod en français.
@@ -10,6 +12,8 @@ export interface RawProject {
   config: unknown;
   views: Record<string, unknown>;
   review?: unknown;
+  tests?: unknown;   // contenu brut de tests.json
+  results?: unknown; // contenu brut de results.json
   broken?: string[]; // vues dont le fichier est illisible (erreur déjà signalée)
 }
 
@@ -17,14 +21,6 @@ export interface Checked {
   project: Project;
   errors: string[];   // carte cassée : à corriger
   warnings: string[]; // ignoré sans casser
-}
-
-// Message français pour une erreur zod : « où : quoi ».
-function describe(where: string, error: z.ZodError): string[] {
-  return error.issues.map(i => {
-    const at = i.path.length ? i.path.join(' › ') : 'racine';
-    return `${where} : ${at} : ${i.message}`;
-  });
 }
 
 // Liens entre blocs, zones et vues enfants d'une vue.
@@ -109,5 +105,10 @@ export function checkProject(raw: RawProject): Checked {
     else warnings.push(...describe('review.json', r.error), 'review.json ignoré');
   }
 
-  return { project: { config, root, views, review }, errors, warnings };
+  // Tests : une erreur dans tests.json est signalée (l'IA doit la corriger) mais la carte s'affiche quand même.
+  const t = checkTests(raw.tests, raw.results, views);
+  errors.push(...t.errors);
+  warnings.push(...t.warnings);
+
+  return { project: { config, root, views, review, tests: t.tests, results: t.results }, errors, warnings };
 }

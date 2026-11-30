@@ -24,6 +24,7 @@ button { font: inherit; cursor: pointer; }
 .trail button { background: none; border: 0; color: var(--vscode-textLink-foreground); padding: 2px 4px; }
 .trail button:disabled { color: var(--vscode-foreground); font-weight: 600; cursor: default; }
 .trail .sep { color: var(--line); padding: 0 2px; }
+.topbar .fix { margin-left: auto; }
 .todo { font-size: 12px; color: var(--line); }
 .todo.has { color: var(--warn); font-weight: 600; }
 .banner { padding: 6px 12px; font-size: 12px; border-bottom: 1px solid var(--border); }
@@ -56,6 +57,14 @@ button { font: inherit; cursor: pointer; }
 .block.selected { outline: 2px solid var(--vscode-focusBorder); outline-offset: 1px; }
 .block-top { display: flex; justify-content: space-between; gap: 6px; font-size: 10px; color: var(--line); }
 .badge { padding: 0 5px; border-radius: 8px; color: var(--vscode-editor-background); font-weight: 600; }
+.tests { display: inline-flex; gap: 5px; font-size: 11px; font-weight: 600; }
+.t-pass { color: var(--vscode-testing-iconPassed, #3fb950); }
+.t-bad { color: var(--bad); }
+.t-none { color: var(--line); }
+.test-row { display: flex; gap: 6px; align-items: baseline; margin: 3px 0; }
+.test-row .t-ico { width: 14px; flex-shrink: 0; font-weight: 700; }
+.test-row .kind { color: var(--line); font-size: 11px; }
+.test-out { margin: 2px 0 6px 20px; padding: 6px; max-height: 120px; overflow: auto; white-space: pre-wrap; font-size: 11px; background: rgba(128, 128, 128, 0.12); border-radius: 3px; }
 .state-warn .badge { background: var(--warn); }
 .state-bad .badge { background: var(--bad); }
 .block-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

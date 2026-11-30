@@ -1,5 +1,5 @@
 // Imite « claude -p » pour les tests : lit la consigne, écrit une petite carte, émet le flux JSON.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 
 let prompt = '';
 process.stdin.on('data', d => { prompt += d; });
@@ -9,6 +9,7 @@ process.stdin.on('end', () => {
   if (process.env.FAKE_FAIL) { say({ type: 'result', subtype: 'error', is_error: true }); return; }
   mkdirSync('.docia/levels', { recursive: true });
   // Premier tour : oublie un fichier ; tour suivant (consigne « pas finie ») : le rattache.
+  if (!existsSync('.docia/prompt-recu.txt')) writeFileSync('.docia/prompt-recu.txt', prompt); // 1er tour : garde la consigne reçue
   const second = prompt.includes('pas finie');
   const nodes = { app: { t: 'Appli', role: 'Démarre tout.', path: 'src/app.js' } };
   if (second) nodes.util = { t: 'Outils', role: 'Petites aides.', path: 'src/util.js' };

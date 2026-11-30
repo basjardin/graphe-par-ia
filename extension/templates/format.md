@@ -7,6 +7,8 @@ Dossier `.docia/` à la racine du projet. Un humain le lit dans VS Code (extensi
   docia.json        réglages
   levels/<id>.json  une vue par fichier ; <id> = nom du fichier sans .json ; la vue de départ est root.json
   review.json       relecture (écrit par l'extension, jamais à la main)
+  tests.json        tests liés aux blocs (écrit par l'IA)
+  results.json      résultats des tests (écrit par l'extension, jamais à la main)
 ```
 
 ## docia.json
@@ -44,3 +46,20 @@ Dossier `.docia/` à la racine du projet. Un humain le lit dans VS Code (extensi
 | `review` | Avis : `{ "verdict": "ok" ou "watch", "good": [...], "watch": [...] }`. |
 
 Un fichier appartient au bloc dont `path`/`files` est son chemin exact, sinon au bloc de son dossier parent le plus proche (la vue la plus profonde gagne).
+
+## Tests (`tests.json`)
+
+```json
+{ "tests": [ { "id": "http-en-tetes", "block": "root:http", "kind": "fiabilite",
+  "title": "Lit les en-têtes d'une requête", "file": "tests/system/HTTP/RequestTest.php",
+  "run": "vendor/bin/phpunit tests/system/HTTP/RequestTest.php" } ] }
+```
+
+| Champ | Rôle |
+|---|---|
+| `id` | Nom unique du test (lettres, chiffres, tirets). |
+| `block` | Bloc testé : `vue:bloc` (comme dans `review.json`). Le bloc doit exister. |
+| `kind` | `fiabilite`, `securite`, `accessibilite` ou `performance`. |
+| `title` | Ce que le test vérifie, en français simple. |
+| `file` | Fichier de test dans le projet (facultatif). |
+| `run` | Commande qui lance le test depuis la racine du projet. Code de sortie 0 = réussi. |

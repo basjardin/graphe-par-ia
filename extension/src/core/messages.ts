@@ -19,4 +19,7 @@ export type FromWebview =
   | { type: 'open'; view: string; id: string }
   | { type: 'markRead'; view: string; id: string }
   | { type: 'ask'; view: string; id: string }
-  | { type: 'createMap' };
+  | { type: 'runTests'; view?: string; id?: string }
+  | { type: 'createTests'; view: string; id: string }
+  | { type: 'createMap' }
+  | { type: 'fixMap' };

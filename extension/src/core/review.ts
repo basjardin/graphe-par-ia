@@ -25,3 +25,14 @@ export function markRead(r: Review, keys: string[], at = now()): Review {
 export function flag(r: Review, key: string, why: string, at = now()): Review {
   return { nodes: { ...r.nodes, [key]: { state: 'bad', at, why, files: r.nodes[key]?.files ?? [] } } };
 }
+
+// Fichier accepté par l'humain : il sort des notes ; un bloc qui n'a plus rien à vérifier redevient « relu ».
+export function acceptFile(r: Review, rel: string, at = now()): Review {
+  const nodes = { ...r.nodes };
+  for (const [k, e] of Object.entries(nodes)) {
+    if (e.state === 'ok' || !(e.files ?? []).includes(rel)) continue;
+    const files = (e.files ?? []).filter(f => f !== rel);
+    nodes[k] = files.length || e.state === 'bad' ? { ...e, files } : { state: 'ok', at };
+  }
+  return { nodes };
+}

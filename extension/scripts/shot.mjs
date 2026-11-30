@@ -24,7 +24,8 @@ const page = join(tmp, 'index.html');
 writeFileSync(page, previewHtml(resolve('dist')));
 
 
-const browser = await openBrowser({ width: 1440, height: 900 });
+// Taille de la fenêtre : SHOT_W / SHOT_H (défaut 1440 x 900).
+const browser = await openBrowser({ width: Number(process.env.SHOT_W ?? 1440), height: Number(process.env.SHOT_H ?? 900) });
 const problems = [];
 const warnings = [];
 try {
@@ -39,6 +40,10 @@ try {
     const m = await browser.eval(MEASURE);
     problems.push(...m.bad.map(b => `${view} : ${b}`));
     warnings.push(...m.warn.map(w => `${view} : ${w}`));
+    // Les tests du projet doivent apparaître sur les blocs de la vue.
+    if (snapshot.project.tests.some(t => t.block.startsWith(`${view}:`)) && !(await browser.eval("document.querySelectorAll('[data-tests]').length"))) {
+      problems.push(`${view} : tests écrits mais aucune pastille de test sur les blocs`);
+    }
     writeFileSync(join(out, `${view}.png`), await browser.screenshot());
     // Vue entière, dézoomée.
     await browser.eval("document.querySelector('.react-flow__controls-fitview').click()");

@@ -19,12 +19,13 @@ Tout le code est dans `extension/` (TypeScript strict).
 | Dossier | Rôle |
 |---|---|
 | `src/extension.ts` | Branche tout : projet, surveillance, panneau, liste « À relire », commandes. |
-| `src/core/` | Règles pures (sans VS Code) : format zod, validation, états, fichier ↔ bloc, messages. |
-| `src/project/` | Lecture de `.docia/`, `ProjectStore`, surveillance des fichiers, vérif complète. |
-| `src/carte/` | « Créer le schéma » : lance `claude -p`, vérifie, relance (3 tours). |
+| `src/core/` | Règles pures (sans VS Code) : format zod, validation, états, fichier ↔ bloc, messages, différences ligne à ligne (`diff.ts`), squelette du projet fait par script (`outline*.ts`, `links.ts`, `skeleton.ts`). |
+| `src/project/` | Lecture de `.docia/`, `ProjectStore`, surveillance des fichiers, vérif complète ; `baseline.ts` : version acceptée de chaque fichier ; `skeleton.ts` : écrit `.docia/squelette.md` (lu par l'IA à la place des fichiers). |
+| `src/tests/` | « Créer des tests » : Claude écrit et déclare les tests, l'extension les lance (`project/runTests.ts`), 3 tours. |
+| `src/carte/` | « Créer / Corriger le schéma » : lance `claude -p`, vérifie, relance (3 tours). |
 | `src/agent/` | « Demander à l'agent » : consigne du bloc, Claude Code dans un terminal. |
 | `src/cli/check.ts` | `node dist/check.js` : vérif de la carte pour l'IA. |
-| `src/ui/` | Panneau webview, pastilles de l'explorateur, liste « À relire », ouvrir le code. |
+| `src/ui/` | Panneau webview, pastilles de l'explorateur, liste « À relire », boutons de la barre d'état (`statusBar.ts`), ouvrir le code ; `changes.ts` : lignes de l'IA surlignées, « Accepter », avant/après. |
 | `webview/` | Schéma React + React Flow + ELK : `graph/layout.ts` (zones = partitions ELK), `labels.ts` (textes des flèches), `spread.ts` (écart entre zones). |
 | `templates/` | Consignes données à Claude (format, carte, demande, section CLAUDE.md). |
 | `scripts/` | Compilation, vérif, captures Chrome, tests dans VS Code (`integration/`). |

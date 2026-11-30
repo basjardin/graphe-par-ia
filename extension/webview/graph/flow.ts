@@ -2,10 +2,11 @@
 import { MarkerType, type Edge, type Node } from '@xyflow/react';
 import type { Project } from '../../src/core/format';
 import { kindOf, stateOf, type Kind, type State } from '../../src/core/model';
+import { summaryOf, type TestSummary } from '../../src/core/tests';
 import { layoutView, type EdgeShape } from './layout';
 
 export interface BlockData extends Record<string, unknown> {
-  view: string; id: string; title: string; sub: string; kind: Kind; state: State; group: boolean; focus?: boolean;
+  view: string; id: string; title: string; sub: string; kind: Kind; state: State; group: boolean; focus?: boolean; tests: TestSummary;
 }
 export interface ZoneData extends Record<string, unknown> { label: string }
 export type EdgeData = EdgeShape & Record<string, unknown>;
@@ -39,7 +40,7 @@ export async function buildFlow(p: Project, view: string): Promise<{ nodes: (Blo
     if (!n) continue;
     nodes.push({
       id: b.id, type: 'block', position: { x: b.x, y: b.y }, width: b.w, height: b.h,
-      data: { view, id: b.id, title: n.t, sub: subOf(n.s, n.path), kind: kindOf(n), state: stateOf(p, view, b.id), group: !!n.child },
+      data: { view, id: b.id, title: n.t, sub: subOf(n.s, n.path), kind: kindOf(n), state: stateOf(p, view, b.id), group: !!n.child, tests: summaryOf(p, view, b.id) },
     });
   }
   const flowEdges: FlowEdge[] = edges.map(e => ({

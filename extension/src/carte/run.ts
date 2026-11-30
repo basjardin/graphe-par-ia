@@ -8,11 +8,17 @@ export interface RunOptions {
   bin: string;
   preArgs?: string[]; // tests : script qui imite Claude
   onStep: (text: string) => void;
+  onUsage?: (u: Usage) => void; // coût d'un passage (pour comparer les méthodes)
   signal?: AbortSignal;
 }
 
+export interface Usage { costUsd: number; inputTokens: number; outputTokens: number; cachedTokens: number; turns: number }
 interface ToolUse { type: string; name: string; input?: Record<string, unknown> }
-interface StreamEvent { type?: string; subtype?: string; is_error?: boolean; message?: { content?: ToolUse[] } }
+interface StreamEvent {
+  type?: string; subtype?: string; is_error?: boolean; message?: { content?: ToolUse[] };
+  total_cost_usd?: number; num_turns?: number;
+  usage?: { input_tokens?: number; output_tokens?: number; cache_read_input_tokens?: number; cache_creation_input_tokens?: number };
+}
 
 // Phrase courte pour chaque action de Claude.
 export function describeTool(t: ToolUse): string {
@@ -52,7 +58,12 @@ export function runClaude(prompt: string, o: RunOptions): Promise<{ ok: boolean;
         let ev: StreamEvent;
         try { ev = JSON.parse(line) as StreamEvent; } catch { continue; }
         if (ev.type === 'assistant') for (const c of ev.message?.content ?? []) if (c.type === 'tool_use') o.onStep(describeTool(c));
-        if (ev.type === 'result') ok = ev.subtype === 'success' && !ev.is_error;
+        if (ev.type === 'result') {
+          ok = ev.subtype === 'success' && !ev.is_error;
+          const u = ev.usage;
+          o.onUsage?.({ costUsd: ev.total_cost_usd ?? 0, inputTokens: u?.input_tokens ?? 0, outputTokens: u?.output_tokens ?? 0,
+            cachedTokens: (u?.cache_read_input_tokens ?? 0) + (u?.cache_creation_input_tokens ?? 0), turns: ev.num_turns ?? 0 });
+        }
       }
     });
     proc.stderr.on('data', (d: Buffer) => { err = (err + d.toString('utf8')).slice(-2000); });

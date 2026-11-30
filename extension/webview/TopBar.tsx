@@ -2,9 +2,9 @@
 import { useState } from 'react';
 import type { Project } from '../src/core/format';
 
-interface Props { project: Project; trail: string[]; todo: number; onTrail: (i: number) => void }
+interface Props { project: Project; trail: string[]; todo: number; busy: boolean; onTrail: (i: number) => void; onFix: () => void }
 
-export function TopBar({ project, trail, todo, onTrail }: Props) {
+export function TopBar({ project, trail, todo, busy, onTrail, onFix }: Props) {
   return (
     <div className="topbar">
       <nav className="trail">
@@ -15,6 +15,7 @@ export function TopBar({ project, trail, todo, onTrail }: Props) {
           </span>
         ))}
       </nav>
+      <button type="button" className="fix" disabled={busy} onClick={onFix} title="Demander à l’IA de corriger ou de refaire le schéma">Corriger le schéma</button>
       <span className={todo ? 'todo has' : 'todo'}>{todo ? `${todo} à relire` : 'Tout est relu'}</span>
     </div>
   );

@@ -65,6 +65,16 @@ export const reviewEntrySchema = z.object({
 });
 export const reviewSchema = z.object({ nodes: z.record(text, reviewEntrySchema) });
 
+// Tests liés aux blocs : .docia/tests.json (écrit par l'IA) ; résultats : .docia/results.json (écrit par l'extension).
+export const TEST_KINDS = ['fiabilite', 'securite', 'accessibilite', 'performance'] as const;
+export const RESULT_STATES = ['pass', 'fail', 'error'] as const;
+export const testSchema = z.object({
+  id: text, block: text, kind: z.enum(TEST_KINDS), title: text, file: text.optional(), run: text,
+});
+export const testsSchema = z.object({ tests: z.array(testSchema) });
+export const resultSchema = z.object({ state: z.enum(RESULT_STATES), at: text, ms: z.int().nonnegative(), output: text.optional() });
+export const resultsSchema = z.object({ results: z.record(text, resultSchema) });
+
 export type Config = z.infer<typeof configSchema>;
 export type DocNode = z.infer<typeof nodeSchema>;
 export type Link = z.infer<typeof linkSchema>;
@@ -72,6 +82,10 @@ export type Zone = z.infer<typeof zoneSchema>;
 export type View = z.infer<typeof viewSchema>;
 export type ReviewEntry = z.infer<typeof reviewEntrySchema>;
 export type Review = z.infer<typeof reviewSchema>;
+export type TestDef = z.infer<typeof testSchema>;
+export type TestResult = z.infer<typeof resultSchema>;
+export type Results = z.infer<typeof resultsSchema>;
+export type TestKind = TestDef['kind'];
 export type NodeState = DocNode['state'] & string;
 
 // Projet chargé et validé.
@@ -80,4 +94,6 @@ export interface Project {
   root: string;
   views: Record<string, View>;
   review: Review;
+  tests: TestDef[];
+  results: Results;
 }

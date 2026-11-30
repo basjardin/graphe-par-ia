@@ -6,7 +6,7 @@ import { flag, markRead, markTouched } from './review';
 
 const project = (): Project => ({
   config: {}, root: 'root',
-  review: { nodes: {} },
+  review: { nodes: {} }, tests: [], results: { results: {} },
   views: {
     root: { title: 'R', nodes: {
       app: { t: 'App', role: 'r', path: 'src/', child: 'src' },
@@ -70,5 +70,19 @@ describe('fichiers', () => {
   it('trouve la ligne d’une section', () => {
     expect(sectionLine('a\n// [[go]]\nb', 'go')).toBe(1);
     expect(sectionLine('a', 'go')).toBe(-1);
+  });
+});
+
+describe('acceptFile', () => {
+  it('retire le fichier ; bloc sans fichier restant = relu ; problème gardé', async () => {
+    const { acceptFile } = await import('./review');
+    let r = markTouched({ nodes: {} }, ['v:a'], 'x', ['a.ts', 'b.ts'], 'T');
+    r = markTouched(r, ['v:b'], 'x', ['a.ts'], 'T');
+    r = flag(r, 'v:c', 'bug', 'T');
+    r = markTouched(r, ['v:c'], 'x', ['a.ts'], 'T');
+    r = acceptFile(r, 'a.ts', 'T');
+    expect(r.nodes['v:a']).toMatchObject({ state: 'warn', files: ['b.ts'] });
+    expect(r.nodes['v:b']).toEqual({ state: 'ok', at: 'T' });
+    expect(r.nodes['v:c']?.state).toBe('bad');
   });
 });

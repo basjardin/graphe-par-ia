@@ -39,7 +39,8 @@ export function readProject(dir: string): Checked | null {
   const reviewPath = join(base, 'review.json');
   const review = existsSync(reviewPath) ? readJson(reviewPath, 'review.json', errors) : undefined;
 
-  const checked = checkProject({ config, views, review, broken });
+  const optional = (name: string): unknown => (existsSync(join(base, name)) ? readJson(join(base, name), name, errors) : undefined);
+  const checked = checkProject({ config, views, review, broken, tests: optional('tests.json'), results: optional('results.json') });
   checked.errors.unshift(...errors);
   return checked;
 }

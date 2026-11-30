@@ -6,6 +6,7 @@ import { ownersOf, sectionsOf } from '../src/core/files';
 import { nodeKey, ownState, todoList, trailTo } from '../src/core/model';
 import { Canvas } from './graph/Canvas';
 import { BlockDetails, LinkDetails } from './Details';
+import { TestsSection } from './TestsSection';
 import { Banners, TopBar } from './TopBar';
 import { onMessage, post } from './vscode';
 
@@ -73,7 +74,7 @@ export function App() {
 
   return (
     <div className="app">
-      <TopBar project={project} trail={shown} todo={todoList(project).length}
+      <TopBar project={project} trail={shown} todo={todoList(project).length} busy={!!snap.building} onFix={() => post({ type: 'fixMap' })}
         onTrail={i => { setTrail(shown.slice(0, i + 1)); setSelected(null); setEdge(null); }} />
       <Banners building={snap.building} errors={snap.errors} />
       <div className="main">
@@ -81,8 +82,10 @@ export function App() {
           onSelect={id => { setSelected(id); setEdge(null); }} onSelectEdge={i => { setEdge(i); setSelected(null); }} onOpen={openBlock} />
         {node && selected && (
           <BlockDetails node={node} state={ownState(project, view, selected)} note={project.review.nodes[nodeKey(view, selected)]}
+            tests={<TestsSection project={project} view={view} id={selected} onRun={() => post({ type: 'runTests', view, id: selected })} />}
             onOpenCode={() => post({ type: 'open', view, id: selected })} onOpenView={() => openBlock(selected)}
             onRead={() => post({ type: 'markRead', view, id: selected })} onAsk={() => post({ type: 'ask', view, id: selected })}
+            onCreateTests={() => post({ type: 'createTests', view, id: selected })}
             onClose={() => setSelected(null)} />
         )}
         {link && <LinkDetails link={link} from={v?.nodes[link.from]?.t ?? link.from} to={v?.nodes[link.to]?.t ?? link.to} onClose={() => setEdge(null)} />}

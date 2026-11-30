@@ -64,7 +64,10 @@ export class SchemaPanel {
       case 'open': await openCode(this.store, m.view, m.id); break;
       case 'markRead': await vscode.commands.executeCommand('docia.markRead', { view: m.view, id: m.id }); break;
       case 'ask': await vscode.commands.executeCommand('docia.askAgent', { view: m.view, id: m.id }); break;
+      case 'runTests': await vscode.commands.executeCommand('docia.runTests', m.view && m.id ? { view: m.view, id: m.id } : undefined); break;
+      case 'createTests': await vscode.commands.executeCommand('docia.createTests', { view: m.view, id: m.id }); break;
       case 'createMap': await vscode.commands.executeCommand('docia.createMap'); break;
+      case 'fixMap': await vscode.commands.executeCommand('docia.fixMap'); break;
     }
   }
 }
